@@ -403,6 +403,7 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
     <div class="lang" role="group" aria-label="言語">
       <button id="lang-ja" aria-pressed="true">JA</button>
       <button id="lang-ko" aria-pressed="false">KO</button>
+      <button id="lang-en" aria-pressed="false">EN</button>
     </div>
   </div>
 </nav>
@@ -727,23 +728,42 @@ const KO = {
   intro_h:"처음 만나는 KARA",intro_lead:"X에서 알게 된 분들께 먼저 보여주고 싶은 것.",
   col_h:"컬렉션",col_lead:"직접 찍은 사진만 모아요.",foot:"KARA 공식 사이트가 아닌 팬 개인 페이지입니다."
 };
+const EN = {
+  nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"DVDs",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
+  motto_sub:"Memories, like constellations. Each day spent with KARA and KAMILIA, kept as a star.",
+  ph_more:"See more photos on Instagram",
+  c1:"Since 2010.08.30",days:" days",c1s:"Since the day I saw KARA on TV and became a fan",c2:"Until the 20th anniversary",c3:"Concerts & events attended",times:"",
+  sched_h:"KARA's Upcoming Schedule",sched_note:"(selected highlights)",sched_recent:"Recent appearances & events",
+  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",
+  songs_h:"My Favorites",
+  tags_h:"Hashtags to Check on X",tags_lead:"Tap to open posts with that hashtag on X.",
+  sky_h:"Constellation of Memories",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
+  lg1:"KARA (group)",lg2:"Member solo",lg3:"Others (IU, Girls' Generation, etc.)",lg4:"Large star = in person / small star = live viewing or stream",
+  hist_h:"Concerts & Events Attended",hist_lead:"In person, live viewings, and streams. The numbers are counted automatically from the list.",
+  six_h:"Times I Met Each Member",six_note:"KARA concerts count for every member at the time, plus solo events.",cty_h:"By Country / Region",cty_note:"Counted by where the show took place. Live viewings and streams count toward the venue's location, even when I watched from Japan.",
+  picks_h:"DVDs I Especially Recommend",
+  likes_h:"Likes & Replies from KARA",
+  hl_h:"Highlights",hl_lead:"Highlights from my past posts. Tap to open on X.",
+  intro_h:"KARA 101",intro_lead:"What I'd like people I meet on X to see first.",
+  col_h:"Collection",col_lead:"Only photos I took myself.",
+  foot:"This is not an official KARA site. It is a personal fan page."
+};
 const JA = {};
 document.querySelectorAll("[data-i]").forEach(el=>JA[el.dataset.i]=el.textContent);
 let lang = "ja";
 function setLang(l){
   lang=l;
-  document.documentElement.lang = l==="ko"?"ko":"ja";
+  document.documentElement.lang = l;
+  const D=l==="ko"?KO:l==="en"?EN:JA;
   document.querySelectorAll("[data-i]").forEach(el=>{
-    const k=el.dataset.i; const t=(l==="ko"?KO[k]:JA[k]); if(t) el.textContent=t;
+    const k=el.dataset.i; const t=D[k]??JA[k]; if(t!==undefined) el.textContent=t;
     el.classList.toggle("ko-only", l==="ko");
   });
-  document.getElementById("lang-ja").setAttribute("aria-pressed",l==="ja");
-  document.getElementById("lang-ko").setAttribute("aria-pressed",l==="ko");
+  ["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).setAttribute("aria-pressed",l===x));
   try{localStorage.setItem("lang",l)}catch(e){}
   renderLikesLead();
 }
-document.getElementById("lang-ja").onclick=()=>setLang("ja");
-document.getElementById("lang-ko").onclick=()=>setLang("ko");
+["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).onclick=()=>setLang(x));
 
 /* ===== カウンター ===== */
 const DAY=86400000;
@@ -952,8 +972,10 @@ document.getElementById("lk-grid").addEventListener("click",e=>{const b=e.target
 function renderLikesLead(){
   if(!document.getElementById("likes-lead")) return;
   const by=MEMBERS.map(m=>[m,LIKES.filter(l=>l.m===m).length]).sort((a,b)=>b[1]-a[1]);
+  const EN_NAME={"ギュリ":"Gyuri","スンヨン":"Seungyeon","ニコル":"Nicole","ジヨン":"Jiyoung","ヨンジ":"Youngji","ハラ":"Hara"};
   document.getElementById("likes-lead").textContent = lang==="ko"
     ? `2023년부터 ${LIKES.length}번. 가장 많이 받은 멤버는 ${by[0][0]} (${by[0][1]}번).`
+    : lang==="en" ? `${LIKES.length} since 2023. Most from ${EN_NAME[by[0][0]]||by[0][0]} (${by[0][1]}).`
     : `2023年から${LIKES.length}回。いちばん多いのは${by[0][0]}（${by[0][1]}回）。`;
 }
 (function(){
@@ -1127,7 +1149,7 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
   sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.body.appendChild(sc)})();
 /* 初期言語 */
-try{ if(localStorage.getItem("lang")==="ko") setLang("ko"); else renderLikesLead(); }catch(e){ renderLikesLead(); }
+try{ const sl=localStorage.getItem("lang"); if(sl==="ko"||sl==="en") setLang(sl); else renderLikesLead(); }catch(e){ renderLikesLead(); }
 
 /* 応援：スマホではファンクラブとチャットをタブで切り替え */
 document.querySelectorAll(".sup-tabs button").forEach(b=>b.addEventListener("click",()=>{
