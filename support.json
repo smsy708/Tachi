@@ -1,0 +1,96 @@
+{
+  "_使い方": "campaigns は応援企画（協賛募集など）。start と end（YYYY-MM-DD）を入れると、その期間はページの一番上にも出る。clubs はファンクラブ、chats はプライベートチャット。どれも1件ずつ足す。url は入会ページ。 price は料金（税込）。 clubs・chats の icon は名前の横に丸く出す画像（icons/ 内、正方形）。",
+  "campaigns": [
+    {
+      "title": "KARA 20周年 お祝い広告企画（KAMILIA有志）",
+      "url": "https://kara20th.com/",
+      "start": "2026-11-01",
+      "end": "2027-01-15",
+      "note": "デビュー20周年（2027.03.29）を祝う広告の協賛募集。2,000円から参加でき、協賛者の名簿はメンバーに届く予定。運営は X の @KARA20th。（協賛させていただく予定）"
+    }
+  ],
+  "clubs": [
+    {
+      "who": "ギュリ",
+      "name": "PARK GYURI JAPAN OFFICIAL FANCLUB「GRace」",
+      "url": "https://park-gyuri.jp/",
+      "note": "",
+      "price": "年6,600円",
+      "icon": "icons/gyuri.jpg"
+    },
+    {
+      "who": "スンヨン",
+      "name": "Han Seung Yeon JAPAN OFFICIAL FANCLUB「fanSY」",
+      "url": "https://fansy-hanseungyeon.jp/",
+      "note": "",
+      "price": "年6,600円＋入会金1,100円",
+      "icon": "icons/seungyeon.jpg"
+    },
+    {
+      "who": "ニコル",
+      "name": "NICOLE JAPAN OFFICIAL FANCLUB",
+      "url": "https://nicole-official.jp/",
+      "note": "",
+      "price": "年5,500円＋入会金1,100円",
+      "icon": "icons/nicole.jpg"
+    },
+    {
+      "who": "ジヨン",
+      "name": "fanicon「知英 JAPAN OFFICIAL “BICYCLE”」",
+      "url": "https://fanicon.net/fancommunities/5888",
+      "note": "",
+      "price": "月800円（3か月 2,400円／12か月 8,640円）",
+      "icon": "icons/jiyoung.jpg"
+    },
+    {
+      "who": "ヨンジ",
+      "name": "fanicon「HURMING JAPAN」",
+      "url": "https://fanicon.net/fancommunities/6160",
+      "note": "",
+      "price": "月800円（3か月 2,400円／12か月 8,640円）",
+      "icon": "icons/youngji.jpg"
+    }
+  ],
+  "chats": [
+    {
+      "who": "ギュリ",
+      "name": "bubble with STARS",
+      "url": "https://apps.apple.com/jp/app/id1556582179",
+      "note": "時々ライブ配信あり。一度、とんでもなく長時間の泥酔ライブがありました。アプリで「PARK GYURI」を選んで購読",
+      "price": "月640円（1人）",
+      "icon": "icons/gyuri.jpg"
+    },
+    {
+      "who": "スンヨン",
+      "name": "fromm",
+      "url": "https://fromm.my/D7433C",
+      "note": "ライブ配信は今のところなし。そのぶんチャットの量が半端なく、返信も結構くれます",
+      "price": "月約800円（1人）",
+      "icon": "icons/seungyeon.jpg"
+    },
+    {
+      "who": "ニコル",
+      "name": "fromm",
+      "url": "https://fromm.my/WiuKAS",
+      "note": "ライブ配信は今のところなし。返信も結構くれます",
+      "price": "月約800円（1人）",
+      "icon": "icons/nicole.jpg"
+    },
+    {
+      "who": "ジヨン",
+      "name": "fanicon「知英 JAPAN OFFICIAL “BICYCLE”」",
+      "url": "https://fanicon.net/fancommunities/5888",
+      "note": "ファンクラブとグループチャットを兼ねる。時々ライブ配信があり、過去の配信のアーカイブも結構あります。ジヨンと一緒にゲーム（あつ森）ができたことも",
+      "price": "月800円（3か月 2,400円／12か月 8,640円）",
+      "icon": "icons/jiyoung.jpg"
+    },
+    {
+      "who": "ヨンジ",
+      "name": "fanicon「HURMING JAPAN」",
+      "url": "https://fanicon.net/fancommunities/6160",
+      "note": "ファンクラブとグループチャットを兼ねる。時々ライブ配信あり。アーカイブが残らないことが多いので、入るなら早めがおすすめ",
+      "price": "月800円（3か月 2,400円／12か月 8,640円）",
+      "icon": "icons/youngji.jpg"
+    }
+  ]
+}

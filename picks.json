@@ -1,0 +1,29 @@
+{
+  "_使い方": "dvd は特におすすめしたいDVD（上から順に並ぶ。数に上限なし。最後に「and more…」が自動で付く）。title は商品名、url はAmazonなどのリンク、comment は自分のひとこと、tag は分類（DVD・CD+DVDなど）。",
+  "dvd": [
+    {
+      "title": "メイキング・オブ URAKARA",
+      "url": "https://www.amazon.co.jp/dp/B004XYIOXE",
+      "comment": "解散騒動の中、撮影が行われていたURAKARAの裏側が見られるDVD。KARAの仲の良さ、人柄の良さ、努力家なところ、ファンを大事にするところなど、魅力が詰まりすぎている神DVD。本編についているメイキングとは異なるメイキングのみのDVDで、ボリュームもたっぷり。最高傑作だと思っている。",
+      "tag": "DVD"
+    },
+    {
+      "title": "KARA BEST CLIPS Ⅱ & Shows",
+      "url": "https://www.amazon.co.jp/dp/B006ZO0C80",
+      "comment": "解散騒動後の初の日本ファンミの様子が収録されている。また、日本では貴重なWannaが披露された公演でもある。初回限定盤は単なるMVの詰め合わせではなくライブ映像、メイキングまで含めてトータルでの満足度が高い。（追記予定）",
+      "tag": "DVD"
+    },
+    {
+      "title": "KARASIA 2013 HAPPY NEW YEAR in TOKYO DOME",
+      "url": "https://www.amazon.co.jp/dp/B00B7O6ZK2",
+      "comment": "韓国女性初となる東京ドーム単独公演の様子を収録したDVD。本編の圧倒的スケールによるライブの満足感もさることながら、その舞台裏の様子を収めたメイキングも見応えがある。公演後のインタビューまで含めて偉業を成し遂げたKARAの勇姿を堪能できる。（追記予定）",
+      "tag": "DVD"
+    },
+    {
+      "title": "KARA BEST 2007-2010（初回限定盤）",
+      "url": "https://www.amazon.co.jp/dp/B003YMU81W",
+      "comment": "収録のDVDに日本デビューの来日ドキュメンタリーが入っている。（追記予定）",
+      "tag": "CD+DVD"
+    }
+  ]
+}

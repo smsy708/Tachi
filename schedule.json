@@ -1,0 +1,123 @@
+{
+  "_使い方": "予定を1件ずつ items に足す。kind は 発売・イベント・公演・テレビ・映画・記念日 のどれか。申し込みがあるものは apply に start と end（YYYY-MM-DD）を入れると、その期間だけページの一番上に出る。anniversaries は毎年くり返す記念日（誕生日など）。date は最初の年月日、count を \"周年\" にすると「◯周年」を自動で付ける。記念日は当日まで30日以内になったときだけ表示される。",
+  "updated": "2026-11-27",
+  "items": [
+    {
+      "kind": "テレビ",
+      "date": "2026-11-23",
+      "time": "20:00–21:00",
+      "who": "ジヨン",
+      "title": "真剣遊戯！THEバトルSHOW",
+      "place": "フジテレビ",
+      "url": "https://www.fujitv.co.jp/the_battle_show/"
+    },
+    {
+      "kind": "発売",
+      "date": "2026-12-10",
+      "who": "スンヨン",
+      "title": "写真集『Inside You, Inside Me』発売（宝島社）",
+      "place": "",
+      "url": "https://fansy-hanseungyeon.jp/contents/1118796"
+    },
+    {
+      "kind": "イベント",
+      "date": "2026-12-19",
+      "who": "スンヨン",
+      "title": "写真集 発売記念イベント",
+      "place": "梅田 蔦屋書店（大阪）",
+      "status": "中止",
+      "url": "https://fansy-hanseungyeon.jp/contents/1118796",
+      "apply": {
+        "start": "2026-10-16",
+        "end": "2026-11-01",
+        "label": "イベントチケット抽選"
+      }
+    },
+    {
+      "kind": "イベント",
+      "date": "2026-12-20",
+      "who": "スンヨン",
+      "title": "写真集 発売記念イベント",
+      "place": "magmabooks（東京）",
+      "url": "https://fansy-hanseungyeon.jp/contents/1118796",
+      "apply": {
+        "start": "2026-10-16",
+        "end": "2026-11-01",
+        "label": "イベントチケット抽選"
+      }
+    },
+    {
+      "kind": "映画",
+      "date": "2027-02-05",
+      "who": "ジヨン",
+      "title": "主演映画『過怠』公開",
+      "place": "",
+      "url": ""
+    }
+  ],
+  "anniversaries": [
+    {
+      "date": "2007-03-29",
+      "who": "KARA",
+      "title": "デビュー",
+      "count": "周年"
+    },
+    {
+      "date": "2010-08-11",
+      "who": "KARA",
+      "title": "日本デビュー",
+      "count": "周年",
+      "note": "シングル「ミスター」"
+    },
+    {
+      "date": "2011-06-11",
+      "who": "KAMILIA",
+      "title": "KAMILIA DAY",
+      "note": "ファンクラブの記念日"
+    },
+    {
+      "date": "2008-07-24",
+      "who": "ハラ・ジヨン",
+      "title": "デビュー",
+      "count": "周年",
+      "note": "「Rock U」で初ステージ"
+    },
+    {
+      "date": "2014-08-18",
+      "who": "ヨンジ",
+      "title": "デビュー",
+      "count": "周年",
+      "note": "「Mamma Mia」"
+    },
+    {
+      "date": "1988-05-21",
+      "who": "ギュリ",
+      "title": "お誕生日"
+    },
+    {
+      "date": "1988-07-24",
+      "who": "スンヨン",
+      "title": "お誕生日"
+    },
+    {
+      "date": "1991-10-07",
+      "who": "ニコル",
+      "title": "お誕生日"
+    },
+    {
+      "date": "1991-01-03",
+      "who": "ハラ",
+      "title": "お誕生日"
+    },
+    {
+      "date": "1994-01-18",
+      "who": "ジヨン",
+      "title": "お誕生日"
+    },
+    {
+      "date": "1994-08-30",
+      "who": "ヨンジ",
+      "title": "お誕生日"
+    }
+  ]
+}
