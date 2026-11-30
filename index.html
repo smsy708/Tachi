@@ -1122,7 +1122,7 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   addEventListener("scroll",pick,{passive:true});addEventListener("resize",()=>{pick();end()});ul.addEventListener("scroll",end,{passive:true});pick();end();
 })();
 /* アクセス解析（GoatCounter）：GC_CODE に登録したコードを入れると、公開サイト（github.io）でだけ数える */
-(()=>{const GC_CODE="";
+(()=>{const GC_CODE="smsy708";
   if(!GC_CODE||!/\.github\.io$/.test(location.hostname))return;
   const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
   sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.body.appendChild(sc)})();
