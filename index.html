@@ -748,6 +748,29 @@ const EN = {
 const JA = {};
 document.querySelectorAll("[data-i]").forEach(el=>JA[el.dataset.i]=el.textContent);
 let lang = "ja";
+/* 中身の訳（i18n.json）と、JSで出す短い言葉の訳 */
+let CT={ko:{},en:{}};
+const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
+const UI={
+ ko:{wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
+  noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
+  taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 DVD는 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
+  gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
+  st:["참전 횟수","KARA (그룹)","현장","라이브뷰잉·스트리밍·상영","가 본 공연장","현장으로 간 나라·지역"],cty:["개최지","현장","LV·스트리밍","합계"],
+  all:"전체",other:"그 외",remote:"LV·스트리밍·상영·온라인",n:k=>`${k}건`,none:"이 조건에 맞는 공연이 없어요.",
+  lkOpen:n=>`캡처 목록 보기 (${n}장)`,lkClose:"목록 닫기",lkFrom:"에게 받은 좋아요·답장",prev:"‹ 이전",nextB:"다음 ›",slide:"스와이프",openX:"X에서 열기 ↗",video:"동영상",
+  ann:(t,n)=>`${t} ${n}주년`},
+ en:{wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ofKara:n=>`${n} with KARA`,recruit:"Open",deadline:"Deadline: ",open:"Open now",apply:"Applications",left:n=>`${n} days left`,ended:" (closed)",
+  noApply:"No applications open right now",next:"Next: ",noUp:"Nothing scheduled yet.",noPast:"No appearances in the last two months.",asOf:d=>`Releases, events, TV appearances, and anniversaries for KARA and the members. As of ${d}.`,loadErr:"Couldn't load the schedule.",
+  taxIn:" (tax incl.)",priceApp:"See the app for pricing",yt:"Watch on YouTube ↗",amazon:"View on Amazon ↗",more:"More recommendations coming",copy:"Copy",copied:"Copied",
+  gap:"Six years of waiting to meet again",origT:"The day I saw KARA on TV and became a fan",origV:"The constellation starts here",
+  st:["Shows attended","KARA (group)","In person","Live viewing, stream, screening","Venues visited","Countries / regions visited"],cty:["Location","In person","LV / stream","Total"],
+  all:"All",other:"Other",remote:"LV, stream, screening, online",n:k=>`${k}`,none:"No shows match these filters.",
+  lkOpen:n=>`View all screenshots (${n})`,lkClose:"Close",lkFrom:"Like / reply from ",prev:"‹ Prev",nextB:"Next ›",slide:"Swipe",openX:"Open on X ↗",video:"Video",
+  ann:(t,n)=>`${t} (${n}${(n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th")} anniversary)`}
+};
+const u=k=>(UI[lang]||{})[k];
+const RR=[]; /* 言語を切り替えたときに描き直す処理 */
 function setLang(l){
   lang=l;
   document.documentElement.lang = l;
@@ -759,6 +782,7 @@ function setLang(l){
   ["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).setAttribute("aria-pressed",l===x));
   try{localStorage.setItem("lang",l)}catch(e){}
   renderLikesLead();
+  RR.forEach(f=>{try{f()}catch(e){}});
 }
 ["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).onclick=()=>setLang(x));
 
@@ -768,7 +792,7 @@ const today=new Date(); today.setHours(0,0,0,0);
 document.getElementById("c-days").textContent = Math.floor((today-new Date(2010,7,30))/DAY).toLocaleString();
 document.getElementById("c-20th").textContent = Math.max(0,Math.ceil((new Date(2027,2,29)-today)/DAY)).toLocaleString();
 document.getElementById("c-total").textContent = events.length;
-document.getElementById("c-total-s").textContent = `うちKARA ${events.filter(e=>e.group==="kara").length}回`;
+const rTotal=()=>{const k=events.filter(e=>e.group==="kara").length;document.getElementById("c-total-s").textContent = lang==="ja"?`うちKARA ${k}回`:u("ofKara")(k)};rTotal();RR.push(rTotal);
 
 /* ===== 星座 ===== */
 const NS="http://www.w3.org/2000/svg";
@@ -788,7 +812,7 @@ for(let y=2010;y<=2026;y++){
 el("line",{x1:X0,x2:X1,y1:H-34,y2:H-34,stroke:"#26345f"},sky);
 // 空白の期間
 const gx=(xOf("2017-03-01")+xOf("2023-01-01"))/2;
-el("text",{x:gx,y:210,"text-anchor":"middle","font-size":13,fill:"#9aa6cc",opacity:.7,"font-family":"Shippori Mincho B1, serif"},sky).textContent="また会える日を待った6年";
+el("text",{x:gx,y:210,"text-anchor":"middle","font-size":13,fill:"#9aa6cc",opacity:.7,"font-family":"Shippori Mincho B1, serif"},sky);const gapT=sky.lastChild;const rGap=()=>gapT.textContent=lang==="ja"?"また会える日を待った6年":u("gap");rGap();RR.push(rGap);
 // 位置
 const pos=events.map(e=>{
   const band = e.group==="kara"?[70,200]:e.group==="solo"?[150,330]:[260,380];
@@ -817,9 +841,12 @@ function mark(c){
   selG.ring.setAttribute("cx",x);selG.ring.setAttribute("cy",y);
   sky.appendChild(selG); sky.appendChild(c);
 }
+let CUR=null,ORIG_SHOW=null;
 function showCard(e){
-  card.innerHTML=`<div class="d">${e.date.replaceAll("-",".")}</div><div class="t">${e.artist} ${esc(e.title)}</div><div class="v">${esc(e.venue)}${e.mode!=="現地"?`（${e.mode}）`:""}</div>`;
+  CUR=e;
+  card.innerHTML=`<div class="d">${e.date.replaceAll("-",".")}</div><div class="t">${esc(tr(e.artist))} ${esc(tr(e.title))}</div><div class="v">${esc(tr(e.venue))}${e.mode!=="現地"?`（${esc(tr(e.mode))}）`:""}</div>`;
 }
+RR.push(()=>{if(CUR)showCard(CUR);else if(ORIG_SHOW&&selStar&&!selStar.__e)ORIG_SHOW()});
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 /* 始まりの星：2010.08.30 */
 (function(){
@@ -828,7 +855,7 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
   el("circle",{cx:p.x,cy:p.y,r:12,fill:"none",stroke:"#f6c2b0","stroke-opacity":.6},sky);
   el("text",{x:p.x,y:p.y-26,"text-anchor":"middle","font-size":12,fill:"#f6c2b0","font-family":"DM Mono, monospace"},sky).textContent="20100830";
   const c=el("circle",{cx:p.x,cy:p.y,r:7,fill:"#fff4ee",class:"star tw",tabindex:0,role:"button","aria-label":"2010年8月30日 テレビでKARAを見てファンになった日"},sky);
-  const show=()=>{mark(c);card.innerHTML=`<div class="d">2010.08.30</div><div class="t">テレビでKARAを見て、ファンになった日</div><div class="v">ここから星座が始まります</div>`};
+  const show=()=>{mark(c);CUR=null;card.innerHTML=`<div class="d">2010.08.30</div><div class="t">${lang==="ja"?"テレビでKARAを見て、ファンになった日":u("origT")}</div><div class="v">${lang==="ja"?"ここから星座が始まります":u("origV")}</div>`};ORIG_SHOW=show;
   c.addEventListener("click",show);
   c.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show()}});
 })();
@@ -861,7 +888,7 @@ const stats=[
   ["行った会場",venues.size],
   ["現地で行った国・地域",new Set(events.filter(e=>e.mode==="現地").map(e=>country(e))).size],
 ];
-document.getElementById("stats").innerHTML=stats.map(([k,v])=>`<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+const rStats=()=>document.getElementById("stats").innerHTML=stats.map(([k,v],i)=>`<div class="stat"><div class="v">${v}</div><div class="k">${lang==="ja"?k:u("st")[i]}</div></div>`).join("");rStats();RR.push(rStats);
 /* 6人に会えた回数：KARA公演は在籍期間で数え、ソロを足す */
 const TENURE={
   "ギュリ":[["2007-01-01","2099-12-31"]],
@@ -878,7 +905,7 @@ const ABSENT={"2023-07-22":["ジヨン"]};
 const present=(m,e)=>e.group==="kara"&&inT(m,e.date)&&!(ABSENT[e.date]||[]).includes(m);
 const six=SIX.map(m=>[m,cnt(e=>present(m,e)||e.members.includes(m))]);
 const bmax=Math.max(...six.map(b=>b[1]));
-document.getElementById("bars").innerHTML=six.map(([k,v])=>`<div class="bar"><span>${k}</span><div class="track"><div class="fill" style="width:${v/bmax*100}%"></div></div><span class="n">${v}</span></div>`).join("");
+const rBars=()=>document.getElementById("bars").innerHTML=six.map(([k,v])=>`<div class="bar"><span>${tr(k)}</span><div class="track"><div class="fill" style="width:${v/bmax*100}%"></div></div><span class="n">${v}</span></div>`).join("");rBars();RR.push(rBars);
 
 /* 国・地域別 */
 function country(e){
@@ -890,19 +917,20 @@ function country(e){
 }
 const ctyOrder=["日本","韓国","マカオ","香港"];
 const ctyRows=ctyOrder.map(c=>{const l=events.filter(e=>country(e)===c);return [c,l.filter(e=>e.mode==="現地").length,l.filter(e=>e.mode!=="現地").length,l.length]});
-document.getElementById("cty").innerHTML=`<thead><tr><th>開催地</th><th>現地</th><th>LV・配信</th><th>計</th></tr></thead><tbody>${ctyRows.map(([c,a,b,t])=>`<tr><td>${c}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n">${t}</td></tr>`).join("")}</tbody>`;
+const rCty=()=>{const H=lang==="ja"?["開催地","現地","LV・配信","計"]:u("cty");document.getElementById("cty").innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${ctyRows.map(([c,a,b,t])=>`<tr><td>${tr(c)}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n">${t}</td></tr>`).join("")}</tbody>`};rCty();RR.push(rCty);
 
 /* ===== 一覧と絞り込み ===== */
-const AF=[["all","すべて"],["kara","KARA"],...MEMBERS.map(m=>[m,m]),["other","そのほか"]];
-const MF=[["all","すべて"],["現地","現地"],["remote","LV・配信・上映・オンライン"]];
+const AF=()=>[["all",lang==="ja"?"すべて":u("all")],["kara","KARA"],...MEMBERS.map(m=>[m,tr(m)]),["other",lang==="ja"?"そのほか":u("other")]];
+const MF=()=>[["all",lang==="ja"?"すべて":u("all")],["現地",tr("現地")],["remote",lang==="ja"?"LV・配信・上映・オンライン":u("remote")]];
 let fa="all",fm="all";
 function chips(id,list,get,set){
   const box=document.getElementById(id);
-  box.innerHTML=list.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v===get()}">${l}</button>`).join("");
+  box.innerHTML=list().map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v===get()}">${l}</button>`).join("");
   box.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;set(b.dataset.v);box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderYears()};
 }
 chips("f-artist",AF,()=>fa,v=>fa=v);
 chips("f-mode",MF,()=>fm,v=>fm=v);
+RR.push(()=>{chips("f-artist",AF,()=>fa,v=>fa=v);chips("f-mode",MF,()=>fm,v=>fm=v);renderYears()});
 function pass(e){
   const a = fa==="all" || (fa==="kara"&&e.group==="kara") || (fa==="other"&&e.group==="other") || e.members.includes(fa) || (MEMBERS.includes(fa) && present(fa,e));
   const m = fm==="all" || (fm==="現地"?e.mode==="現地":e.mode!=="現地");
@@ -910,14 +938,15 @@ function pass(e){
 }
 function renderYears(){
   const list=events.filter(pass);
-  document.getElementById("result-n").textContent=`${list.length} 件`;
+  const N=k=>lang==="ja"?`${k} 件`:u("n")(k);
+  document.getElementById("result-n").textContent=N(list.length);
   const years=[...new Set(list.map(e=>e.y))].sort((a,b)=>b-a);
   const box=document.getElementById("years");
   box.innerHTML=years.map((y,idx)=>{
     const ev=list.filter(e=>e.y===y).sort((a,b)=>a.date<b.date?1:-1);
     const filtered=fa!=="all"||fm!=="all";
-    return `<details class="year" ${(idx===0||filtered)?"open":""}><summary><span class="y">${y}</span><span class="c">${ev.length} 件</span></summary><ol class="events">${ev.map(e=>`<li><span class="d">${e.md}</span><span class="a ${e.group==="kara"?"kara":""}">${e.artist}</span><span class="body">${esc(e.title)}${e.mode!=="現地"?`<span class="mode">${e.mode}</span>`:""}<span class="venue">${esc(e.venue)}</span></span></li>`).join("")}</ol></details>`;
-  }).join("") || `<p class="lead">この条件に当てはまる公演はありません。</p>`;
+    return `<details class="year" ${(idx===0||filtered)?"open":""}><summary><span class="y">${y}</span><span class="c">${N(ev.length)}</span></summary><ol class="events">${ev.map(e=>`<li><span class="d">${e.md}</span><span class="a ${e.group==="kara"?"kara":""}">${esc(tr(e.artist))}</span><span class="body">${esc(tr(e.title))}${e.mode!=="現地"?`<span class="mode">${esc(tr(e.mode))}</span>`:""}<span class="venue">${esc(tr(e.venue))}</span></span></li>`).join("")}</ol></details>`;
+  }).join("") || `<p class="lead">${lang==="ja"?"この条件に当てはまる公演はありません。":u("none")}</p>`;
 }
 renderYears();
 
@@ -934,11 +963,12 @@ const SONGS=[
   ["ラジオ：NHK R1「古家正亨のPOP★A」（2024.01.03）","ニコル出演の回で、古家さんにメッセージを読まれる（6:30–6:45）","","s85Lxcg00Bo",390],
 ];
 /* 4つ目に YouTube の動画ID を入れると、押したときにページ内で再生する（読み込みは押してから） */
-document.getElementById("song-list").innerHTML=SONGS.map(([t,d,q,v,st])=>{
+const rSongs=()=>document.getElementById("song-list").innerHTML=SONGS.map(([t,d,q,v,st])=>{
   const url=v?`https://www.youtube.com/watch?v=${v}${st?`&t=${st}s`:""}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
-  const player=v?`<button type="button" class="yt" data-v="${v}"${st?` data-s="${st}"`:""} aria-label="${esc(t)} を再生"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span></button>`:"";
-  return `<article class="song">${player}<h3>${esc(t)}</h3><p>${esc(d)}</p><a href="${url}" target="_blank" rel="noopener">YouTubeで見る ↗</a></article>`;
+  const player=v?`<button type="button" class="yt" data-v="${v}"${st?` data-s="${st}"`:""} aria-label="${esc(tr(t))} ▶"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span></button>`:"";
+  return `<article class="song">${player}<h3>${esc(tr(t))}</h3><p>${esc(tr(d))}</p><a href="${url}" target="_blank" rel="noopener">${lang==="ja"?"YouTubeで見る ↗":u("yt")}</a></article>`;
 }).join("");
+rSongs();RR.push(rSongs);
 
 
 document.addEventListener("click",ev=>{
@@ -955,7 +985,7 @@ const LIKES=`ギュリ 20260825,ニコル 20260817,ギュリ 20260809,スンヨ�
 /* ライトボックス */
 let lbAt=0, lbBack=null;
 const lb=document.getElementById("lb");
-function lbShow(i){lbAt=(i+LIKES.length)%LIKES.length;const l=LIKES[lbAt];document.getElementById("lb-img").src=l.img;document.getElementById("lb-img").alt=`${l.m}からのいいね・返信 ${l.d}`;document.getElementById("lb-cap").innerHTML=`<b>${l.m}</b><i>${l.d.replaceAll("-",".")}</i><i>${lbAt+1} / ${LIKES.length}</i>`}
+function lbShow(i){lbAt=(i+LIKES.length)%LIKES.length;const l=LIKES[lbAt];document.getElementById("lb-img").src=l.img;document.getElementById("lb-img").alt=`${tr(l.m)} ${l.d}`;document.getElementById("lb-cap").innerHTML=`<b>${tr(l.m)}</b><i>${l.d.replaceAll("-",".")}</i><i>${lbAt+1} / ${LIKES.length}</i>`}
 function lbOpen(i){lbBack=document.activeElement;lbShow(i);lb.hidden=false;document.getElementById("lb-close").focus()}
 function lbClose(){lb.hidden=true;lbBack&&lbBack.focus&&lbBack.focus()}
 document.getElementById("lb-close").onclick=lbClose;
@@ -963,8 +993,11 @@ document.getElementById("lb-prev").onclick=()=>lbShow(lbAt-1);
 document.getElementById("lb-next").onclick=()=>lbShow(lbAt+1);
 lb.addEventListener("click",e=>{if(e.target===lb||e.target.tagName==="FIGURE")lbClose()});
 document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbShow(lbAt-1);if(e.key==="ArrowRight")lbShow(lbAt+1)});
-document.getElementById("lk-grid").innerHTML=LIKES.map(l=>`<li><button type="button" data-i="${l.i}" aria-label="${l.m} ${l.d} のスクショを開く"><img src="${l.img}" alt="" loading="lazy"><span><b>${l.m}</b><i>${l.d.slice(2).replaceAll("-",".")}</i></span></button></li>`).join("");
-document.getElementById("lk-toggle").onclick=e=>{const g=document.getElementById("lk-grid");g.hidden=!g.hidden;e.currentTarget.setAttribute("aria-expanded",!g.hidden);e.currentTarget.textContent=g.hidden?`スクショを一覧で見る（${LIKES.length}枚）`:"一覧を閉じる"};
+const rLk=()=>{document.getElementById("lk-grid").innerHTML=LIKES.map(l=>`<li><button type="button" data-i="${l.i}" aria-label="${tr(l.m)} ${l.d}"><img src="${l.img}" alt="" loading="lazy"><span><b>${tr(l.m)}</b><i>${l.d.slice(2).replaceAll("-",".")}</i></span></button></li>`).join("");lkLabel();
+  document.getElementById("lb-prev").textContent=lang==="ja"?"‹ 前":u("prev");document.getElementById("lb-next").textContent=lang==="ja"?"次 ›":u("nextB");};
+function lkLabel(){const g=document.getElementById("lk-grid"),b=document.getElementById("lk-toggle");b.textContent=g.hidden?(lang==="ja"?`スクショを一覧で見る（${LIKES.length}枚）`:u("lkOpen")(LIKES.length)):(lang==="ja"?"一覧を閉じる":u("lkClose"))}
+rLk();RR.push(rLk);
+document.getElementById("lk-toggle").onclick=e=>{const g=document.getElementById("lk-grid");g.hidden=!g.hidden;e.currentTarget.setAttribute("aria-expanded",!g.hidden);lkLabel()};
 document.getElementById("lk-grid").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)lbOpen(+b.dataset.i)});
 function renderLikesLead(){
   if(!document.getElementById("likes-lead")) return;
@@ -987,12 +1020,12 @@ function renderLikesLead(){
   }
   MEMBERS.forEach((m,r)=>{
     const cy=top+r*row+10, n=LIKES.filter(l=>l.m===m);
-    el("text",{x:0,y:cy+4,"font-size":13,fill:"#eef2ff","font-family":"Zen Kaku Gothic New, sans-serif"},svg).textContent=m;
+    const nm=el("text",{x:0,y:cy+4,"font-size":13,fill:"#eef2ff","font-family":"Zen Kaku Gothic New, sans-serif"},svg);const rNm=()=>nm.textContent=tr(m);rNm();RR.push(rNm);
     el("text",{x:R+14,y:cy+4,"font-size":12,fill:"#9aa6cc","font-family":"DM Mono, monospace"},svg).textContent=n.length;
     el("line",{x1:L,x2:R,y1:cy,y2:cy,stroke:"#26345f","stroke-dasharray":"2 4"},svg);
     const seen={};
     n.forEach(l=>{const k=l.d;seen[k]=(seen[k]||0)+1;const c=el("circle",{cx:x(l.d),cy:cy-(seen[k]-1)*7,r:5,fill:"#f6c2b0","fill-opacity":.85,tabindex:0,role:"button","aria-label":`${m} ${l.d} のスクショを開く`},svg);
-      el("title",{},c).textContent=`${m} ${l.d.replaceAll("-",".")}`;
+      const tt=el("title",{},c);const rT=()=>{tt.textContent=`${tr(m)} ${l.d.replaceAll("-",".")}`;c.setAttribute("aria-label",tt.textContent)};rT();RR.push(rT);
       c.addEventListener("click",()=>lbOpen(l.i));
       c.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();lbOpen(l.i)}});});
   });
@@ -1002,22 +1035,24 @@ function renderLikesLead(){
 /* ===== ハッシュタグ（hashtags.json） ===== */
 fetch("hashtags.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const ul=document.getElementById("tag-list");
-  ul.innerHTML=(d.tags||[]).map(t=>{const tag=String(t.tag).replace(/^#/,"");
-    return `<li><a class="h" href="https://x.com/hashtag/${encodeURIComponent(tag)}" target="_blank" rel="noopener"><span>#</span>${esc(tag)}${t.note?`<small>${esc(t.note)}</small>`:""}</a><button type="button" data-tag="#${esc(tag)}">コピー</button></li>`}).join("");
+  const CP=()=>lang==="ja"?"コピー":u("copy");
+  const rTags=()=>ul.innerHTML=(d.tags||[]).map(t=>{const tag=String(t.tag).replace(/^#/,"");
+    return `<li><a class="h" href="https://x.com/hashtag/${encodeURIComponent(tag)}" target="_blank" rel="noopener"><span>#</span>${esc(tag)}${t.note?`<small>${esc(tr(t.note))}</small>`:""}</a><button type="button" data-tag="#${esc(tag)}">${CP()}</button></li>`}).join("");rTags();RR.push(rTags);
   ul.addEventListener("click",ev=>{const b=ev.target.closest("button[data-tag]");if(!b)return;
-    const done=()=>{b.textContent="コピーしました";setTimeout(()=>b.textContent="コピー",1500)};
+    const done=()=>{b.textContent=lang==="ja"?"コピーしました":u("copied");setTimeout(()=>b.textContent=CP(),1500)};
     try{navigator.clipboard.writeText(b.dataset.tag).then(done,()=>{b.textContent=b.dataset.tag})}catch(e){b.textContent=b.dataset.tag}});
 }).catch(()=>{document.getElementById("tags").hidden=true});
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const TODAY=iso(today);
 const WD="日月火水木金土";
-function fmt(d){const x=new Date(d+"T00:00:00");return `${d.slice(0,4)}.${d.slice(5,7)}.${d.slice(8)}<small>${WD[x.getDay()]}曜</small>`}
+function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":u("wd")[k];return `${d.slice(0,4)}.${d.slice(5,7)}.${d.slice(8)}<small>${w}</small>`}
 function kindCls(k){return k==="テレビ"?"tv":(k==="記念日"||k==="公演")?"big":""}
 function schedRow(it,past){
-  const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:`<span class="t">${esc(it.title)}</span>`)+(it.status?`<span class="st">${esc(it.status)}</span>`:"");
+  const T=it._ann?(lang==="ja"?it.title:it._ann.n?u("ann")(tr(it._ann.t),it._ann.n):tr(it._ann.t)):tr(it.title);
+  const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
-  const ap=it.apply?`<span class="ap">${esc(it.apply.label||"申し込み")}：${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?"（終了）":""}</span>`:"";
-  return `<li class="${String(past).replace("true","past").replace("false","")}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(it.kind)}</span><span class="b"><span class="w">${esc(it.who||"")}</span>${t}<span class="p">${esc([it.time,it.place].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
+  const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
+  return `<li class="${String(past).replace("true","past").replace("false","")}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b"><span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([it.time,tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
 const ANNIV_DAYS=30;
@@ -1031,38 +1066,44 @@ function annivItems(list){
     if(left>ANNIV_DAYS) continue;
     const n=next.getFullYear()-y;
     const title=a.count==="周年"?`${a.title}${n}周年`:a.title;
-    out.push({kind:"記念日",date:iso(next),who:a.who,title,place:a.note||"",url:a.url||""});
+    out.push({kind:"記念日",date:iso(next),who:a.who,title,_ann:{t:a.title,n:a.count==="周年"?n:0},place:a.note||"",url:a.url||""});
   }
   return out;
 }
 const annivNear=i=>i.kind!=="記念日"||Math.round((new Date(i.date+"T00:00:00")-today)/DAY)<=ANNIV_DAYS;
+let SCHED=null;
+RR.push(()=>{if(SCHED)renderSchedule(SCHED)});
 function renderSchedule(data){
+  SCHED=data;const J=lang==="ja";
   const items=(data.items||[]).filter(annivNear).concat(annivItems(data.anniversaries)).sort((a,b)=>a.date<b.date?-1:1);
   const up=items.filter(i=>i.date>=TODAY);
   const recentFrom=iso(new Date(today.getTime()-60*DAY));
   const past=items.filter(i=>i.date<TODAY&&i.date>=recentFrom).reverse();
-  document.getElementById("sched-up").innerHTML=up.map(i=>schedRow(i,false)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">決まっている予定はまだありません。</span></li>`;
-  document.getElementById("sched-past").innerHTML=past.map(i=>schedRow(i,true)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">最近2か月の出演はありません。</span></li>`;
-  if(data.updated) document.getElementById("sched-lead").textContent=`KARAとメンバーの、発売・イベント・テレビ出演・記念日。${data.updated.replaceAll("-",".")} 時点。`;
+  document.getElementById("sched-up").innerHTML=up.map(i=>schedRow(i,false)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"決まっている予定はまだありません。":u("noUp")}</span></li>`;
+  document.getElementById("sched-past").innerHTML=past.map(i=>schedRow(i,true)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"最近2か月の出演はありません。":u("noPast")}</span></li>`;
+  if(data.updated){const ud=data.updated.replaceAll("-",".");document.getElementById("sched-lead").textContent=J?`KARAとメンバーの、発売・イベント・テレビ出演・記念日。${ud} 時点。`:u("asOf")(ud)}
   const open=items.filter(i=>!i.status&&i.apply&&i.apply.start<=TODAY&&TODAY<=i.apply.end).sort((a,b)=>a.apply.end<b.apply.end?-1:1);
   const nb=document.getElementById("notice-body");
-  const campHtml=CAMPAIGNS.map(c=>`<div class="item"><span class="tag">募集中</span><span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>`:esc(c.title)}</span>${c.end?`<span class="dl">募集の締め切り：${c.end.replaceAll("-",".")}</span>`:""}</div>`).join("");
+  const campHtml=CAMPAIGNS.map(c=>`<div class="item"><span class="tag">${J?"募集中":u("recruit")}</span><span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(tr(c.title))}</a>`:esc(tr(c.title))}</span>${c.end?`<span class="dl">${J?"募集の締め切り：":u("deadline")}${c.end.replaceAll("-",".")}</span>`:""}</div>`).join("");
   if(open.length||CAMPAIGNS.length){
     nb.innerHTML=campHtml+open.map(i=>{const left=Math.ceil((new Date(i.apply.end+"T23:59:59")-new Date())/DAY);
-      return `<div class="item"><span class="tag">受付中</span><span><b>${esc(i.who||"")}</b> ${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>`:esc(i.title)}（${i.date.replaceAll("-",".")}）</span><span class="dl">${esc(i.apply.label||"申し込み")} 〜${i.apply.end.slice(5).replace("-","/")}・あと${left}日</span></div>`}).join("");
+      return `<div class="item"><span class="tag">${J?"受付中":u("open")}</span><span><b>${esc(tr(i.who||""))}</b> ${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(tr(i.title))}</a>`:esc(tr(i.title))}（${i.date.replaceAll("-",".")}）</span><span class="dl">${esc(i.apply.label?tr(i.apply.label):(J?"申し込み":u("apply")))} 〜${i.apply.end.slice(5).replace("-","/")}・${J?`あと${left}日`:u("left")(left)}</span></div>`}).join("");
   }else{
     const next=up.find(i=>!i.status);
-    nb.innerHTML=`<div class="item"><span class="tag quiet">INFO</span><span>いま受付中の申し込みはありません${next?`。次の予定：<b>${next.date.slice(5).replace("-","/")}</b> ${esc(next.who||"")} ${esc(next.title)}`:""}</span></div>`;
+    nb.innerHTML=`<div class="item"><span class="tag quiet">INFO</span><span>${J?"いま受付中の申し込みはありません":u("noApply")}${next?`${J?"。次の予定：":". "+u("next")}<b>${next.date.slice(5).replace("-","/")}</b> ${esc(tr(next.who||""))} ${esc(tr(next.title))}`:""}</span></div>`;
   }
 }
 /* ===== 応援（support.json）：企画は受付期間中ならお知らせ欄にも出す ===== */
 let CAMPAIGNS=[];
 function campOpen(c){return (!c.start||c.start<=TODAY)&&(!c.end||TODAY<=c.end)}
+let SUP=null;
+RR.push(()=>{if(SUP)renderSupport(SUP)});
 function renderSupport(d){
+  SUP=d;const J=lang==="ja";
   CAMPAIGNS=(d.campaigns||[]).filter(campOpen);
   const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
-  document.getElementById("sup-camp").innerHTML=CAMPAIGNS.map(c=>`<div class="camp"><div class="top"><span class="tag">募集中</span><b>${link(c.url,c.title)}</b>${c.end?`<span class="dl">募集の締め切り：${c.end.replaceAll("-",".")}</span>`:""}</div>${c.note?`<p>${esc(c.note)}</p>`:""}</div>`).join("");
-  const row=x=>`<li><span class="w">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}${esc(x.who)}</span><span class="b">${link(x.url,x.name)}<span class="price">${x.price?esc(x.price)+"（税込）":"料金はアプリ内で確認"}</span>${x.note?`<small>${esc(x.note)}</small>`:""}</span></li>`;
+  document.getElementById("sup-camp").innerHTML=CAMPAIGNS.map(c=>`<div class="camp"><div class="top"><span class="tag">${J?"募集中":u("recruit")}</span><b>${link(c.url,tr(c.title))}</b>${c.end?`<span class="dl">${J?"募集の締め切り：":u("deadline")}${c.end.replaceAll("-",".")}</span>`:""}</div>${c.note?`<p>${esc(tr(c.note))}</p>`:""}</div>`).join("");
+  const row=x=>`<li><span class="w">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}${esc(tr(x.who))}</span><span class="b">${link(x.url,tr(x.name))}<span class="price">${x.price?esc(tr(x.price))+(J?"（税込）":u("taxIn")):(J?"料金はアプリ内で確認":u("priceApp"))}</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></li>`;
   document.getElementById("sup-clubs").innerHTML=(d.clubs||[]).map(row).join("");
   document.getElementById("sup-chats").innerHTML=(d.chats||[]).map(row).join("");
 }
@@ -1070,15 +1111,16 @@ const supP=fetch("support.json").then(r=>r.ok?r.json():Promise.reject()).then(re
 supP.finally(()=>
 fetch("schedule.json").then(r=>r.ok?r.json():Promise.reject()).then(renderSchedule).catch(()=>{
   document.getElementById("notice").hidden=true;
-  document.getElementById("sched-up").innerHTML=`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">予定を読み込めませんでした。</span></li>`;
+  document.getElementById("sched-up").innerHTML=`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${lang==="ja"?"予定を読み込めませんでした。":u("loadErr")}</span></li>`;
 }));
 
 /* ===== おすすめ（picks.json） ===== */
 fetch("picks.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-  const go=u=>u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">Amazonで見る ↗</a>`:"";
+  const go=h=>h?`<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${lang==="ja"?"Amazonで見る ↗":u("amazon")}</a>`:"";
   const dvd=d.dvd||[];
-  document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(x.title)}</b>${x.comment?`<p>${esc(x.comment)}</p>`:""}${go(x.url)}</li>`).join("")
-    +`<li class="wait more"><span class="am">and more…</span><span>おすすめは順次追加していきます</span></li>`;
+  const rPicks=()=>document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(tr(x.title))}</b>${x.comment?`<p>${esc(tr(x.comment))}</p>`:""}${go(x.url)}</li>`).join("")
+    +`<li class="wait more"><span class="am">and more…</span><span>${lang==="ja"?"おすすめは順次追加していきます":u("more")}</span></li>`;
+  rPicks();RR.push(rPicks);
 }).catch(()=>{document.getElementById("picks").hidden=true});
 
 /* ===== Xのハイライト（highlights.json）：新しい順。公開サイトではXの公式埋め込みに置き換わり、写真・動画もその場で見られる ===== */
@@ -1086,7 +1128,7 @@ fetch("highlights.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const posts=(d.posts||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.url>a.url?1:-1));
   if(!posts.length) return;
   const box=document.getElementById("hl-list");
-  box.innerHTML=posts.map(p=>`<article><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="ja" data-conversation="none" data-align="center"><div class="who"><b>Tachi</b><span>${esc(p.date.replaceAll("-","."))}</span>${p.media?`<i class="md">${esc(p.media)}</i>`:""}</div><p>${esc(p.text)}</p><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">Xで開く ↗</a></blockquote>${p.note?`<div class="note">${esc(p.note)}</div>`:""}</article>`).join("");
+  box.innerHTML=posts.map(p=>`<article><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="${lang==="ko"?"ko":lang==="en"?"en":"ja"}" data-conversation="none" data-align="center"><div class="who"><b>Tachi</b><span>${esc(p.date.replaceAll("-","."))}</span>${p.media?`<i class="md">${esc(lang==="ja"?p.media:u("video"))}</i>`:""}</div><p>${esc(p.text)}</p><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${lang==="ja"?"Xで開く ↗":u("openX")}</a></blockquote>${p.note?`<div class="note">${esc(p.note)}</div>`:""}</article>`).join("");
   /* 欄に近づいたらXの埋め込みを読み込む（読み込めないときは上のカードのまま） */
   const load=()=>{if(window.twttr&&twttr.widgets){twttr.widgets.load(box);return}
     const sc=document.createElement("script");sc.src="https://platform.twitter.com/widgets.js";sc.async=true;sc.charset="utf-8";document.body.appendChild(sc)};
@@ -1145,6 +1187,8 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   if(!GC_CODE||!/\.github\.io$/.test(location.hostname))return;
   const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
   sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.body.appendChild(sc)})();
+/* 中身の訳を読み込んで、日本語以外なら描き直す */
+fetch("i18n.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{CT={ko:d.ko||{},en:d.en||{}};if(lang!=="ja")RR.forEach(f=>{try{f()}catch(e){}})}).catch(()=>{});
 /* 初期言語 */
 try{ const sl=localStorage.getItem("lang"); if(sl==="ko"||sl==="en") setLang(sl); else renderLikesLead(); }catch(e){ renderLikesLead(); }
 
@@ -1158,7 +1202,8 @@ document.querySelectorAll(".sup-tabs button").forEach(b=>b.addEventListener("cli
 const mobileQ=matchMedia("(max-width:640px)");
 document.querySelectorAll(".x-scroll").forEach(box=>{
   const nav=document.createElement("div");nav.className="x-nav";nav.setAttribute("aria-hidden","true");
-  nav.innerHTML='<span class="x-dots"></span><span class="x-hint">スライド<b>›</b></span>';
+  nav.innerHTML='<span class="x-dots"></span><span class="x-hint"><span class="x-hint-t">スライド</span><b>›</b></span>';
+  const rHint=()=>nav.querySelector(".x-hint-t").textContent=lang==="ja"?"スライド":u("slide");rHint();RR.push(rHint);
   box.after(nav);
   const dots=nav.querySelector(".x-dots"), hint=nav.querySelector(".x-hint");
   const items=()=>[...box.children].filter(c=>!c.classList.contains("empty")&&c.offsetParent!==null);
