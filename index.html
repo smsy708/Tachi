@@ -1060,7 +1060,7 @@ function schedRow(it,past){
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
   const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
-  return `<li class="${String(past).replace("true","past").replace("false","")}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b"><span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([it.time,tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
+  return `<li class="${String(past).replace("true","past").replace("false","")}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b"><span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
 const ANNIV_DAYS=30;
