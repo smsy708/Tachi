@@ -1050,9 +1050,12 @@ fetch("hashtags.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const TODAY=iso(today);
 const WD="日月火水木金土";
+/* 日付未定（月だけ決まっている）の予定：「2027.01 日付未定」と出す */
+function schedRowTbd(it,past){const tbd=lang==="ja"?"日付未定":lang==="ko"?"날짜 미정":"Date TBA";const h=schedRow(Object.assign({},it,{date_tbd:false}),past);return h.replace(/<span class="d">[\s\S]*?<\/small><\/span>/,`<span class="d">${it.date.slice(0,4)}.${it.date.slice(5,7)}<small>${tbd}</small></span>`)}
 function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":u("wd")[k];return `${d.slice(0,4)}.${d.slice(5,7)}.${d.slice(8)}<small>${w}</small>`}
 function kindCls(k){return k==="テレビ"?"tv":(k==="記念日"||k==="公演")?"big":""}
 function schedRow(it,past){
+  if(it.date_tbd) return schedRowTbd(it,past);
   const T=it._ann?(lang==="ja"?it.title:it._ann.n?u("ann")(tr(it._ann.t),it._ann.n):tr(it._ann.t)):tr(it.title);
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
