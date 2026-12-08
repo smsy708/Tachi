@@ -200,7 +200,8 @@ blockquote.essay footer{font-family:var(--f-mono);font-size:12px;color:var(--mut
 .sched .d small{display:block;color:var(--mute);font-size:11px}
 .sched .k{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 6px;text-align:center;color:var(--mute);justify-self:start}
 .sched .k.tv{border-color:var(--nemo);color:var(--nemo)}
-.sched .k.big{border-color:var(--peach);color:var(--peach)}
+.sched .k.big{border-color:var(--peach);color:var(--sky,#0b1020);background:var(--peach);font-weight:700}
+.sched li.ev .b>a,.sched li.ev .b>.t{font-weight:700;font-size:1.08em;color:var(--peach)}
 .sched .b{min-width:0}
 .sched .w{font-size:12px;color:var(--nemo);font-weight:700;margin-right:6px}
 .sched .p{display:block;font-size:12px;color:var(--mute)}
@@ -243,6 +244,14 @@ blockquote.essay footer{font-family:var(--f-mono);font-size:12px;color:var(--mut
 .sup-list .ic{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line);display:block}
 .sup-list .b{min-width:0;overflow-wrap:anywhere}
 .sup-list small{display:block;color:var(--mute);font-size:12px}
+.sup-yt{margin-top:28px}
+.yt-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.yt-list a{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;height:100%;box-sizing:border-box}
+.yt-list a:hover{border-color:var(--peach)}
+.yt-list .ic{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+.yt-list b{display:block;color:var(--nemo);font-size:13px}
+.yt-list span.n{display:block;font-size:14px;font-weight:700}
+.yt-list small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .sup-list .price{display:block;font-family:var(--f-mono);font-size:12px;color:var(--peach);margin-top:2px}
 
 /* picks */
@@ -464,6 +473,7 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
       <div class="sup-chat"><h3 data-i="sup_chat">プライベートチャット</h3><ul class="sup-list" id="sup-chats"></ul></div>
       <div class="sup-fc"><h3 data-i="sup_fc">ファンクラブ</h3><ul class="sup-list" id="sup-clubs"></ul></div>
     </div>
+    <div class="sup-yt" id="sup-yt-box" hidden><h3 data-i="sup_yt">メンバーのYouTube</h3><ul class="yt-list" id="sup-yt"></ul></div>
   </div>
 </section>
 
@@ -720,7 +730,7 @@ const KO = {
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
   nav_sky:"별자리",nav_hist:"참전 기록",nav_songs:"My Favorites",nav_likes:"좋아요·답장",nav_essay:"KARA와 나",nav_intro:"KARA 입문",nav_col:"컬렉션",
   motto_sub:"추억들은 별자리처럼.",
-  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 DVD",picks_h:"특히 추천하고 싶은 DVD",picks_lead:"몇 번이고 다시 본 DVD들. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
+  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 DVD",picks_h:"특히 추천하고 싶은 DVD",picks_lead:"몇 번이고 다시 본 DVD들. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_yt:"멤버들의 YouTube",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
   sky_h:"추억의 별자리",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
   lg1:"KARA (그룹)",lg2:"멤버 솔로",lg3:"그 외 (IU·소녀시대 등)",lg4:"큰 별=현장 / 작은 별=라이브뷰잉·스트리밍",
   hist_h:"공연·이벤트 참전 기록",hist_lead:"현장도, 라이브뷰잉도, 스트리밍도. 숫자는 목록에서 자동으로 세고 있어요.",
@@ -736,7 +746,7 @@ const EN = {
   ph_more:"See more photos on Instagram",
   c1:"Since 2010.08.30",days:" days",c1s:"Since the day I saw KARA on TV and became a fan",c2:"Until the 20th anniversary",c3:"Concerts & events attended",times:"",
   sched_h:"KARA's Upcoming Schedule",sched_note:"(selected highlights)",sched_recent:"Recent appearances & events",
-  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",
+  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",sup_yt:"Members' YouTube",
   songs_h:"My Favorites",
   tags_h:"Hashtags to Check on X",tags_lead:"Tap to open posts with that hashtag on X.",
   sky_h:"Constellation of Memories",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
@@ -1053,14 +1063,14 @@ const WD="日月火水木金土";
 /* 日付未定（月だけ決まっている）の予定：「2027.01 日付未定」と出す */
 function schedRowTbd(it,past){const tbd=lang==="ja"?"日付未定":lang==="ko"?"날짜 미정":"Date TBA";const h=schedRow(Object.assign({},it,{date_tbd:false}),past);return h.replace(/<span class="d">[\s\S]*?<\/small><\/span>/,`<span class="d">${it.date.slice(0,4)}.${it.date.slice(5,7)}<small>${tbd}</small></span>`)}
 function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":u("wd")[k];return `${d.slice(0,4)}.${d.slice(5,7)}.${d.slice(8)}<small>${w}</small>`}
-function kindCls(k){return k==="テレビ"?"tv":(k==="記念日"||k==="公演")?"big":""}
+function kindCls(k){return k==="テレビ"?"tv":(k==="イベント"||k==="公演")?"big":""}
 function schedRow(it,past){
   if(it.date_tbd) return schedRowTbd(it,past);
   const T=it._ann?(lang==="ja"?it.title:it._ann.n?u("ann")(tr(it._ann.t),it._ann.n):tr(it._ann.t)):tr(it.title);
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
   const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
-  return `<li class="${String(past).replace("true","past").replace("false","")}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b"><span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
+  return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b"><span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
 const ANNIV_DAYS=30;
@@ -1116,6 +1126,8 @@ function renderSupport(d){
   const row=x=>`<li><span class="w">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}${esc(tr(x.who))}</span><span class="b">${link(x.url,tr(x.name))}<span class="price">${x.price?esc(tr(x.price))+(J?"（税込）":u("taxIn")):(J?"料金はアプリ内で確認":u("priceApp"))}</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></li>`;
   document.getElementById("sup-clubs").innerHTML=(d.clubs||[]).map(row).join("");
   document.getElementById("sup-chats").innerHTML=(d.chats||[]).map(row).join("");
+  const yt=d.youtube||[];document.getElementById("sup-yt-box").hidden=!yt.length;
+  document.getElementById("sup-yt").innerHTML=yt.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}<span><b>${esc(tr(x.who))}</b><span class="n">${esc(x.name)} ↗</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></a></li>`).join("");
 }
 const supP=fetch("support.json").then(r=>r.ok?r.json():Promise.reject()).then(renderSupport).catch(()=>{document.getElementById("support").hidden=true});
 supP.finally(()=>

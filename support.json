@@ -1,5 +1,5 @@
 {
-  "_使い方": "campaigns は応援企画（協賛募集など）。start と end（YYYY-MM-DD）を入れると、その期間はページの一番上にも出る。clubs はファンクラブ、chats はプライベートチャット。どれも1件ずつ足す。url は入会ページ。 price は料金（税込）。 clubs・chats の icon は名前の横に丸く出す画像（icons/ 内、正方形）。",
+  "_使い方": "campaigns は応援企画（協賛募集など）。start と end（YYYY-MM-DD）を入れると、その期間はページの一番上にも出る。clubs はファンクラブ、chats はプライベートチャット。どれも1件ずつ足す。url は入会ページ。 price は料金（税込）。 clubs・chats の icon は名前の横に丸く出す画像（icons/ 内、正方形）。 youtube はメンバーのYouTubeチャンネル（name はチャンネル名、note はひとこと）。",
   "campaigns": [
     {
       "title": "KARA 20周年 お祝い広告企画（KAMILIA有志）",
@@ -91,6 +91,43 @@
       "note": "ファンクラブとグループチャットを兼ねる。時々ライブ配信あり。アーカイブが残らないことが多いので、入るなら早めがおすすめ",
       "price": "月800円（3か月 2,400円／12か月 8,640円）",
       "icon": "icons/youngji.jpg"
+    }
+  ],
+  "youtube": [
+    {
+      "who": "ギュリ",
+      "name": "나는규리여",
+      "url": "https://www.youtube.com/@gyulgyul521",
+      "icon": "icons/gyuri.jpg",
+      "note": "ギュリの個人チャンネル"
+    },
+    {
+      "who": "スンヨン",
+      "name": "CODE 한승연",
+      "url": "https://www.youtube.com/@code3520",
+      "icon": "icons/seungyeon.jpg",
+      "note": "スンヨンのいろいろな日常"
+    },
+    {
+      "who": "ニコル",
+      "name": "니콜 Cole Time",
+      "url": "https://www.youtube.com/@ColeTime",
+      "icon": "icons/nicole.jpg",
+      "note": "ニコルの個人チャンネル"
+    },
+    {
+      "who": "ジヨン",
+      "name": "내 이름은 강지영",
+      "url": "https://www.youtube.com/@내이름은강지영",
+      "icon": "icons/jiyoung.jpg",
+      "note": "日常の1秒・1分を残すチャンネル"
+    },
+    {
+      "who": "ヨンジ",
+      "name": "허자매",
+      "url": "https://www.youtube.com/@hursisters",
+      "icon": "icons/youngji.jpg",
+      "note": "お姉さんのソンヨンさんとの姉妹チャンネル"
     }
   ]
 }
