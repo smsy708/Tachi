@@ -225,6 +225,9 @@ blockquote.essay footer{font-family:var(--f-mono);font-size:12px;color:var(--mut
 .sup{display:grid;gap:12px;margin-bottom:28px}
 .camp{border:1px solid color-mix(in srgb,var(--peach) 50%,transparent);border-radius:12px;padding:16px 18px;display:grid;gap:4px;background:color-mix(in srgb,var(--peach) 7%,transparent)}
 .camp .top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.rumor{display:flex;gap:10px;align-items:baseline;margin:0 0 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--ink,inherit);font-size:14px}
+.rumor .tag{flex:none;font:500 11px var(--f-mono);letter-spacing:.1em;color:var(--peach);border:1px solid var(--peach);border-radius:3px;padding:1px 6px}
+.rumor small{color:var(--mute)}
 .camp .tag{font:500 11px var(--f-mono);letter-spacing:.1em;color:var(--sky);background:var(--peach);border-radius:3px;padding:1px 6px}
 .camp b{font-family:var(--f-disp);font-size:18px}
 .camp .dl{font-family:var(--f-mono);font-size:12px;color:var(--peach)}
@@ -439,6 +442,7 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
     <p class="eyebrow">Schedule</p>
     <h2><span data-i="sched_h">KARAの主な予定・出演番組</span><small class="h2-note" data-i="sched_note">（抜粋して紹介します）</small></h2>
     <p class="lead" id="sched-lead">KARAとメンバーの、発売・イベント・テレビ出演・記念日。</p>
+    <div id="sched-rumor"></div>
     <ul class="sched" id="sched-up"></ul>
     <p class="sched-sub" data-i="sched_recent">最近の出演・イベント</p>
     <ul class="sched" id="sched-past"></ul>
@@ -1075,6 +1079,8 @@ let SCHED=null;
 RR.push(()=>{if(SCHED)renderSchedule(SCHED)});
 function renderSchedule(data){
   SCHED=data;const J=lang==="ja";
+  /* 噂情報：公式発表の前の話。日付が決まっていないので一覧とは別に出す */
+  document.getElementById("sched-rumor").innerHTML=(data.rumors||[]).map(r=>`<p class="rumor"><span class="tag">${J?"噂":lang==="ko"?"소문":"RUMOR"}</span><span>${esc(tr(r.text))}${r.note?` <small>${esc(tr(r.note))}</small>`:""}</span></p>`).join("");
   const items=(data.items||[]).filter(annivNear).concat(annivItems(data.anniversaries)).sort((a,b)=>a.date<b.date?-1:1);
   const up=items.filter(i=>i.date>=TODAY);
   const recentFrom=iso(new Date(today.getTime()-60*DAY));
