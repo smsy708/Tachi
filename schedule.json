@@ -1,5 +1,5 @@
 {
-  "_使い方": "予定を1件ずつ items に足す。kind は 発売・イベント・公演・テレビ・映画・記念日 のどれか。申し込みがあるものは apply に start と end（YYYY-MM-DD）を入れると、その期間だけページの一番上に出る。anniversaries は毎年くり返す記念日（誕生日など）。date は最初の年月日、count を \"周年\" にすると「◯周年」を自動で付ける。記念日は当日まで30日以内になったときだけ表示される。 rumors は噂情報（公式発表前の話）。text と note を書くと、予定の上に「噂」の印を付けて出る。発表されたら items に移して rumors から消す。 日付が決まっていず月だけ分かっているものは date をその月の末日にして \"date_tbd\": true を付けると「2027.01 日付未定」と出る。",
+  "_使い方": "予定を1件ずつ items に足す。kind は 発売・イベント・公演・テレビ・映画・記念日 のどれか。申し込みがあるものは apply に start と end（YYYY-MM-DD）を入れると、その期間だけページの一番上に出る。anniversaries は毎年くり返す記念日（誕生日など）。date は最初の年月日、count を \"周年\" にすると「◯周年」を自動で付ける。記念日は当日まで30日以内になったときだけ表示される。 rumors は噂情報（公式発表前の話）。text と note を書くと、予定の上に「噂」の印を付けて出る。発表されたら items に移して rumors から消す。 日付が決まっていず月だけ分かっているものは date をその月の末日にして \"date_tbd\": true を付けると「2027.01 日付未定」と出る。 country は日本なら \"JP\"、韓国なら \"KR\"（日付の横に「日本」「韓国」の印が出る）。",
   "updated": "2026-12-09",
   "items": [
     {
@@ -8,7 +8,8 @@
       "who": "ギュリ",
       "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
       "place": "ロッテ百貨店 蚕室店（ソウル）",
-      "url": "https://www.instagram.com/makgyuri/"
+      "url": "https://www.instagram.com/makgyuri/",
+      "country": "KR"
     },
     {
       "kind": "イベント",
@@ -16,7 +17,8 @@
       "who": "ギュリ",
       "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
       "place": "ロッテ百貨店 仁川店",
-      "url": "https://www.instagram.com/makgyuri/"
+      "url": "https://www.instagram.com/makgyuri/",
+      "country": "KR"
     },
     {
       "kind": "テレビ",
@@ -25,7 +27,8 @@
       "who": "ジヨン",
       "title": "真剣遊戯！THEバトルSHOW",
       "place": "フジテレビ",
-      "url": "https://www.fujitv.co.jp/the_battle_show/"
+      "url": "https://www.fujitv.co.jp/the_battle_show/",
+      "country": "JP"
     },
     {
       "kind": "イベント",
@@ -33,7 +36,8 @@
       "who": "ギュリ",
       "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
       "place": "ロッテ百貨店 釜山光復店／新世界センタムシティ店（釜山）",
-      "url": "https://www.instagram.com/makgyuri/"
+      "url": "https://www.instagram.com/makgyuri/",
+      "country": "KR"
     },
     {
       "kind": "発売",
@@ -41,7 +45,8 @@
       "who": "スンヨン",
       "title": "写真集『Inside You, Inside Me』発売（宝島社）",
       "place": "",
-      "url": "https://fansy-hanseungyeon.jp/contents/1118796"
+      "url": "https://fansy-hanseungyeon.jp/contents/1118796",
+      "country": "JP"
     },
     {
       "kind": "イベント",
@@ -49,7 +54,8 @@
       "who": "ギュリ",
       "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
       "place": "ロッテ百貨店 江南店（ソウル）",
-      "url": "https://www.instagram.com/makgyuri/"
+      "url": "https://www.instagram.com/makgyuri/",
+      "country": "KR"
     },
     {
       "kind": "イベント",
@@ -63,7 +69,8 @@
         "start": "2026-10-16",
         "end": "2026-11-01",
         "label": "イベントチケット抽選"
-      }
+      },
+      "country": "JP"
     },
     {
       "kind": "イベント",
@@ -76,7 +83,8 @@
         "start": "2026-10-16",
         "end": "2026-11-01",
         "label": "イベントチケット抽選"
-      }
+      },
+      "country": "JP"
     },
     {
       "kind": "テレビ",
@@ -85,7 +93,8 @@
       "who": "ジヨン",
       "title": "クーパンプレイのバラエティ『日韓巫堂戦（한일 무당전）』配信開始",
       "place": "クーパンプレイ（韓国）",
-      "url": "https://www.coupangplay.com/"
+      "url": "https://www.coupangplay.com/",
+      "country": "KR"
     },
     {
       "kind": "テレビ",
@@ -94,7 +103,8 @@
       "who": "ジヨン",
       "title": "SBS『バンド王（밴드왕）』に韓国側マスターとして出演（日韓バンドオーディション番組）",
       "place": "SBS（韓国）・2027年1月 初回放送予定",
-      "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=27058"
+      "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=27058",
+      "country": "KR"
     },
     {
       "kind": "映画",
@@ -102,7 +112,8 @@
       "who": "ジヨン",
       "title": "主演映画『過怠』公開",
       "place": "",
-      "url": "https://nakachikapictures.com/katai"
+      "url": "https://nakachikapictures.com/katai",
+      "country": "JP"
     }
   ],
   "anniversaries": [

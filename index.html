@@ -199,6 +199,9 @@ blockquote.essay footer{font-family:var(--f-mono);font-size:12px;color:var(--mut
 .sched .d{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .sched .d small{display:block;color:var(--mute);font-size:11px}
 .sched .k{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 6px;text-align:center;color:var(--mute);justify-self:start}
+.sched .cc{display:inline-block;font-size:10.5px;line-height:1.5;padding:0 6px;border-radius:999px;margin-right:6px;vertical-align:1px;font-weight:700}
+.sched .cc.jp{background:#f3d6dc;color:#7a1f35}
+.sched .cc.kr{background:#cfe0ff;color:#1c3d7a}
 .sched .k.tv{border-color:var(--nemo);color:var(--nemo)}
 .sched .k.big{border-color:var(--peach);color:var(--sky,#0b1020);background:var(--peach);font-weight:700}
 .sched li.ev .b>a,.sched li.ev .b>.t{font-weight:700;font-size:1.08em;color:var(--peach)}
@@ -1070,7 +1073,7 @@ function schedRow(it,past){
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
   const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
-  return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b"><span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
+  return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b">${it.country?`<span class="cc ${it.country==="KR"?"kr":"jp"}">${esc(tr(it.country==="KR"?"韓国":"日本"))}</span>`:""}<span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
 const ANNIV_DAYS=30;
