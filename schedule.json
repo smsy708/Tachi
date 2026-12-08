@@ -1,7 +1,23 @@
 {
   "_使い方": "予定を1件ずつ items に足す。kind は 発売・イベント・公演・テレビ・映画・記念日 のどれか。申し込みがあるものは apply に start と end（YYYY-MM-DD）を入れると、その期間だけページの一番上に出る。anniversaries は毎年くり返す記念日（誕生日など）。date は最初の年月日、count を \"周年\" にすると「◯周年」を自動で付ける。記念日は当日まで30日以内になったときだけ表示される。",
-  "updated": "2026-11-27",
+  "updated": "2026-12-09",
   "items": [
+    {
+      "kind": "イベント",
+      "date": "2026-11-19",
+      "who": "ギュリ",
+      "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
+      "place": "ロッテ百貨店 蚕室店（ソウル）",
+      "url": "https://www.instagram.com/makgyuri/"
+    },
+    {
+      "kind": "イベント",
+      "date": "2026-11-21",
+      "who": "ギュリ",
+      "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
+      "place": "ロッテ百貨店 仁川店",
+      "url": "https://www.instagram.com/makgyuri/"
+    },
     {
       "kind": "テレビ",
       "date": "2026-11-23",
@@ -12,12 +28,28 @@
       "url": "https://www.fujitv.co.jp/the_battle_show/"
     },
     {
+      "kind": "イベント",
+      "date": "2026-12-04",
+      "who": "ギュリ",
+      "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
+      "place": "ロッテ百貨店 釜山光復店／新世界センタムシティ店（釜山）",
+      "url": "https://www.instagram.com/makgyuri/"
+    },
+    {
       "kind": "発売",
       "date": "2026-12-10",
       "who": "スンヨン",
       "title": "写真集『Inside You, Inside Me』発売（宝島社）",
       "place": "",
       "url": "https://fansy-hanseungyeon.jp/contents/1118796"
+    },
+    {
+      "kind": "イベント",
+      "date": "2026-12-18",
+      "who": "ギュリ",
+      "title": "マッギュリ（ギュリのマッコリ）ポップアップ ギュリ来店日",
+      "place": "ロッテ百貨店 江南店（ソウル）",
+      "url": "https://www.instagram.com/makgyuri/"
     },
     {
       "kind": "イベント",
