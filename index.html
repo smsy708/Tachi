@@ -304,6 +304,7 @@ blockquote.essay footer{font-family:var(--f-mono);font-size:12px;color:var(--mut
 .lk-grid span b{color:var(--nemo);font-weight:700}
 .lk-grid span i{font-style:normal;font-family:var(--f-mono);color:var(--mute)}
 #likes-svg circle{cursor:pointer}
+#likes-svg.near{cursor:pointer}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:grid;grid-template-rows:auto 1fr auto;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .lb .bar2{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:14px}
 .lb .bar2 span i{font-style:normal;font-family:var(--f-mono);opacity:.7;margin-left:8px}
@@ -1059,7 +1060,7 @@ function renderLikesLead(){
     : `2023年から${LIKES.length}回。いちばん多いのは${by[0][0]}（${by[0][1]}回）。`;
 }
 (function(){
-  const svg=document.getElementById("likes-svg");
+  const svg=document.getElementById("likes-svg");const LKDOTS=[];
   const L=110,R=960,top=24,row=40;
   const a=new Date(2023,0,1).getTime(), b=new Date(2027,0,1).getTime();
   const x=d=>L+(new Date(d).getTime()-a)/(b-a)*(R-L);
@@ -1076,9 +1077,17 @@ function renderLikesLead(){
     const seen={};
     n.forEach(l=>{const k=l.d;seen[k]=(seen[k]||0)+1;const c=el("circle",{cx:x(l.d),cy:cy-(seen[k]-1)*7,r:5,fill:"#f6c2b0","fill-opacity":.85,tabindex:0,role:"button","aria-label":`${m} ${l.d} のスクショを開く`},svg);
       const tt=el("title",{},c);const rT=()=>{tt.textContent=`${tr(m)} ${l.d.replaceAll("-",".")}`;c.setAttribute("aria-label",tt.textContent)};rT();RR.push(rT);
-      c.addEventListener("click",()=>lbOpen(l.i));
+      LKDOTS.push({c,i:l.i});
       c.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();lbOpen(l.i)}});});
   });
+  /* 押しやすくする：点そのものでなく、押した場所にいちばん近い点を開く */
+  const near=ev=>{const m=svg.getScreenCTM();if(!m)return null;const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());
+    const lim=26/m.a;let best=null,bd=lim*lim;for(const s of LKDOTS){const dx=+s.c.getAttribute("cx")-pt.x,dy=+s.c.getAttribute("cy")-pt.y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=s}}return best};
+  const hv=el("circle",{class:"sel-hover",r:10,visibility:"hidden"},svg);
+  svg.addEventListener("click",ev=>{const s=near(ev);if(s)lbOpen(s.i)});
+  svg.addEventListener("pointermove",ev=>{if(ev.pointerType!=="mouse")return;const s=near(ev);svg.classList.toggle("near",!!s);
+    if(s){hv.setAttribute("cx",s.c.getAttribute("cx"));hv.setAttribute("cy",s.c.getAttribute("cy"));hv.setAttribute("visibility","visible");svg.appendChild(hv)}else hv.setAttribute("visibility","hidden")});
+  svg.addEventListener("pointerleave",()=>{hv.setAttribute("visibility","hidden");svg.classList.remove("near")});
 })();
 
 /* ===== 予定（schedule.json） ===== */
