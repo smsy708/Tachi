@@ -94,6 +94,12 @@ h2{font-family:var(--f-disp);font-weight:700;font-size:clamp(26px,4vw,36px);marg
 @media (prefers-reduced-motion:no-preference){.tw{animation:tw 3.2s ease-in-out infinite}}
 .sky-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
 .sky-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.sky-box svg.near{cursor:pointer}
+.sel-hover{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:1;pointer-events:none}
+.sky-nav{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.sky-nav button{font:inherit;font-size:13px;color:var(--ink,#e8ecff);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.sky-nav button:hover{border-color:var(--peach);color:var(--peach)}
+.sky-nav .n{font-family:var(--f-mono);font-size:12px;color:var(--mute)}
 .star-card{margin-top:14px;border-left:2px solid var(--peach);padding:6px 14px;min-height:64px}
 .star-card .d{font-family:var(--f-mono);color:var(--peach);font-size:13px}
 .star-card .t{font-weight:500}
@@ -508,6 +514,7 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
       <span><i style="background:var(--mute)"></i><span data-i="lg3">そのほか（IU・少女時代など）</span></span>
       <span data-i="lg4">大きい星＝現地／小さい星＝ライブビューイング・配信</span>
     </div>
+    <div class="sky-nav"><button type="button" id="sky-prev" data-i="sky_prev">← 前の星</button><button type="button" id="sky-next" data-i="sky_next">次の星 →</button><span class="n" id="sky-n"></span></div>
     <div class="star-card" id="star-card" aria-live="polite">
       <div class="d">2010.08.30</div>
       <div class="t">テレビでKARAを見て、ファンになった日</div>
@@ -733,7 +740,7 @@ const KO = {
   nav_sky:"별자리",nav_hist:"참전 기록",nav_songs:"My Favorites",nav_likes:"좋아요·답장",nav_essay:"KARA와 나",nav_intro:"KARA 입문",nav_col:"컬렉션",
   motto_sub:"추억들은 별자리처럼.",
   c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 DVD",picks_h:"특히 추천하고 싶은 DVD",picks_lead:"몇 번이고 다시 본 DVD들. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_yt:"멤버들의 YouTube",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
-  sky_h:"추억의 별자리",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
+  sky_h:"추억의 별자리",sky_prev:"← 이전 별",sky_next:"다음 별 →",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
   lg1:"KARA (그룹)",lg2:"멤버 솔로",lg3:"그 외 (IU·소녀시대 등)",lg4:"큰 별=현장 / 작은 별=라이브뷰잉·스트리밍",
   hist_h:"공연·이벤트 참전 기록",hist_lead:"현장도, 라이브뷰잉도, 스트리밍도. 숫자는 목록에서 자동으로 세고 있어요.",
   songs_h:"My Favorites",songs_lead:"곡마다 나의 추억을 적는 칸이 있어요.",
@@ -751,7 +758,7 @@ const EN = {
   sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",sup_yt:"Members' YouTube",
   songs_h:"My Favorites",
   tags_h:"Hashtags to Check on X",tags_lead:"Tap to open posts with that hashtag on X.",
-  sky_h:"Constellation of Memories",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
+  sky_h:"Constellation of Memories",sky_prev:"← Previous",sky_next:"Next →",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
   lg1:"KARA (group)",lg2:"Member solo",lg3:"Others (IU, Girls' Generation, etc.)",lg4:"Large star = in person / small star = live viewing or stream",
   hist_h:"Concerts & Events Attended",hist_lead:"In person, live viewings, and streams. The numbers are counted automatically from the list.",
   six_h:"Times I Met Each Member",six_note:"KARA concerts count for every member at the time, plus solo events.",cty_h:"By Country / Region",cty_note:"Counted by where the show took place. Live viewings and streams count toward the venue's location, even when I watched from Japan.",
@@ -858,7 +865,7 @@ function mark(c){
   selG.ring.setAttribute("cx",x);selG.ring.setAttribute("cy",y);
   sky.appendChild(selG); sky.appendChild(c);
 }
-let CUR=null,ORIG_SHOW=null;
+let CUR=null,ORIG_SHOW=null;const STARS=[];
 function showCard(e){
   CUR=e;
   card.innerHTML=`<div class="d">${e.date.replaceAll("-",".")}</div><div class="t">${esc(tr(e.artist))} ${esc(tr(e.title))}</div><div class="v">${esc(tr(e.venue))}${e.mode!=="現地"?`（${esc(tr(e.mode))}）`:""}</div>`;
@@ -873,7 +880,7 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
   el("text",{x:p.x,y:p.y-26,"text-anchor":"middle","font-size":12,fill:"#f6c2b0","font-family":"DM Mono, monospace"},sky).textContent="20100830";
   const c=el("circle",{cx:p.x,cy:p.y,r:7,fill:"#fff4ee",class:"star tw",tabindex:0,role:"button","aria-label":"2010年8月30日 テレビでKARAを見てファンになった日"},sky);
   const show=()=>{mark(c);CUR=null;card.innerHTML=`<div class="d">2010.08.30</div><div class="t">${lang==="ja"?"テレビでKARAを見て、ファンになった日":u("origT")}</div><div class="v">${lang==="ja"?"ここから星座が始まります":u("origV")}</div>`};ORIG_SHOW=show;
-  c.addEventListener("click",show);
+  STARS.push({c,show,date:"2010-08-30"});
   c.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show()}});
 })();
 events.forEach((e,i)=>{
@@ -886,13 +893,39 @@ events.forEach((e,i)=>{
   const c=el("circle",{cx:p.x,cy:p.y,r:an?6:live?4:2.4,fill:color[e.group],class:"star"+(hash("tw"+i)>.6?" tw":""),tabindex:0,role:"button","aria-label":`${e.date} ${e.artist} ${e.title}`},sky);
   if(c.classList.contains("tw")) c.style.animationDelay=(hash("d"+i)*3).toFixed(2)+"s";
   const pick=()=>{mark(c);showCard(e)};
-  c.addEventListener("click",pick);
+  STARS.push({c,show:pick,date:e.date});
   c.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick()}});
   e._star=c;
 });
 /* 最初は、いちばん新しいイベントの星を選んでおく */
 (()=>{const nd=new Date(),td=`${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,"0")}-${String(nd.getDate()).padStart(2,"0")}`;const past=events.filter(e=>e.date<=td);const last=(past.length?past:events).reduce((a,e)=>e.date>=a.date?e:a,(past.length?past:events)[0]);
   if(last){mark(last._star);showCard(last)}})();
+/* 押しやすくする：星そのものでなく、押した場所にいちばん近い星を選ぶ */
+STARS.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+const nIdx=()=>STARS.findIndex(s=>s.c===selStar);
+const rN=()=>{const i=nIdx();document.getElementById("sky-n").textContent=i<0?"":`${i+1} / ${STARS.length}`};
+const go=i=>{const s=STARS[(i+STARS.length)%STARS.length];s.show();rN()};
+function nearest(ev){
+  const m=sky.getScreenCTM();if(!m)return null;
+  const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());
+  const lim=28/m.a; let best=null,bd=lim*lim;
+  for(const s of STARS){const dx=+s.c.getAttribute("cx")-pt.x,dy=+s.c.getAttribute("cy")-pt.y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=s}}
+  return best;
+}
+const hov=el("circle",{class:"sel-hover",r:10,visibility:"hidden"},sky);
+sky.addEventListener("click",ev=>{const s=nearest(ev);if(s){s.show();rN()}});
+sky.addEventListener("pointermove",ev=>{
+  if(ev.pointerType!=="mouse")return;
+  const s=nearest(ev);sky.classList.toggle("near",!!s);
+  if(s&&s.c!==selStar){hov.setAttribute("cx",s.c.getAttribute("cx"));hov.setAttribute("cy",s.c.getAttribute("cy"));hov.setAttribute("visibility","visible");sky.appendChild(hov)}
+  else hov.setAttribute("visibility","hidden");
+});
+sky.addEventListener("pointerleave",()=>{hov.setAttribute("visibility","hidden");sky.classList.remove("near")});
+document.getElementById("sky-prev").addEventListener("click",()=>go(nIdx()-1));
+document.getElementById("sky-next").addEventListener("click",()=>go(nIdx()+1));
+STARS.forEach(s=>s.c.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){ev.preventDefault();go(nIdx()+(ev.key==="ArrowRight"?1:-1));selStar.focus()}}));
+STARS.forEach(s=>s.c.addEventListener("keyup",rN));
+rN();
 
 /* ===== 集計 ===== */
 const venues=new Set(events.filter(e=>e.venue).map(e=>e.venue.replace(/\s/g,"").replace(/[（(].*$/,"")));
