@@ -365,13 +365,22 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
 /* スマホ：横にめくるカード・タブで縦の長さを抑える */
 .sup-tabs{display:none}
 @media (max-width:640px){
-  section{padding-block:36px}
-  .lead{margin-bottom:18px;font-size:14px}
-  header.hero{padding-block:32px 28px}
-  .avatar{width:88px;height:88px}
-  .hero-grid{gap:18px}
-  .motto{margin-top:18px}
-  .counters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+  body{font-size:14px;line-height:1.7}
+  section{padding-block:26px}
+  section[id]{scroll-margin-top:48px}
+  h2{font-size:20px;margin-bottom:4px}
+  .eyebrow{font-size:10px;margin-bottom:2px}
+  .lead{margin-bottom:14px;font-size:13px;line-height:1.65}
+  header.hero{padding-block:22px 20px}
+  .hero h1{font-size:21px}
+  .hero .meta{font-size:12px;margin-top:6px}
+  .avatar{width:72px;height:72px}
+  .hero-grid{gap:14px}
+  .motto{margin-top:14px;font-size:17px}
+  .motto-sub{font-size:12px}
+  .links{margin-top:14px;gap:8px}
+  .pill{font-size:12px;padding:3px 12px}
+  .counters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
   .counter{padding:10px}
   .counter .k{font-size:10px;line-height:1.4}
   .counter .v{font-size:18px}
