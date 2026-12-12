@@ -1,6 +1,12 @@
 {
- "_使い方": "写真は表示のたびにランダムな順番で流れる。src は photos/ 内の画像、date は撮影日（説明欄に出る）、caption はひとこと（なくてもよい）。",
+ "_使い方": "写真は表示のたびにランダムな順番で流れる。src は photos/ 内の画像、date は撮影日（説明欄に出る）、caption はひとこと（なくてもよい）。 pin:true の写真は毎回いちばん最初に出す（残りはランダム）。",
  "photos": [
+  {
+   "src": "photos/2022-06-11_01.jpg",
+   "caption": "KAMILIA DAY（Instagram @thesy88 より）",
+   "date": "2022-06-11",
+   "pin": true
+  },
   {
    "src": "photos/2024-08-22_01.jpg",
    "caption": "",

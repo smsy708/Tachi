@@ -1297,6 +1297,8 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const ph=(d.photos||[]).slice(); if(!ph.length) return;
   /* 開くたびに順番をランダムに並べ替える */
   for(let i=ph.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ph[i],ph[j]]=[ph[j],ph[i]]}
+  /* pin:true の写真（2022.06.11 KAMILIAデーの集合写真）は毎回いちばん最初に */
+  ph.sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
   const box=document.getElementById("show"), n=ph.length;
   const fig=(p,i,clone)=>`<figure${clone?' aria-hidden="true"':""}><img class="bg" src="${esc(p.src)}" alt="" aria-hidden="true" loading="${i<3?"eager":"lazy"}"><img src="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}">${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
   /* 末尾に先頭3枚の写しを付けて、最後から最初へ切れ目なくつなぐ */
