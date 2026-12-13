@@ -436,6 +436,52 @@ body:not(.offer-page) #offer{display:none}
 body.offer-page>header.hero,body.offer-page>section:not(#offer){display:none}
 body.offer-page #offer{border-top:0;min-height:100vh}
 .of-back{margin:0 0 18px;font-size:14px}.of-back a{color:var(--star);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;display:inline-block}.of-back a:hover{border-color:var(--peach)}
+/* ===== 見た目の改善（2026-12） ===== */
+/* メニュー：その他 */
+nav.top .more{position:relative;flex:none}
+.more-btn{background:none;border:0;color:var(--mute);font:13px var(--f-body);cursor:pointer;padding:4px 2px;white-space:nowrap;position:relative}
+.more-btn:hover,.more-btn[aria-expanded="true"]{color:var(--star)}
+.more-btn.on{color:var(--star)}
+.more-btn.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--peach)}
+.more-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:170px;display:flex;flex-direction:column;padding:6px;background:color-mix(in srgb,var(--sky-2) 96%,transparent);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.more-menu a{color:var(--mute);text-decoration:none;font-size:13px;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.more-menu a:hover,.more-menu a.on{color:var(--star);background:color-mix(in srgb,var(--nemo) 14%,transparent)}
+nav.top .wrap{gap:14px}
+/* 冒頭：大きな言葉と、またたく星 */
+header.hero{position:relative;overflow:hidden}
+header.hero>.wrap{position:relative;z-index:1}
+.hero-stars,.hero-stars::after{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(1.2px 1.2px at 8% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 22% 8%,#cfe0ff 60%,transparent),radial-gradient(1.5px 1.5px at 37% 26%,#fff 60%,transparent),radial-gradient(1px 1px at 52% 12%,#f6c2b0 60%,transparent),radial-gradient(1.3px 1.3px at 66% 30%,#fff 60%,transparent),radial-gradient(1px 1px at 78% 9%,#cfe0ff 60%,transparent),radial-gradient(1.6px 1.6px at 90% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 95% 5%,#fff 60%,transparent),radial-gradient(1px 1px at 45% 4%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 15% 34%,#cfe0ff 60%,transparent)}
+.hero-stars::after{content:"";background-image:radial-gradient(1px 1px at 12% 6%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 30% 15%,#f6c2b0 60%,transparent),radial-gradient(1px 1px at 58% 22%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 72% 16%,#fff 60%,transparent),radial-gradient(1px 1px at 84% 33%,#cfe0ff 60%,transparent),radial-gradient(1.5px 1.5px at 40% 36%,#fff 60%,transparent),radial-gradient(1px 1px at 4% 28%,#fff 60%,transparent)}
+@keyframes twk{0%,100%{opacity:.9}50%{opacity:.25}}
+@media (prefers-reduced-motion:no-preference){.hero-stars{animation:twk 4.5s ease-in-out infinite}.hero-stars::after{animation:twk 3.2s ease-in-out infinite reverse}}
+.hero h1{font-size:clamp(26px,4.2vw,38px)}
+.motto{font-size:clamp(26px,5.2vw,44px);margin:36px 0 6px;letter-spacing:.04em;line-height:1.35;text-shadow:0 0 24px color-mix(in srgb,var(--peach) 35%,transparent)}
+.motto-sub{font-size:14px;letter-spacing:.08em}
+/* セクションのメリハリ：1つおきに帯、見出しの上に星 */
+body>section:nth-of-type(even){background:linear-gradient(180deg,color-mix(in srgb,var(--sky-2) 55%,transparent),color-mix(in srgb,var(--sky-2) 25%,transparent))}
+.eyebrow::before{content:"✦";color:var(--peach);margin-right:8px;letter-spacing:0}
+section{padding-block:64px}
+@media (max-width:640px){section{padding-block:40px}}
+/* 予定：タイトルは白、触れたときだけ下線 */
+.sched .b>a{color:var(--star);text-decoration:none;font-weight:500}
+.sched .b>a::after{content:"↗";margin-left:4px;font-size:.8em;color:var(--mute)}
+.sched .b>a:hover{text-decoration:underline;text-decoration-color:var(--peach);text-underline-offset:3px}
+.sched li{transition:background .2s;border-radius:6px}
+@media (hover:hover){.sched li:hover{background:color-mix(in srgb,var(--nemo) 7%,transparent)}}
+.sched .d{font-weight:500}
+.sched .k{border-radius:999px;padding:0 8px;line-height:1.7}
+/* 参戦歴の数字 */
+.stat .v{color:var(--peach);font-size:40px}
+/* カード：触れると少し浮く */
+.song,.tags li,.hl article:not(:has(iframe)):not(:has(.twitter-tweet-rendered)),.counter{transition:transform .2s ease,border-color .2s,box-shadow .2s}
+@media (hover:hover){.song:hover,.tags li:hover,.hl article:not(:has(iframe)):not(:has(.twitter-tweet-rendered)):hover,.counter:hover{transform:translateY(-3px);border-color:var(--nemo);box-shadow:0 10px 28px -12px color-mix(in srgb,var(--nemo) 55%,transparent)}}
+/* スクロールでふわっと */
+@media (prefers-reduced-motion:no-preference){.rv-on .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.rv-on .rv.in{opacity:1;transform:none}}
+/* 上に戻る */
+.to-top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--sky-2) 90%,transparent);color:var(--star);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s,border-color .2s;backdrop-filter:blur(6px)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{border-color:var(--peach);color:var(--peach)}
 </style>
 
 <nav class="top" aria-label="ページ内">
@@ -445,14 +491,19 @@ body.offer-page #offer{border-top:0;min-height:100vh}
       <li><a href="#photos" data-i="nav_ph">写真</a></li>
       <li><a href="#schedule" data-i="nav_sched">予定</a></li>
       <li><a href="#support" data-i="nav_sup">応援</a></li>
-      <li><a href="#songs" data-i="nav_songs">My Favorites</a></li>
-      <li><a href="#tags" data-i="nav_tags">ハッシュタグ</a></li>
       <li><a href="#sky" data-i="nav_sky">星座</a></li>
       <li><a href="#history" data-i="nav_hist">参戦歴</a></li>
-      <li><a href="#picks" data-i="nav_picks">おすすめDVD</a></li>
-      <li><a href="#likes" data-i="nav_likes">いいね・返信</a></li>
-      <li><a href="#highlights" data-i="nav_hl">ハイライト</a></li>
     </ul>
+    <div class="more">
+      <button type="button" class="more-btn" aria-expanded="false" aria-haspopup="true"><span data-i="nav_more">その他</span> ▾</button>
+      <div class="more-menu" hidden>
+        <a href="#songs" data-i="nav_songs">My Favorites</a>
+        <a href="#tags" data-i="nav_tags">ハッシュタグ</a>
+        <a href="#picks" data-i="nav_picks">おすすめDVD</a>
+        <a href="#likes" data-i="nav_likes">いいね・返信</a>
+        <a href="#highlights" data-i="nav_hl">ハイライト</a>
+      </div>
+    </div>
     <div class="lang" role="group" aria-label="言語">
       <button id="lang-ja" aria-pressed="true">JA</button>
       <button id="lang-ko" aria-pressed="false">KO</button>
@@ -464,6 +515,7 @@ body.offer-page #offer{border-top:0;min-height:100vh}
 <aside class="notice" id="notice" aria-label="申し込み受付中のイベント"><div class="wrap" id="notice-body"><div class="item"><span class="tag quiet">INFO</span><span>予定を読み込んでいます</span></div></div></aside>
 
 <header class="hero" id="top">
+  <div class="hero-stars" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="avatar"><img src="profile.jpg" alt="Tachiのプロフィール写真"></div>
@@ -830,6 +882,7 @@ const KO = {
   of_tv9:"2024년 12월　후지TV 「도주중」 섣달그믐 SP (지영, 도주자로 참가)",of_ji_10:"후지TV 「도주중」 섣달그믐 SP에 도주자로 출연 (2024년 12월)",of_ji_11:"후지TV 「진검유희! THE 배틀 SHOW」 출연 (2026년 11월)",
   of_tv10:"2022년 12월　TV아사히 「뮤직 스테이션 울트라 SUPER LIVE 2022」, 후지TV 「도주중」 섣달그믐 SP (「헌터 VS 슈퍼스타」에 참가), TBS 「CDTV 라이브! 라이브! 연말 스페셜」 (KARA, 재결합 직후 연말 특집)",
   of_back:"← 돌아가기",
+  nav_more:"더보기",
   nav_sched:"일정",nav_dome:"도쿄돔으로",sched_h:"KARA 주요 일정·출연 프로그램",sched_note:"（일부만 소개합니다）",sched_recent:"최근 출연·이벤트",
   dome_h:"다시 한번, 도쿄돔으로",dome_lead:"2013년 1월 6일, KARA는 한국 걸그룹 최초로 도쿄돔 단독 공연을 열었고 약 4만 5천 명이 모였습니다. 데뷔 20주년을 앞두고 규리도 다시 돔에서 공연하고 싶다고 말했어요. 그 풍경을 다시 보기 위해 이 페이지를 만들었습니다.",
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
@@ -856,6 +909,7 @@ const EN = {
   of_tv9:"Dec 2024 — Fuji TV “Run for Money: Tosochu” New Year’s Eve special (Jiyoung, as a runner)",of_ji_10:"Runner on Fuji TV’s “Run for Money: Tosochu” New Year’s Eve special (Dec 2024)",of_ji_11:"Appeared on Fuji TV’s “Shinken Yugi! THE Battle SHOW” (Nov 2026)",
   of_tv10:"Dec 2022 — TV Asahi “Music Station Ultra SUPER LIVE 2022”, Fuji TV “Run for Money: Tosochu” New Year’s Eve special (“Hunters vs Superstars” round), TBS “CDTV Live! Live! New Year’s Eve special” (KARA, right after their reunion)",
   of_back:"← Back",
+  nav_more:"More",
   nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"DVDs",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
   motto_sub:"Memories, like constellations",
   ph_more:"See more photos on Instagram",
@@ -1346,11 +1400,11 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
 
 
 /* 上のメニュー：いま見ている欄を下線で示し、スマホではその項目が見える位置まで横に送る */
-(()=>{const ul=document.querySelector("nav.top ul"), links=[...ul.querySelectorAll("a")];
+(()=>{const ul=document.querySelector("nav.top ul"), links=[...document.querySelectorAll("nav.top ul a, nav.top .more-menu a")], mb=document.querySelector("nav.top .more-btn");
   const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
   let curA=null;
-  const setOn=a=>{if(a===curA)return;curA=a;links.forEach(x=>{x.classList.toggle("on",x===a);x.toggleAttribute("aria-current",x===a)});
-    if(a&&ul.scrollWidth>ul.clientWidth){const l=a.offsetLeft-ul.clientWidth/2+a.offsetWidth/2;ul.scrollTo({left:l,behavior:"smooth"})}};
+  const setOn=a=>{if(a===curA)return;curA=a;links.forEach(x=>{x.classList.toggle("on",x===a);x.toggleAttribute("aria-current",x===a)});mb.classList.toggle("on",!!a&&!!a.closest(".more-menu"));
+    if(a&&ul.contains(a)&&ul.scrollWidth>ul.clientWidth){const l=a.offsetLeft-ul.clientWidth/2+a.offsetWidth/2;ul.scrollTo({left:l,behavior:"smooth"})}};
   const pick=()=>{const y=innerHeight*0.3;let hit=null;for(const s of secs){if(s.hidden)continue;const r=s.getBoundingClientRect();if(r.top<=y)hit=s}
     setOn(hit?links.find(a=>a.getAttribute("href")==="#"+hit.id):null)};
   const end=()=>ul.classList.toggle("at-end",ul.scrollLeft+ul.clientWidth>=ul.scrollWidth-4);
@@ -1417,5 +1471,43 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   document.getElementById("of-back").addEventListener("click",e=>{if(fromSite){e.preventDefault();history.back()}else savedY=0});
   window.addEventListener("hashchange",route);
   route();
+})();
+</script>
+
+<button type="button" class="to-top" aria-label="ページの先頭へ" title="ページの先頭へ">↑</button>
+<script>
+/* 見た目の改善：その他メニュー・ふわっと表示・上に戻る・数字のカウントアップ */
+(function(){
+  const mb=document.querySelector(".more-btn"), mm=document.querySelector(".more-menu");
+  const close=()=>{mm.hidden=true;mb.setAttribute("aria-expanded","false")};
+  mb.addEventListener("click",e=>{e.stopPropagation();const o=mm.hidden;mm.hidden=!o;mb.setAttribute("aria-expanded",String(o))});
+  mm.addEventListener("click",close);
+  document.addEventListener("click",e=>{if(!e.target.closest(".more"))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce&&"IntersectionObserver" in window){
+    document.documentElement.classList.add("rv-on");
+    const els=document.querySelectorAll("body>section>.wrap>*");
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+    els.forEach(el=>{el.classList.add("rv");io.observe(el)});
+    /* ページ内リンクで飛んだ先は、すぐ見えるようにする */
+    addEventListener("hashchange",()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll(".rv").forEach(x=>x.classList.add("in"))});
+    if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll(".rv").forEach(x=>x.classList.add("in"))}
+  }
+
+  const tt=document.querySelector(".to-top");
+  const tog=()=>tt.classList.toggle("show",scrollY>innerHeight*1.2);
+  addEventListener("scroll",tog,{passive:true});tog();
+  tt.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
+
+  const st=document.getElementById("stats");
+  if(st&&!reduce&&"IntersectionObserver" in window){
+    const io2=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io2.disconnect();
+      st.querySelectorAll(".stat .v").forEach(v=>{const n=parseInt(v.textContent,10);if(!(n>0)||String(n)!==v.textContent.trim())return;
+        const t0=performance.now(),D=1100;const step=t=>{const p=Math.min(1,(t-t0)/D);v.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else v.textContent=n};
+        v.textContent="0";requestAnimationFrame(step)})},{threshold:.4});
+    io2.observe(st);
+  }
 })();
 </script>
