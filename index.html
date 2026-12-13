@@ -3,6 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tachi | 추억들은 별자리처럼</title>
+<meta name="description" content="KAMILIA（KARAファン）Tachiのページ。KARAの予定・応援の窓口・参戦歴・思い出の星座。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smsy708.github.io/Tachi/">
+<meta property="og:title" content="Tachi | 추억들은 별자리처럼">
+<meta property="og:description" content="KAMILIA（KARAファン）Tachiのページ。KARAの予定・応援の窓口・参戦歴・思い出の星座。">
+<meta property="og:image" content="https://smsy708.github.io/Tachi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#06080f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gowun+Batang:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
 <style>
@@ -482,6 +494,37 @@ section{padding-block:64px}
 .to-top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--sky-2) 90%,transparent);color:var(--star);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s,border-color .2s;backdrop-filter:blur(6px)}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 .to-top:hover{border-color:var(--peach);color:var(--peach)}
+/* ===== 演出と仕上げ（2026-12 第2弾） ===== */
+/* 流れ星 */
+.meteor{position:absolute;top:10%;left:78%;width:130px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);transform-origin:left center;opacity:0}
+.meteor.m2{top:4%;left:42%;width:90px}
+@keyframes meteor{0%{opacity:0;transform:translate(0,0) rotate(160deg)}1%{opacity:1}7%{opacity:0;transform:translate(-380px,138px) rotate(160deg)}100%{opacity:0;transform:translate(-380px,138px) rotate(160deg)}}
+@media (prefers-reduced-motion:no-preference){.meteor{animation:meteor 11s linear 2s infinite}.meteor.m2{animation-duration:17s;animation-delay:7s}}
+/* 星座がつながる */
+.sky-anim .star{fill-opacity:0;transition:fill-opacity .5s ease}
+.sky-anim .star.lit{fill-opacity:1}
+/* 年ごとの開閉 */
+details.year{interpolate-size:allow-keywords}
+details.year::details-content{height:0;overflow:clip;transition:height .4s ease,content-visibility .4s allow-discrete}
+details.year[open]::details-content{height:auto}
+details.year summary::after{display:inline-block;transition:transform .3s ease}
+details.year[open] summary::after{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){details.year::details-content{transition:none}}
+/* あと○日 */
+.sched .soon{display:inline-block;font-size:10.5px;line-height:1.6;padding:0 7px;border-radius:999px;margin-right:6px;vertical-align:1px;font-weight:700;color:var(--peach);border:1px solid var(--peach)}
+.sched .soon.now{background:var(--peach);color:var(--sky)}
+/* 一番下 */
+footer.site{position:relative;padding-block:44px 64px;background:radial-gradient(700px 220px at 50% 0%,color-mix(in srgb,var(--nemo) 10%,transparent),transparent 70%)}
+.foot-in{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.foot-in p{margin:0}
+.foot-brand{font-family:var(--f-disp);font-size:20px;color:var(--star);letter-spacing:.06em}
+.foot-star{color:var(--peach)}
+.foot-motto{font-family:var(--f-ko);font-size:15px;color:var(--peach);margin-left:10px;letter-spacing:.02em}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.foot-links a{color:var(--mute);text-decoration:none}
+.foot-links a:hover{color:var(--star)}
+.foot-note{font-size:12px;color:var(--mute)}
+@media (max-width:520px){.foot-motto{display:block;margin:4px 0 0}}
 </style>
 
 <nav class="top" aria-label="ページ内">
@@ -515,7 +558,7 @@ section{padding-block:64px}
 <aside class="notice" id="notice" aria-label="申し込み受付中のイベント"><div class="wrap" id="notice-body"><div class="item"><span class="tag quiet">INFO</span><span>予定を読み込んでいます</span></div></div></aside>
 
 <header class="hero" id="top">
-  <div class="hero-stars" aria-hidden="true"></div>
+  <div class="hero-stars" aria-hidden="true"><span class="meteor"></span><span class="meteor m2"></span></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="avatar"><img src="profile.jpg" alt="Tachiのプロフィール写真"></div>
@@ -756,6 +799,14 @@ section{padding-block:64px}
   </div>
 </section>
 
+<footer class="site">
+  <div class="wrap foot-in">
+    <p class="foot-brand"><span class="foot-star">✦</span> Tachi <span class="foot-motto">추억들은 별자리처럼</span></p>
+    <p class="foot-links"><a href="https://x.com/_smsy708" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/_smsy708" target="_blank" rel="noopener">Instagram</a><a href="#top" class="foot-top" data-i="foot_top">ページの先頭へ ↑</a></p>
+    <p class="foot-note" data-i="foot">KARA公式サイトではない、ファン個人のページです。</p>
+  </div>
+</footer>
+
 
 <script>
 /* ===== 参戦歴（litlinkの記載をそのまま） ===== */
@@ -882,7 +933,7 @@ const KO = {
   of_tv9:"2024년 12월　후지TV 「도주중」 섣달그믐 SP (지영, 도주자로 참가)",of_ji_10:"후지TV 「도주중」 섣달그믐 SP에 도주자로 출연 (2024년 12월)",of_ji_11:"후지TV 「진검유희! THE 배틀 SHOW」 출연 (2026년 11월)",
   of_tv10:"2022년 12월　TV아사히 「뮤직 스테이션 울트라 SUPER LIVE 2022」, 후지TV 「도주중」 섣달그믐 SP (「헌터 VS 슈퍼스타」에 참가), TBS 「CDTV 라이브! 라이브! 연말 스페셜」 (KARA, 재결합 직후 연말 특집)",
   of_back:"← 돌아가기",
-  nav_more:"더보기",
+  nav_more:"더보기",foot_top:"맨 위로 ↑",
   nav_sched:"일정",nav_dome:"도쿄돔으로",sched_h:"KARA 주요 일정·출연 프로그램",sched_note:"（일부만 소개합니다）",sched_recent:"최근 출연·이벤트",
   dome_h:"다시 한번, 도쿄돔으로",dome_lead:"2013년 1월 6일, KARA는 한국 걸그룹 최초로 도쿄돔 단독 공연을 열었고 약 4만 5천 명이 모였습니다. 데뷔 20주년을 앞두고 규리도 다시 돔에서 공연하고 싶다고 말했어요. 그 풍경을 다시 보기 위해 이 페이지를 만들었습니다.",
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
@@ -909,7 +960,7 @@ const EN = {
   of_tv9:"Dec 2024 — Fuji TV “Run for Money: Tosochu” New Year’s Eve special (Jiyoung, as a runner)",of_ji_10:"Runner on Fuji TV’s “Run for Money: Tosochu” New Year’s Eve special (Dec 2024)",of_ji_11:"Appeared on Fuji TV’s “Shinken Yugi! THE Battle SHOW” (Nov 2026)",
   of_tv10:"Dec 2022 — TV Asahi “Music Station Ultra SUPER LIVE 2022”, Fuji TV “Run for Money: Tosochu” New Year’s Eve special (“Hunters vs Superstars” round), TBS “CDTV Live! Live! New Year’s Eve special” (KARA, right after their reunion)",
   of_back:"← Back",
-  nav_more:"More",
+  nav_more:"More",foot_top:"Back to top ↑",
   nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"DVDs",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
   motto_sub:"Memories, like constellations",
   ph_more:"See more photos on Instagram",
@@ -1005,7 +1056,7 @@ const pos=events.map(e=>{
 // KARAの星座線
 const ORIGIN={x:xOf("2010-08-30"),y:130};
 const kara=[[null,ORIGIN],...events.map((e,i)=>[e,pos[i]]).filter(([e])=>e.group==="kara")];
-el("polyline",{points:kara.map(([,p])=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),fill:"none",stroke:"#f6c2b0","stroke-opacity":.35,"stroke-width":1},sky);
+el("polyline",{points:kara.map(([,p])=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),fill:"none",stroke:"#f6c2b0","stroke-opacity":.35,"stroke-width":1,class:"kara-line"},sky);
 // 星
 const color={kara:"#f6c2b0",solo:"#7fa8ff",other:"#9aa6cc"};
 const card=document.getElementById("star-card");
@@ -1264,16 +1315,23 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const TODAY=iso(today);
 const WD="日月火水木金土";
 /* 日付未定（月だけ決まっている）の予定：「2027.01 日付未定」と出す */
-function schedRowTbd(it,past){const tbd=lang==="ja"?"日付未定":lang==="ko"?"날짜 미정":"Date TBA";const h=schedRow(Object.assign({},it,{date_tbd:false}),past);return h.replace(/<span class="d">[\s\S]*?<\/small><\/span>/,`<span class="d">${it.date.slice(0,4)}.${it.date.slice(5,7)}<small>${tbd}</small></span>`)}
+function schedRowTbd(it,past){const tbd=lang==="ja"?"日付未定":lang==="ko"?"날짜 미정":"Date TBA";const h=schedRow(Object.assign({},it,{date_tbd:false,_tbd:true}),past);return h.replace(/<span class="d">[\s\S]*?<\/small><\/span>/,`<span class="d">${it.date.slice(0,4)}.${it.date.slice(5,7)}<small>${tbd}</small></span>`)}
 function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":u("wd")[k];return `${d.slice(0,4)}.${d.slice(5,7)}.${d.slice(8)}<small>${w}</small>`}
 function kindCls(k){return k==="テレビ"?"tv":(k==="イベント"||k==="公演")?"big":""}
+function soonBadge(it,past){
+  if(past||it.date_tbd||it._tbd||typeof TODAY==="undefined")return "";
+  const dd=Math.round((new Date(it.date+"T00:00:00")-new Date(TODAY+"T00:00:00"))/864e5);
+  if(dd<0||dd>7)return "";
+  const L=lang==="ja"?(dd===0?"今日":dd===1?"明日":`あと${dd}日`):lang==="ko"?(dd===0?"오늘":dd===1?"내일":`D-${dd}`):(dd===0?"Today":dd===1?"Tomorrow":`In ${dd} days`);
+  return `<span class="soon${dd===0?" now":""}">${L}</span>`;
+}
 function schedRow(it,past){
   if(it.date_tbd) return schedRowTbd(it,past);
   const T=it._ann?(lang==="ja"?it.title:it._ann.n?u("ann")(tr(it._ann.t),it._ann.n):tr(it._ann.t)):tr(it.title);
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
   const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
-  return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b">${it.country?`<span class="cc ${it.country==="KR"?"kr":"jp"}">${esc(tr(it.country==="KR"?"韓国":"日本"))}</span>`:""}<span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
+  return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b">${soonBadge(it,past)}${it.country?`<span class="cc ${it.country==="KR"?"kr":"jp"}">${esc(tr(it.country==="KR"?"韓国":"日本"))}</span>`:""}<span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
 const ANNIV_DAYS=30;
@@ -1508,6 +1566,39 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
         const t0=performance.now(),D=1100;const step=t=>{const p=Math.min(1,(t-t0)/D);v.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else v.textContent=n};
         v.textContent="0";requestAnimationFrame(step)})},{threshold:.4});
     io2.observe(st);
+  }
+})();
+</script>
+
+<script>
+/* 演出：星座がつながる・グラフが伸びる */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce||!("IntersectionObserver" in window))return;
+  const box=document.querySelector(".sky-box"), svg=box&&box.querySelector("svg"), line=svg&&svg.querySelector(".kara-line");
+  if(svg){
+    const stars=[...svg.querySelectorAll("circle.star")].sort((a,b)=>a.getAttribute("cx")-b.getAttribute("cx"));
+    const D=2400;
+    svg.classList.add("sky-anim");
+    let L=0; if(line){try{L=line.getTotalLength()}catch(e){} line.style.strokeDasharray=L;line.style.strokeDashoffset=L}
+    const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+      if(line){line.style.transition=`stroke-dashoffset ${D}ms ease-in-out`;requestAnimationFrame(()=>line.style.strokeDashoffset=0)}
+      const x0=+(stars[0]&&stars[0].getAttribute("cx"))||0, x1=+(stars.length&&stars[stars.length-1].getAttribute("cx"))||1;
+      stars.forEach(c=>{const t=(c.getAttribute("cx")-x0)/Math.max(1,x1-x0);setTimeout(()=>c.classList.add("lit"),t*D)});
+      setTimeout(()=>{svg.classList.remove("sky-anim");if(line){line.style.strokeDasharray="";line.style.transition=""}},D+800);
+    },{threshold:.35});
+    io.observe(box);
+  }
+  const bars=document.getElementById("bars");
+  if(bars){
+    const io2=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io2.disconnect();
+      bars.querySelectorAll(".bar").forEach((b,i)=>{const f=b.querySelector(".fill"),n=b.querySelector(".n");if(!f)return;
+        const w=f.style.width;f.style.transition="none";f.style.width="0";void f.offsetWidth;
+        f.style.transition=`width 1s cubic-bezier(.2,.8,.2,1) ${i*90}ms`;f.style.width=w;
+        const N=parseInt(n&&n.textContent,10);
+        if(N>0&&String(N)===n.textContent.trim()){n.textContent="0";const t0=performance.now()+i*90;const st=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1000));n.textContent=Math.round(N*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);else n.textContent=N};requestAnimationFrame(st)}
+      })},{threshold:.4});
+    io2.observe(bars);
   }
 })();
 </script>
