@@ -448,7 +448,6 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
       <li><a href="#picks" data-i="nav_picks">おすすめDVD</a></li>
       <li><a href="#likes" data-i="nav_likes">いいね・返信</a></li>
       <li><a href="#highlights" data-i="nav_hl">ハイライト</a></li>
-      <li><a href="#offer" data-i="nav_offer">呼びたい方へ</a></li>
     </ul>
     <div class="lang" role="group" aria-label="言語">
       <button id="lang-ja" aria-pressed="true">JA</button>
@@ -613,7 +612,7 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
 
 
 
-<section id="offer">
+<section id="offer" hidden>
   <div class="wrap">
     <p class="eyebrow">For Organizers</p>
     <h2 data-i="of_h">KARAを呼びたい方へ</h2>
@@ -1392,4 +1391,14 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   mobileQ.addEventListener("change",update); addEventListener("resize",update);
   update();
 });
+</script>
+<script>
+/* 呼びたい方へ：普段は隠し、リンクを押したときだけ表示 */
+(function(){
+  const sec=document.getElementById("offer");
+  function show(){ sec.hidden=false; sec.scrollIntoView({behavior:"smooth"}) }
+  if(location.hash==="#offer") requestAnimationFrame(show);
+  document.addEventListener("click",e=>{const a=e.target.closest('a[href="#offer"]');if(!a)return;e.preventDefault();history.replaceState(null,"","#offer");show()});
+  window.addEventListener("hashchange",()=>{if(location.hash==="#offer")show()});
+})();
 </script>
