@@ -1401,7 +1401,7 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
 
 /* 上のメニュー：いま見ている欄を下線で示し、スマホではその項目が見える位置まで横に送る */
 (()=>{const ul=document.querySelector("nav.top ul"), links=[...document.querySelectorAll("nav.top ul a, nav.top .more-menu a")], mb=document.querySelector("nav.top .more-btn");
-  const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean).sort((p,q)=>p.compareDocumentPosition(q)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   let curA=null;
   const setOn=a=>{if(a===curA)return;curA=a;links.forEach(x=>{x.classList.toggle("on",x===a);x.toggleAttribute("aria-current",x===a)});mb.classList.toggle("on",!!a&&!!a.closest(".more-menu"));
     if(a&&ul.contains(a)&&ul.scrollWidth>ul.clientWidth){const l=a.offsetLeft-ul.clientWidth/2+a.offsetWidth/2;ul.scrollTo({left:l,behavior:"smooth"})}};
