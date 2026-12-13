@@ -432,6 +432,10 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
 .sched-offer a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--star);text-decoration:none}
 .sched-offer a:hover{border-color:var(--peach)}
 @media (max-width:640px){.sched-offer{font-size:min(13px,2.8vw)}.sched-offer a{white-space:nowrap;padding:5px 10px;letter-spacing:-.01em}}
+body:not(.offer-page) #offer{display:none}
+body.offer-page>header.hero,body.offer-page>section:not(#offer){display:none}
+body.offer-page #offer{border-top:0;min-height:100vh}
+.of-back{margin:0 0 18px;font-size:14px}.of-back a{color:var(--star);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;display:inline-block}.of-back a:hover{border-color:var(--peach)}
 </style>
 
 <nav class="top" aria-label="ページ内">
@@ -614,6 +618,7 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
 
 <section id="offer" hidden>
   <div class="wrap">
+    <p class="of-back"><a id="of-back" href="#schedule" data-i="of_back">← 戻る</a></p>
     <p class="eyebrow">For Organizers</p>
     <h2 data-i="of_h">KARAを呼びたい方へ</h2>
     <p class="lead" data-i="of_lead">イベント・番組・企業の担当の方へ。KARAとメンバーの日本での最近の活動をまとめました。このページは個人のファンサイトで、KARAや所属事務所とは関係ありません。ご依頼は、下の公式窓口へお願いします。</p>
@@ -823,6 +828,7 @@ const KO = {
   of_tv8:"2026년 1월　TBS 「인간 관찰 버라이어티 모니터링」 투명 노래방 2026 in 니가타 (지영)",of_ji_9:"TBS 「모니터링」의 「투명 노래방 2026 in 니가타」에서 「미스터」 열창 (2026년 1월)",
   of_tv9:"2024년 12월　후지TV 「도주중」 섣달그믐 SP (지영, 도주자로 참가)",of_ji_10:"후지TV 「도주중」 섣달그믐 SP에 도주자로 출연 (2024년 12월)",
   of_tv10:"2022년 12월　TV아사히 「뮤직 스테이션 울트라 SUPER LIVE 2022」, 후지TV 「도주중」 섣달그믐 SP (「헌터 VS 슈퍼스타」에 참가), TBS 「CDTV 라이브! 라이브! 연말 스페셜」 (KARA, 재결합 직후 연말 특집)",
+  of_back:"← 돌아가기",
   nav_sched:"일정",nav_dome:"도쿄돔으로",sched_h:"KARA 주요 일정·출연 프로그램",sched_note:"（일부만 소개합니다）",sched_recent:"최근 출연·이벤트",
   dome_h:"다시 한번, 도쿄돔으로",dome_lead:"2013년 1월 6일, KARA는 한국 걸그룹 최초로 도쿄돔 단독 공연을 열었고 약 4만 5천 명이 모였습니다. 데뷔 20주년을 앞두고 규리도 다시 돔에서 공연하고 싶다고 말했어요. 그 풍경을 다시 보기 위해 이 페이지를 만들었습니다.",
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
@@ -848,6 +854,7 @@ const EN = {
   of_tv8:"Jan 2026 — TBS “Ningen Kansatsu Variety Monitoring”, Transparent Karaoke 2026 in Niigata (Jiyoung)",of_ji_9:"Sang “Mister” in the Transparent Karaoke 2026 in Niigata segment of TBS “Monitoring” (Jan 2026)",
   of_tv9:"Dec 2024 — Fuji TV “Run for Money: Tosochu” New Year’s Eve special (Jiyoung, as a runner)",of_ji_10:"Runner on Fuji TV’s “Run for Money: Tosochu” New Year’s Eve special (Dec 2024)",
   of_tv10:"Dec 2022 — TV Asahi “Music Station Ultra SUPER LIVE 2022”, Fuji TV “Run for Money: Tosochu” New Year’s Eve special (“Hunters vs Superstars” round), TBS “CDTV Live! Live! New Year’s Eve special” (KARA, right after their reunion)",
+  of_back:"← Back",
   nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"DVDs",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
   motto_sub:"Memories, like constellations",
   ph_more:"See more photos on Instagram",
@@ -1393,12 +1400,21 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
 });
 </script>
 <script>
-/* 呼びたい方へ：普段は隠し、リンクを押したときだけ表示 */
+/* 呼びたい方へ：別ページのように切り替えて表示（#offer のときだけ） */
 (function(){
   const sec=document.getElementById("offer");
-  function show(){ sec.hidden=false; sec.scrollIntoView({behavior:"smooth"}) }
-  if(location.hash==="#offer") requestAnimationFrame(show);
-  document.addEventListener("click",e=>{const a=e.target.closest('a[href="#offer"]');if(!a)return;e.preventDefault();history.replaceState(null,"","#offer");show()});
-  window.addEventListener("hashchange",()=>{if(location.hash==="#offer")show()});
+  sec.hidden=false;
+  let on=false, fromSite=false;
+  function route(){
+    const now=location.hash==="#offer";
+    document.body.classList.toggle("offer-page",now);
+    if(now){ scrollTo(0,0) }
+    else if(on){ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); t?t.scrollIntoView():scrollTo(0,0) }
+    on=now;
+  }
+  document.addEventListener("click",e=>{if(e.target.closest('a[href="#offer"]'))fromSite=true});
+  document.getElementById("of-back").addEventListener("click",e=>{if(fromSite){e.preventDefault();history.back()}});
+  window.addEventListener("hashchange",route);
+  route();
 })();
 </script>
