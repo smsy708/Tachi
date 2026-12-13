@@ -1404,16 +1404,16 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
 (function(){
   const sec=document.getElementById("offer");
   sec.hidden=false;
-  let on=false, fromSite=false;
+  let on=false, fromSite=false, savedY=0;
   function route(){
     const now=location.hash==="#offer";
     document.body.classList.toggle("offer-page",now);
-    if(now){ scrollTo(0,0) }
-    else if(on){ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); t?t.scrollIntoView():scrollTo(0,0) }
+    if(now){ scrollTo(0,0); requestAnimationFrame(()=>scrollTo(0,0)) }
+    else if(on){ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); const go=()=>t?t.scrollIntoView():scrollTo(0,savedY); go(); requestAnimationFrame(go) }
     on=now;
   }
-  document.addEventListener("click",e=>{if(e.target.closest('a[href="#offer"]'))fromSite=true});
-  document.getElementById("of-back").addEventListener("click",e=>{if(fromSite){e.preventDefault();history.back()}});
+  document.addEventListener("click",e=>{if(e.target.closest('a[href="#offer"]')){fromSite=true;savedY=scrollY}});
+  document.getElementById("of-back").addEventListener("click",e=>{if(fromSite){e.preventDefault();history.back()}else savedY=0});
   window.addEventListener("hashchange",route);
   route();
 })();
