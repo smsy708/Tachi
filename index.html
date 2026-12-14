@@ -553,11 +553,9 @@ nav.top .more{margin-left:0}
 #op{position:fixed;inset:0;z-index:100;background:#06080f;display:grid;place-items:center;transition:opacity .6s ease;cursor:pointer}
 #op.out{opacity:0;pointer-events:none}
 #op .w{position:relative;font-family:var(--f-disp);font-size:clamp(56px,16vw,132px);font-weight:700;line-height:1;color:#fff4ee;letter-spacing:0;opacity:0;transform:scale(.97);transition:opacity 1.1s ease,transform 1.6s ease;text-shadow:0 0 30px color-mix(in srgb,var(--peach) 65%,transparent)}
-#op.lit .w{opacity:1;transform:none}
-#op .ds{position:absolute;inset:0;transition:opacity 1.2s ease}
-#op.lit .ds{opacity:0}
-#op .d{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:#f6c2b0;box-shadow:0 0 6px #f6c2b0;opacity:0;animation:opd 2.3s cubic-bezier(.25,.8,.25,1) forwards}
-@keyframes opd{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.5)}15%{opacity:1}100%{opacity:1;transform:translate(var(--ex),var(--ey)) scale(1)}}
+#op.wl .w{opacity:1;transform:none}
+#op canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.2s ease}
+#op.cf canvas{opacity:0}
 .spark{position:fixed;z-index:60;pointer-events:none;color:var(--peach);font-size:11px;line-height:1;margin:-6px 0 0 -5px;animation:spk .7s ease-out forwards}
 @keyframes spk{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4) rotate(90deg)}}
 .show figure:not([aria-hidden]) img{cursor:zoom-in}
@@ -581,7 +579,7 @@ nav.top .more{margin-left:0}
 @media (max-width:520px){.music-btn .mt{display:none}.music-btn{padding:0 14px}}
 </style>
 
-<div id="op" aria-hidden="true"><div class="ds"></div><div class="w">KARA</div></div>
+<div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
 <script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove()}catch(e){}</script>
 <div class="prog" aria-hidden="true"></div>
 <div class="bg-stars" aria-hidden="true"><i></i><i></i></div>
@@ -1742,30 +1740,85 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   };
   rAn();new MutationObserver(rAn).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  /* オープニング：星が集まって KARA の文字に（毎回） */
+  /* オープニング：毎回7つのうち1つをランダムに（?op=1〜7 で指定もできる） */
   const op=document.getElementById("op");
   if(op){
-    const w=op.querySelector(".w"), ds=op.querySelector(".ds");
-    let fin=false;
-    const done=()=>{if(fin)return;fin=true;op.classList.add("lit","out");setTimeout(()=>op.remove(),700)};
+    const w=op.querySelector(".w"), cv=op.querySelector("canvas"), g=cv.getContext("2d");
+    let fin=false, raf=0;
+    const done=()=>{if(fin)return;fin=true;op.classList.add("out");setTimeout(()=>{cancelAnimationFrame(raf);op.remove()},700)};
     op.addEventListener("click",done);
     const build=()=>{
       if(fin)return;
+      const W=innerWidth, H=innerHeight, dpr=Math.min(2,devicePixelRatio||1), CX=W/2, CY=H/2, R=Math.max(W,H);
+      cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+      /* 文字の形の点を取る */
       const cs=getComputedStyle(w), fs=parseFloat(cs.fontSize), font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
-      const cv=document.createElement("canvas"), cx=cv.getContext("2d");cx.font=font;
-      const tw=Math.ceil(cx.measureText("KARA").width)+8, th=Math.ceil(fs*1.2);
-      cv.width=tw;cv.height=th;cx.font=font;cx.textBaseline="middle";cx.textAlign="center";cx.fillStyle="#fff";cx.fillText("KARA",tw/2,th/2);
-      const px=cx.getImageData(0,0,tw,th).data, st=Math.max(3,Math.round(fs/22)), pts=[];
-      for(let y=0;y<th;y+=st)for(let x=0;x<tw;x+=st)if(px[(y*tw+x)*4+3]>140)pts.push([x-tw/2,y-th/2]);
-      for(let i=pts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}
-      const use=pts.slice(0,innerWidth<600?130:180), R=Math.max(innerWidth,innerHeight);
-      use.forEach(([ex,ey])=>{const d=document.createElement("span");d.className="d";
-        const a=Math.random()*Math.PI*2, r=R*(.4+Math.random()*.35);
-        d.style.setProperty("--sx",Math.cos(a)*r+"px");d.style.setProperty("--sy",Math.sin(a)*r+"px");
-        d.style.setProperty("--ex",ex+"px");d.style.setProperty("--ey",ey+"px");
-        d.style.animationDelay=(Math.random()*.5).toFixed(2)+"s";ds.appendChild(d)});
-      setTimeout(()=>{if(!fin)op.classList.add("lit")},2900);
-      setTimeout(done,4600);
+      const tc=document.createElement("canvas"), tx=tc.getContext("2d");tx.font=font;
+      const tw=Math.ceil(tx.measureText("KARA").width)+8, th=Math.ceil(fs*1.2);
+      tc.width=tw;tc.height=th;tx.font=font;tx.textBaseline="middle";tx.textAlign="center";tx.fillStyle="#fff";tx.fillText("KARA",tw/2,th/2);
+      const px=tx.getImageData(0,0,tw,th).data;
+      const sample=st=>{const a=[];for(let y=0;y<th;y+=st)for(let x=0;x<tw;x+=st)if(px[(y*tw+x)*4+3]>140)a.push([CX+x-tw/2,CY+y-th/2]);return a};
+      const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+      /* 文字ごとに分けて、近い点をたどる順に並べる（書き順のかわり） */
+      const chain=pts=>{const q=Math.ceil(tw/4),groups=[[],[],[],[]];pts.forEach(p=>groups[Math.min(3,Math.floor((p[0]-(CX-tw/2))/q))].push(p));
+        const out=[];groups.forEach(gr=>{if(!gr.length)return;gr.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let cur=gr.shift();const seq=[cur];
+          while(gr.length){let bi=0,bd=1e9;for(let i=0;i<gr.length;i++){const d=(gr[i][0]-cur[0])**2+(gr[i][1]-cur[1])**2;if(d<bd){bd=d;bi=i}}cur=gr.splice(bi,1)[0];seq.push(cur)}
+          out.push(seq)});return out};
+      const MAX=W<600?130:180, base=Math.max(3,Math.round(fs/22));
+      const pts=shuffle(sample(base)).slice(0,MAX);
+      /* 光る点の絵 */
+      const sprite=c=>{const s=document.createElement("canvas");s.width=s.height=24;const x=s.getContext("2d"),gr=x.createRadialGradient(12,12,0,12,12,12);
+        gr.addColorStop(0,"#fff");gr.addColorStop(.18,c);gr.addColorStop(.45,c+"55");gr.addColorStop(1,c+"00");x.fillStyle=gr;x.fillRect(0,0,24,24);return s};
+      const PEACH=sprite("#f6c2b0");
+      const dot=(img,x,y,s=1,a=1)=>{g.globalAlpha=a;const z=12*s;g.drawImage(img,x-z,y-z,z*2,z*2)};
+      const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3), inout=t=>{t=Math.min(1,Math.max(0,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+      const rnd=(a,b)=>a+Math.random()*(b-a);
+      let LIT=2.9, END=4.6, onLit=()=>op.classList.add("wl","cf");
+      let draw;
+      const P=[
+      /* 1 星が集まる */
+      ()=>{const S=pts.map(([x,y])=>{const a=rnd(0,6.283),r=R*rnd(.4,.75);return{x,y,sx:CX+Math.cos(a)*r,sy:CY+Math.sin(a)*r,d:rnd(0,.5)}});
+        draw=t=>S.forEach(s=>{const e=ease((t-s.d)/2.3);dot(PEACH,s.sx+(s.x-s.sx)*e,s.sy+(s.y-s.sy)*e,.55,Math.min(1,(t-s.d)/.35))})},
+      /* 2 流れ星が文字を書く */
+      ()=>{const seqs=chain(sample(Math.max(2,base-1)));const all=[];seqs.forEach((q,k)=>q.forEach((p,i)=>all.push({p,k,first:i===0})));
+        const T=2.6;LIT=3.0;
+        draw=t=>{const n=Math.floor(all.length*Math.min(1,t/T));g.lineCap="round";
+          for(let i=1;i<n;i++){const a=all[i-1],b=all[i];if(b.first)continue;const d=Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1]);if(d>base*3)continue;
+            g.globalAlpha=.85;g.strokeStyle="#f6c2b0";g.lineWidth=2.2;g.beginPath();g.moveTo(a.p[0],a.p[1]);g.lineTo(b.p[0],b.p[1]);g.stroke()}
+          if(n>0&&n<all.length){const h=all[n-1].p;dot(PEACH,h[0],h[1],2.2,1);
+            for(let k=1;k<10;k++){const j=n-1-k*3;if(j<0)break;dot(PEACH,all[j].p[0],all[j].p[1],1.6-k*.13,.6-k*.06)}}}},
+      /* 3 星座がつながる */
+      ()=>{const seqs=chain(sample(Math.max(8,Math.round(fs/7))));const nodes=[];seqs.forEach(q=>q.forEach((p,i)=>nodes.push({p,first:i===0})));
+        const T=2.5, M=nodes.length;
+        draw=t=>{const k=t/T*M;
+          for(let i=0;i<M;i++){const a=Math.min(1,Math.max(0,k-i));if(a<=0)break;
+            if(i>0&&!nodes[i].first){const pr=nodes[i-1].p,p=nodes[i].p;g.globalAlpha=.5;g.strokeStyle="#f6c2b0";g.lineWidth=1.2;g.beginPath();g.moveTo(pr[0],pr[1]);g.lineTo(pr[0]+(p[0]-pr[0])*a,pr[1]+(p[1]-pr[1])*a);g.stroke()}
+            const tw=.75+.25*Math.sin(t*5+i);dot(PEACH,nodes[i].p[0],nodes[i].p[1],(.9+(a<1?(1-a)*.8:0))*tw,a)}}},
+      /* 4 花火のようにはじける */
+      ()=>{const S=pts.map(([x,y])=>{const a=rnd(0,6.283),r=R*rnd(.12,.42);return{x,y,bx:CX+Math.cos(a)*r,by:CY+Math.sin(a)*r,d:rnd(0,.25)}});
+        draw=t=>{if(t<.5){const f=t/.5;dot(PEACH,CX,CY,1+f*5,1-f)}
+          S.forEach(s=>{let x,y;if(t<1.3){const e=ease((t-.25)/1.05);x=CX+(s.bx-CX)*e;y=CY+(s.by-CY)*e}else{const e=inout((t-1.3-s.d)/1.4);x=s.bx+(s.x-s.bx)*e;y=s.by+(s.y-s.by)*e}
+            dot(PEACH,x,y,.6,t<.25?0:1)})}},
+      /* 5 文字が星になって散る */
+      ()=>{op.classList.add("wl");LIT=1.0;END=4.0;onLit=()=>op.classList.remove("wl");
+        const S=pts.map(([x,y])=>({x,y,vx:rnd(-40,140),vy:rnd(-120,40),d:rnd(0,.6)}));
+        draw=t=>{if(t<LIT)return;S.forEach(s=>{const u=Math.max(0,t-LIT-s.d*.5),f=ease(u/2.6);dot(PEACH,s.x+s.vx*f*3,s.y+s.vy*f*3,.55,Math.min(1,(t-LIT)/.3)*(1-Math.min(1,u/2.6)))})}},
+      /* 6 光の輪が広がる */
+      ()=>{const far=Math.hypot(tw,th)/2+10;
+        draw=t=>{for(let k=0;k<3;k++){const u=(t-k*.45)/2.2;if(u<0||u>1)continue;const r=ease(u)*R*.75;g.globalAlpha=(1-u)*.7;g.strokeStyle="#f6c2b0";g.lineWidth=2;g.beginPath();g.arc(CX,CY,r,0,6.283);g.stroke()}
+          const rv=ease(t/2.5)*far;
+          pts.forEach(([x,y])=>{const d=Math.hypot(x-CX,y-CY);const a=Math.min(1,Math.max(0,(rv-d)/30));if(a>0)dot(PEACH,x,y,.55+(1-a)*.9,a)})}},
+      /* 7 メンバーカラーの星（らせんで集まる） */
+      ()=>{const cols=["#f6c2b0","#9ec9ff","#c7b3ff","#a8e6cf","#ffb3c8","#ffe29a"].map(sprite);
+        const S=pts.map(([x,y],i)=>({x,y,a:rnd(0,6.283),r:R*rnd(.35,.6),img:cols[i%cols.length],d:rnd(0,.4)}));
+        draw=t=>S.forEach(s=>{const e=ease((t-s.d)/2.4),ang=s.a+(1-e)*4,rad=(1-e)*s.r;dot(s.img,s.x+Math.cos(ang)*rad,s.y+Math.sin(ang)*rad,.6,Math.min(1,(t-s.d)/.4))})}
+      ];
+      const want=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10);
+      P[want>=1&&want<=P.length?want-1:Math.floor(Math.random()*P.length)]();
+      const t0=performance.now();let lit=false;
+      const loop=now=>{const t=(now-t0)/1000;g.globalAlpha=1;g.clearRect(0,0,W,H);draw(t);
+        if(!lit&&t>=LIT){lit=true;onLit()}if(t>=END)done();if(!fin)raf=requestAnimationFrame(loop)};
+      raf=requestAnimationFrame(loop);
     };
     const f=document.fonts&&document.fonts.load?document.fonts.load(`700 80px ${getComputedStyle(w).fontFamily}`):Promise.resolve();
     Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(build,build);
