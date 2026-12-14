@@ -540,12 +540,6 @@ nav.top .more{margin-left:0}
 @media (max-width:999px){nav.top ul li.x{display:none}}
 @media (max-width:520px){.lang-btn .lang-cur,.lang-btn .caret{display:none}.lang-btn{padding:6px 8px}nav.top ul{gap:11px}nav.top .wrap{gap:10px}}
 
-
-/* My Favorites：ゆっくり流れる列 */
-.songs.flow{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.songs.flow::-webkit-scrollbar{display:none}
-.songs.flow>.song{flex:0 0 300px}
-@media (max-width:640px){.songs.flow>.song{flex-basis:78vw}}
 /* 演出3 */
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:20;background:linear-gradient(90deg,var(--peach),#fff4ee);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 .bg-stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -695,7 +689,7 @@ nav.top .more{margin-left:0}
   <div class="wrap">
     <p class="eyebrow">Watch &amp; Listen</p>
     <h2 data-i="songs_h">My Favorites</h2>
-    <div class="songs flow" id="song-list"></div>
+    <div class="songs x-scroll" id="song-list"></div>
   </div>
 </section>
 
@@ -1523,38 +1517,31 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   ph.sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
   const box=document.getElementById("show"), n=ph.length;
   const fig=(p,i,clone)=>`<figure${clone?' aria-hidden="true"':""}><img class="bg" src="${esc(p.src)}" alt="" aria-hidden="true" loading="${i<3?"eager":"lazy"}"><img src="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}">${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
-  /* 末尾に全部の写しを付けて、ゆっくり流れ続けるようにつなぐ */
-  box.innerHTML=`<div class="stage" id="stage"><div class="track" id="track" style="transition:none">${ph.map((p,i)=>fig(p,i)).join("")}${n>1?ph.map((p,i)=>fig(p,i+3,true)).join(""):""}</div></div>
+  /* 末尾に先頭3枚の写しを付けて、最後から最初へ切れ目なくつなぐ */
+  box.innerHTML=`<div class="stage" id="stage"><div class="track" id="track">${ph.map((p,i)=>fig(p,i)).join("")}${n>1?ph.slice(0,3).map((p,i)=>fig(p,i,true)).join(""):""}</div></div>
   <div class="ctl"><button type="button" id="sh-prev" aria-label="前の写真">‹</button><button type="button" id="sh-play" aria-label="一時停止">❚❚</button><button type="button" id="sh-next" aria-label="次の写真">›</button></div>`;
-  const track=document.getElementById("track"), pb=document.getElementById("sh-play"), st=document.getElementById("stage");
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const track=document.getElementById("track"), pb=document.getElementById("sh-play");
+  let cur=0, timer=null;
   const step=()=>{const f=track.children[0], g=parseFloat(getComputedStyle(track).columnGap)||0; return f.getBoundingClientRect().width+g};
-  let off=0, playing=false, hover=false, drag=null, seen=true, anim=null, last=0;
-  const loopW=()=>n*step();
-  const put=()=>{const L=loopW();if(L>0){off%=L;if(off<0)off+=L}track.style.transform=`translate3d(${-off}px,0,0)`};
-  const speed=()=>innerWidth<640?24:30; /* 1秒に動く量（px） */
-  const tick=t=>{const dt=Math.min(.1,(t-(last||t))/1000);last=t;
-    if(anim){const p=Math.min(1,(t-anim.t0)/650),e=1-Math.pow(1-p,3);off=anim.a+(anim.b-anim.a)*e;if(p>=1)anim=null}
-    else if(playing&&!hover&&!drag&&seen&&!document.hidden&&n>1)off+=speed()*dt;
-    put();requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);
-  const jump=d=>{const s1=step();const k=Math.round(off/s1)+d;anim={a:off,b:k*s1,t0:performance.now()}};
-  const play=()=>{playing=true;pb.textContent="❚❚";pb.setAttribute("aria-label","一時停止")};
-  const stop=()=>{playing=false;pb.textContent="▶";pb.setAttribute("aria-label","再生")};
-  document.getElementById("sh-prev").onclick=()=>jump(-1);
-  document.getElementById("sh-next").onclick=()=>jump(1);
-  pb.onclick=()=>playing?stop():play();
-  st.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true});
-  st.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hover=false});
-  /* 指やマウスでつかんで動かせる。動かしたあとのタップは拡大にしない */
-  let moved=false;
-  st.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag={x:e.clientX,o:off};moved=false;anim=null});
-  addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)moved=true;if(moved)off=drag.o-dx});
-  addEventListener("pointerup",()=>{drag=null});addEventListener("pointercancel",()=>{drag=null});
-  st.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
-  st.style.touchAction="pan-y";
-  if("IntersectionObserver" in window)new IntersectionObserver(es=>{seen=es.some(x=>x.isIntersecting)}).observe(st);
-  addEventListener("resize",put);
+  const place=(anim=true)=>{track.style.transition=anim?"":"none";track.style.transform=`translateX(${-cur*step()}px)`;if(!anim){track.offsetWidth;track.style.transition=""}};
+  const go=k=>{
+    if(cur>=n){cur-=n;k-=n;place(false)}
+    if(k<0){cur=n;place(false);k=n-1}
+    cur=k;place();
+  };
+  track.addEventListener("transitionend",()=>{if(cur>=n){cur-=n;place(false)}});
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play=()=>{stop();timer=setInterval(()=>go(cur+1),3500);pb.textContent="❚❚";pb.setAttribute("aria-label","一時停止")};
+  const stop=()=>{clearInterval(timer);timer=null;pb.textContent="▶";pb.setAttribute("aria-label","再生")};
+  const user=k=>{go(k);if(timer)play()};
+  document.getElementById("sh-prev").onclick=()=>user(cur-1);
+  document.getElementById("sh-next").onclick=()=>user(cur+1);
+  pb.onclick=()=>timer?stop():play();
+  let sx=null;const st=document.getElementById("stage");
+  st.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+  st.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)user(cur+(dx<0?1:-1));sx=null});
+  addEventListener("resize",()=>place(false));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearInterval(timer);timer="paused"}else if(timer==="paused")play()});
   if(n>1&&!reduce) play(); else stop();
 }).catch(()=>{});
 
@@ -1820,32 +1807,5 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
     document.addEventListener("keydown",e=>{if(box.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")sh(at-1);if(e.key==="ArrowRight")sh(at+1)});
     let x0=null;box.addEventListener("pointerdown",e=>{x0=e.clientX});box.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)sh(at+(dx<0?1:-1))});
   }
-})();
-</script>
-
-<script>
-/* My Favorites：カードがゆっくり横に流れ続ける（触っている間・動画を再生中は止まる） */
-(function(){
-  const box=document.getElementById("song-list"); if(!box)return;
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const dup=()=>{if(box.querySelector("[data-clone]"))return;const items=[...box.children];if(items.length<2)return;
-    items.forEach(c=>{const k=c.cloneNode(true);k.dataset.clone="1";k.setAttribute("aria-hidden","true");k.querySelectorAll("a,button").forEach(x=>x.tabIndex=-1);box.appendChild(k)})};
-  dup();new MutationObserver(dup).observe(box,{childList:true});
-  if(reduce)return;
-  let pos=box.scrollLeft, hold=0, hover=false, seen=true, last=0, mine=false;
-  const loopW=()=>{const c=box.querySelector("[data-clone]");return c?c.offsetLeft-box.firstElementChild.offsetLeft:0};
-  box.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true});
-  box.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hover=false});
-  ["pointerdown","wheel","touchstart","focusin"].forEach(t=>box.addEventListener(t,()=>{hold=performance.now()+3500},{passive:true}));
-  box.addEventListener("scroll",()=>{if(mine){mine=false;return}pos=box.scrollLeft;hold=Math.max(hold,performance.now()+2500)},{passive:true});
-  if("IntersectionObserver" in window)new IntersectionObserver(es=>{seen=es.some(x=>x.isIntersecting)}).observe(box);
-  const tick=t=>{const dt=Math.min(.1,(t-(last||t))/1000);last=t;
-    const playingVid=!!box.querySelector("iframe");
-    if(!hover&&!playingVid&&seen&&!document.hidden&&t>hold){
-      const L=loopW();
-      if(L>0){pos+=(innerWidth<640?20:26)*dt;if(pos>=L)pos-=L;mine=true;box.scrollLeft=pos}
-    }
-    requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);
 })();
 </script>
