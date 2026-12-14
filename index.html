@@ -1788,12 +1788,12 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
           if(n>0&&n<all.length){const h=all[n-1].p;dot(PEACH,h[0],h[1],2.2,1);
             for(let k=1;k<10;k++){const j=n-1-k*3;if(j<0)break;dot(PEACH,all[j].p[0],all[j].p[1],1.6-k*.13,.6-k*.06)}}}},
       /* 3 星座がつながる */
-      ()=>{const seqs=chain(sample(Math.max(8,Math.round(fs/7))));const nodes=[];seqs.forEach(q=>q.forEach((p,i)=>nodes.push({p,first:i===0})));
+      ()=>{const seqs=chain(sample(base)).map(q=>q.filter((p,i)=>i%7===0||i===q.length-1));const nodes=[];seqs.forEach(q=>q.forEach((p,i)=>nodes.push({p,first:i===0})));
         const T=2.5, M=nodes.length;
         draw=t=>{const k=t/T*M;
           for(let i=0;i<M;i++){const a=Math.min(1,Math.max(0,k-i));if(a<=0)break;
             if(i>0&&!nodes[i].first){const pr=nodes[i-1].p,p=nodes[i].p;g.globalAlpha=.5;g.strokeStyle="#f6c2b0";g.lineWidth=1.2;g.beginPath();g.moveTo(pr[0],pr[1]);g.lineTo(pr[0]+(p[0]-pr[0])*a,pr[1]+(p[1]-pr[1])*a);g.stroke()}
-            const tw=.75+.25*Math.sin(t*5+i);dot(PEACH,nodes[i].p[0],nodes[i].p[1],(.9+(a<1?(1-a)*.8:0))*tw,a)}}},
+            const tw=.75+.25*Math.sin(t*5+i);dot(PEACH,nodes[i].p[0],nodes[i].p[1],(1.2+(a<1?(1-a)*.8:0))*tw,a)}}},
       /* 4 花火のようにはじける */
       ()=>{const S=pts.map(([x,y])=>{const a=rnd(0,6.283),r=R*rnd(.12,.42);return{x,y,bx:CX+Math.cos(a)*r,by:CY+Math.sin(a)*r,d:rnd(0,.25)}});
         draw=t=>{if(t<.5){const f=t/.5;dot(PEACH,CX,CY,1+f*5,1-f)}
