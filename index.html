@@ -447,6 +447,7 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
 body:not(.offer-page) #offer{display:none}
 body.offer-page>header.hero,body.offer-page>section:not(#offer){display:none}
 body.offer-page #offer{border-top:0;min-height:100vh}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 .of-back{margin:0 0 18px;font-size:14px}.of-back a{color:var(--star);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;display:inline-block}.of-back a:hover{border-color:var(--peach)}
 /* ===== 見た目の改善（2026-12） ===== */
 /* メニュー：その他 */
@@ -1618,17 +1619,25 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   const sec=document.getElementById("offer");
   sec.hidden=false;
   let on=false, fromSite=false, savedY=0;
-  function route(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const jump=(y)=>scrollTo({top:y,left:0,behavior:"instant"});
+  function apply(){
     const now=location.hash==="#offer";
     document.body.classList.toggle("offer-page",now);
-    if(now){ scrollTo(0,0); requestAnimationFrame(()=>scrollTo(0,0)) }
-    else if(on){ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); const go=()=>t?t.scrollIntoView():scrollTo(0,savedY); go(); requestAnimationFrame(go) }
+    if(now){ sec.querySelectorAll(".rv").forEach(x=>x.classList.add("in")); jump(0); requestAnimationFrame(()=>jump(0)) }
+    else if(on){ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); const go=()=>t?t.scrollIntoView({behavior:"instant"}):jump(savedY); go(); requestAnimationFrame(go) }
     on=now;
   }
-  document.addEventListener("click",e=>{if(e.target.closest('a[href="#offer"]')){fromSite=true;savedY=scrollY}});
-  document.getElementById("of-back").addEventListener("click",e=>{if(fromSite){e.preventDefault();history.back()}else savedY=0});
+  /* ページをめくるように、ふわっと入れ替える（スクロールして見えないように） */
+  function route(){
+    if((location.hash==="#offer")===on)return apply();
+    if(document.startViewTransition&&!reduce) document.startViewTransition(apply); else apply();
+  }
+  document.addEventListener("click",e=>{const a=e.target.closest('a[href="#offer"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();fromSite=true;savedY=scrollY;if(location.hash!=="#offer")history.pushState(null,"","#offer");route()});
+  document.getElementById("of-back").addEventListener("click",e=>{e.preventDefault();if(fromSite)history.back();else{savedY=0;history.pushState(null,"","#schedule");route()}});
   window.addEventListener("hashchange",route);
-  route();
+  apply();
 })();
 </script>
 
