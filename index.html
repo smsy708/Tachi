@@ -536,6 +536,8 @@ footer.site{position:relative;padding-block:44px 64px;background:radial-gradient
 .lang.lang-menu button[aria-pressed="true"]{background:none;color:var(--peach)}
 .lang.lang-menu button[aria-pressed="true"]::after{content:" ✓"}
 nav.top .more{margin-left:0}
+@media (min-width:1000px){nav.top .more{display:none}}
+@media (max-width:999px){nav.top ul li.x{display:none}}
 </style>
 
 <nav class="top" aria-label="ページ内">
@@ -544,8 +546,13 @@ nav.top .more{margin-left:0}
       <li><a href="#photos" data-i="nav_ph">写真</a></li>
       <li><a href="#schedule" data-i="nav_sched">予定</a></li>
       <li><a href="#support" data-i="nav_sup">応援</a></li>
+      <li class="x"><a href="#songs" data-i="nav_songs">My Favorites</a></li>
+      <li class="x"><a href="#tags" data-i="nav_tags">ハッシュタグ</a></li>
       <li><a href="#sky" data-i="nav_sky">星座</a></li>
       <li><a href="#history" data-i="nav_hist">参戦歴</a></li>
+      <li class="x"><a href="#picks" data-i="nav_picks">おすすめDVD</a></li>
+      <li class="x"><a href="#likes" data-i="nav_likes">いいね・返信</a></li>
+      <li class="x"><a href="#highlights" data-i="nav_hl">ハイライト</a></li>
     </ul>
     <div class="more">
       <button type="button" class="more-btn" aria-expanded="false" aria-haspopup="true"><span data-i="nav_more">その他</span> ▾</button>
@@ -1475,7 +1482,8 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
 (()=>{const ul=document.querySelector("nav.top ul"), links=[...document.querySelectorAll("nav.top ul a, nav.top .more-menu a")], mb=document.querySelector("nav.top .more-btn");
   const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean).sort((p,q)=>p.compareDocumentPosition(q)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   let curA=null;
-  const setOn=a=>{if(a===curA)return;curA=a;links.forEach(x=>{x.classList.toggle("on",x===a);x.toggleAttribute("aria-current",x===a)});mb.classList.toggle("on",!!a&&!!a.closest(".more-menu"));
+  const setOn=a=>{if(a===curA)return;curA=a;const hf=a&&a.getAttribute("href");links.forEach(x=>{const m=!!a&&x.getAttribute("href")===hf;x.classList.toggle("on",m);x.toggleAttribute("aria-current",m)});mb.classList.toggle("on",!!a&&[...document.querySelectorAll(".more-menu a")].some(x=>x.getAttribute("href")===hf));
+    if(a){const v=[...ul.querySelectorAll("a")].find(x=>x.getAttribute("href")===hf&&x.offsetParent);if(v)a=v}
     if(a&&ul.contains(a)&&ul.scrollWidth>ul.clientWidth){const l=a.offsetLeft-ul.clientWidth/2+a.offsetWidth/2;ul.scrollTo({left:l,behavior:"smooth"})}};
   const pick=()=>{const y=innerHeight*0.3;let hit=null;for(const s of secs){if(s.hidden)continue;const r=s.getBoundingClientRect();if(r.top<=y)hit=s}
     setOn(hit?links.find(a=>a.getAttribute("href")==="#"+hit.id):null)};
