@@ -530,6 +530,9 @@ footer.site{position:relative;padding-block:44px 64px;background:radial-gradient
 .lang-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--star);font:500 12px var(--f-body);padding:4px 10px;cursor:pointer;white-space:nowrap}
 .lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--peach)}
 .lang-btn .caret{color:var(--mute);font-size:10px}
+.flag{display:inline-flex;flex:none;line-height:0;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.flag svg{display:block}
+.lang.lang-menu button{display:flex;align-items:center;gap:8px}
 .lang.lang-menu{position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;min-width:140px;padding:6px;border-radius:10px;overflow:visible;background:color-mix(in srgb,var(--sky-2) 96%,transparent);box-shadow:0 12px 32px rgba(0,0,0,.5);backdrop-filter:blur(8px);z-index:7}
 .lang.lang-menu button{font:13px var(--f-body);text-align:left;padding:8px 12px;border-radius:6px;color:var(--mute)}
 .lang.lang-menu button:hover{color:var(--star);background:color-mix(in srgb,var(--nemo) 14%,transparent)}
@@ -618,11 +621,11 @@ nav.top .more{margin-left:0}
       </div>
     </div>
     <div class="lang-dd">
-      <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="言語 / 언어 / Language"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="lang-cur">日本語</span><span class="caret">▾</span></button>
+      <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="言語 / 언어 / Language"><span class="flag flag-cur"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="7.2" fill="#bc002d"/></svg></span><span class="lang-cur">日本語</span><span class="caret">▾</span></button>
       <div class="lang lang-menu" role="group" aria-label="言語" hidden>
-        <button id="lang-ja" aria-pressed="true">日本語</button>
-        <button id="lang-ko" aria-pressed="false">한국어</button>
-        <button id="lang-en" aria-pressed="false">English</button>
+        <button id="lang-ja" aria-pressed="true"><span class="flag"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="7.2" fill="#bc002d"/></svg></span>日本語</button>
+        <button id="lang-ko" aria-pressed="false"><span class="flag"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><g transform="rotate(-33.69 18 12)"><circle cx="18" cy="12" r="6" fill="#cd2e3a"/><path d="M12 12a6 6 0 0 0 12 0" fill="#0047a0"/><circle cx="15" cy="12" r="3" fill="#cd2e3a"/><circle cx="21" cy="12" r="3" fill="#0047a0"/></g><g fill="#111"><rect x="6.13" y="5.18" width="1.2" height="5.2" transform="rotate(213.69 8.43 7.78)"/><rect x="7.83" y="5.18" width="1.2" height="5.2" transform="rotate(213.69 8.43 7.78)"/><rect x="9.53" y="5.18" width="1.2" height="5.2" transform="rotate(213.69 8.43 7.78)"/><rect x="25.27" y="5.18" width="1.2" height="5.2" transform="rotate(326.31 27.57 7.78)"/><rect x="26.97" y="5.18" width="1.2" height="5.2" transform="rotate(326.31 27.57 7.78)"/><rect x="28.67" y="5.18" width="1.2" height="5.2" transform="rotate(326.31 27.57 7.78)"/><rect x="25.27" y="13.62" width="1.2" height="5.2" transform="rotate(33.69 27.57 16.22)"/><rect x="26.97" y="13.62" width="1.2" height="5.2" transform="rotate(33.69 27.57 16.22)"/><rect x="28.67" y="13.62" width="1.2" height="5.2" transform="rotate(33.69 27.57 16.22)"/><rect x="6.13" y="13.62" width="1.2" height="5.2" transform="rotate(146.31 8.43 16.22)"/><rect x="7.83" y="13.62" width="1.2" height="5.2" transform="rotate(146.31 8.43 16.22)"/><rect x="9.53" y="13.62" width="1.2" height="5.2" transform="rotate(146.31 8.43 16.22)"/></g></svg></span>한국어</button>
+        <button id="lang-en" aria-pressed="false"><span class="flag"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><rect y="0.000" width="36" height="1.846" fill="#b22234"/><rect y="3.692" width="36" height="1.846" fill="#b22234"/><rect y="7.385" width="36" height="1.846" fill="#b22234"/><rect y="11.077" width="36" height="1.846" fill="#b22234"/><rect y="14.769" width="36" height="1.846" fill="#b22234"/><rect y="18.462" width="36" height="1.846" fill="#b22234"/><rect y="22.154" width="36" height="1.846" fill="#b22234"/><rect width="14.4" height="12.923" fill="#3c3b6e"/><circle cx="1.6" cy="1.4" r=".55" fill="#fff"/><circle cx="4.2" cy="1.4" r=".55" fill="#fff"/><circle cx="6.8" cy="1.4" r=".55" fill="#fff"/><circle cx="9.4" cy="1.4" r=".55" fill="#fff"/><circle cx="12.0" cy="1.4" r=".55" fill="#fff"/><circle cx="2.9" cy="3.6" r=".55" fill="#fff"/><circle cx="5.5" cy="3.6" r=".55" fill="#fff"/><circle cx="8.1" cy="3.6" r=".55" fill="#fff"/><circle cx="10.7" cy="3.6" r=".55" fill="#fff"/><circle cx="1.6" cy="5.8" r=".55" fill="#fff"/><circle cx="4.2" cy="5.8" r=".55" fill="#fff"/><circle cx="6.8" cy="5.8" r=".55" fill="#fff"/><circle cx="9.4" cy="5.8" r=".55" fill="#fff"/><circle cx="12.0" cy="5.8" r=".55" fill="#fff"/><circle cx="2.9" cy="8.0" r=".55" fill="#fff"/><circle cx="5.5" cy="8.0" r=".55" fill="#fff"/><circle cx="8.1" cy="8.0" r=".55" fill="#fff"/><circle cx="10.7" cy="8.0" r=".55" fill="#fff"/><circle cx="1.6" cy="10.2" r=".55" fill="#fff"/><circle cx="4.2" cy="10.2" r=".55" fill="#fff"/><circle cx="6.8" cy="10.2" r=".55" fill="#fff"/><circle cx="9.4" cy="10.2" r=".55" fill="#fff"/><circle cx="12.0" cy="10.2" r=".55" fill="#fff"/></svg></span>English</button>
       </div>
     </div>
   </div>
@@ -1090,7 +1093,7 @@ function setLang(l){
     el.classList.toggle("ko-only", l==="ko");
   });
   ["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).setAttribute("aria-pressed",l===x));
-  {const c=document.querySelector(".lang-cur");if(c)c.textContent=document.getElementById("lang-"+l).textContent}
+  {const c=document.querySelector(".lang-cur");if(c)c.textContent=document.getElementById("lang-"+l).textContent;const fc=document.querySelector(".flag-cur"),fl=document.querySelector("#lang-"+l+" .flag");if(fc&&fl)fc.innerHTML=fl.innerHTML}
   try{localStorage.setItem("lang",l)}catch(e){}
   renderLikesLead();
   RR.forEach(f=>{try{f()}catch(e){}});
