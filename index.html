@@ -1624,7 +1624,8 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   function apply(){
     const now=location.hash==="#offer";
     document.body.classList.toggle("offer-page",now);
-    if(now){ sec.querySelectorAll(".rv").forEach(x=>x.classList.add("in")); jump(0); requestAnimationFrame(()=>jump(0)) }
+    if(now){ if(!on&&window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+"#offer",title:"KARAを呼びたい方へ"});
+     sec.querySelectorAll(".rv").forEach(x=>x.classList.add("in")); jump(0); requestAnimationFrame(()=>jump(0)) }
     else if(on){ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); const go=()=>t?t.scrollIntoView({behavior:"instant"}):jump(savedY); go(); requestAnimationFrame(go) }
     on=now;
   }
