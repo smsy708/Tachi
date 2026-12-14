@@ -539,8 +539,56 @@ nav.top .more{margin-left:0}
 @media (min-width:1000px){nav.top .more{display:none}}
 @media (max-width:999px){nav.top ul li.x{display:none}}
 @media (max-width:520px){.lang-btn .lang-cur,.lang-btn .caret{display:none}.lang-btn{padding:6px 8px}nav.top ul{gap:11px}nav.top .wrap{gap:10px}}
+
+/* 演出3 */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:20;background:linear-gradient(90deg,var(--peach),#fff4ee);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.bg-stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-stars i{position:absolute;left:0;right:0;top:0;height:calc(100% + 420px);will-change:transform;
+  background-image:radial-gradient(1px 1px at 7% 11%,#fff 60%,transparent),radial-gradient(1px 1px at 23% 47%,#c9d4ff 60%,transparent),radial-gradient(1.3px 1.3px at 41% 23%,#f6c2b0 60%,transparent),radial-gradient(1px 1px at 63% 71%,#fff 60%,transparent),radial-gradient(1px 1px at 81% 37%,#c9d4ff 60%,transparent),radial-gradient(1.2px 1.2px at 92% 83%,#fff 60%,transparent),radial-gradient(1px 1px at 33% 89%,#c9d4ff 60%,transparent),radial-gradient(1px 1px at 55% 5%,#fff 60%,transparent);
+  background-size:420px 420px;opacity:.45}
+.bg-stars i+i{background-size:260px 260px;background-position:130px 70px;opacity:.28}
+.anniv{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:5px 14px;border:1px solid color-mix(in srgb,var(--peach) 55%,transparent);border-radius:999px;font-size:13px;color:var(--star);background:color-mix(in srgb,var(--peach) 10%,transparent)}
+.anniv b{font-family:var(--f-mono);color:var(--peach);font-size:16px;font-weight:500}
+.anniv[hidden]{display:none}
+#op{position:fixed;inset:0;z-index:100;background:#06080f;display:grid;place-items:center;transition:opacity .6s ease;cursor:pointer}
+#op.out{opacity:0;pointer-events:none}
+#op .w{position:relative;font-family:var(--f-disp);font-size:clamp(44px,10vw,84px);color:#fff4ee;letter-spacing:.06em;opacity:0;text-shadow:0 0 28px color-mix(in srgb,var(--peach) 60%,transparent);animation:opw .7s ease .95s forwards}
+#op .d{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#f6c2b0;box-shadow:0 0 6px #f6c2b0;opacity:0;animation:opd 1.05s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes opd{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.6)}25%{opacity:1}80%{opacity:1;transform:translate(var(--ex),var(--ey)) scale(1)}100%{opacity:0;transform:translate(var(--ex),var(--ey)) scale(1.6)}}
+@keyframes opw{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.spark{position:fixed;z-index:60;pointer-events:none;color:var(--peach);font-size:11px;line-height:1;margin:-6px 0 0 -5px;animation:spk .7s ease-out forwards}
+@keyframes spk{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4) rotate(90deg)}}
+.show figure:not([aria-hidden]) img{cursor:zoom-in}
+.sky-box{position:relative}
+.sky-tip{position:absolute;z-index:3;pointer-events:none;max-width:240px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--peach) 50%,transparent);border-radius:8px;background:color-mix(in srgb,#0b1024 92%,transparent);font-size:12px;line-height:1.5;color:var(--star);transform:translate(-50%,calc(-100% - 14px));white-space:normal;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.sky-tip.below{transform:translate(-50%,14px)}
+.sky-tip .d{display:block;font-family:var(--f-mono);color:var(--peach);font-size:11px}
+.sky-tip[hidden]{display:none}
+.music{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6}
+.music-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);backdrop-filter:blur(6px);color:var(--star);font-size:13px;cursor:pointer}
+.music-btn:hover,.music.on .music-btn{border-color:var(--peach);color:var(--peach)}
+.music-btn .note{font-size:15px}
+@media (prefers-reduced-motion:no-preference){.music.on .music-btn .note{animation:bob 1s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.music-panel{position:absolute;left:0;bottom:54px;width:300px;max-width:calc(100vw - 32px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1024;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.music-panel iframe{display:block;width:100%;height:200px;border:0}
+.music-panel .mh{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 12px;font-size:12px;color:var(--mute)}
+.music-panel .mh b{color:var(--star);font-weight:500}
+.music-panel button{background:none;border:1px solid var(--line);color:var(--star);border-radius:999px;height:30px;padding:0 10px;cursor:pointer;font-size:12px}
+.music.min .music-panel{visibility:hidden;height:0;border:0}
+@media (max-width:520px){.music-btn .mt{display:none}.music-btn{padding:0 14px}}
 </style>
 
+<div id="op" aria-hidden="true"><div class="w">Tachi</div></div>
+<script>try{if(localStorage.getItem("op_seen")&&!/[?&]op\b/.test(location.search)||location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove()}catch(e){}</script>
+<div class="prog" aria-hidden="true"></div>
+<div class="bg-stars" aria-hidden="true"><i></i><i></i></div>
+<div class="music" id="music">
+  <div class="music-panel" id="music-panel" hidden>
+    <div class="mh"><span><b>KARA「Happy Hour」</b></span><span><button type="button" id="music-min" data-i="music_min">しまう</button> <button type="button" id="music-close" data-i="music_close">止める</button></span></div>
+  </div>
+  <button type="button" class="music-btn" id="music-btn" aria-expanded="false" aria-controls="music-panel"><span class="note" aria-hidden="true">♪</span><span class="mt" data-i="music_t">Happy Hourを聴く</span></button>
+</div>
 <nav class="top" aria-label="ページ内">
   <div class="wrap">
     <ul>
@@ -590,6 +638,7 @@ nav.top .more{margin-left:0}
     </div>
     <p class="motto">추억들은 별자리처럼</p>
     <p class="motto-sub" data-i="motto_sub">思い出は星座のように</p>
+    <p class="anniv" id="anniv" hidden></p>
     <div class="hero-photos" id="photos"><div class="show" id="show"><div class="empty">写真を準備しています。</div></div><p class="ph-more"><a href="https://www.instagram.com/_smsy708" target="_blank" rel="noopener"><span data-i="ph_more">Instagramで写真をもっと見る</span> ↗</a></p></div>
     <div class="counters">
       <div class="counter"><div class="k" data-i="c1">2010.08.30 から</div><div class="v"><span id="c-days">—</span><small data-i="days">日</small></div><div class="s" data-i="c1s">テレビでKARAを見てファンになった日から</div></div>
@@ -954,7 +1003,7 @@ const KO = {
   of_tv9:"2024년 12월　후지TV 「도주중」 섣달그믐 SP (지영, 도주자로 참가)",of_ji_10:"후지TV 「도주중」 섣달그믐 SP에 도주자로 출연 (2024년 12월)",of_ji_11:"후지TV 「진검유희! THE 배틀 SHOW」 출연 (2026년 11월)",
   of_tv10:"2022년 12월　TV아사히 「뮤직 스테이션 울트라 SUPER LIVE 2022」, 후지TV 「도주중」 섣달그믐 SP (「헌터 VS 슈퍼스타」에 참가), TBS 「CDTV 라이브! 라이브! 연말 스페셜」 (KARA, 재결합 직후 연말 특집)",
   of_back:"← 돌아가기",
-  nav_more:"더보기",foot_top:"맨 위로 ↑",
+  nav_more:"더보기",music_t:"Happy Hour 듣기",music_close:"닫기",music_min:"접기",foot_top:"맨 위로 ↑",
   nav_sched:"일정",nav_dome:"도쿄돔으로",sched_h:"KARA 주요 일정·출연 프로그램",sched_note:"（일부만 소개합니다）",sched_recent:"최근 출연·이벤트",
   dome_h:"다시 한번, 도쿄돔으로",dome_lead:"2013년 1월 6일, KARA는 한국 걸그룹 최초로 도쿄돔 단독 공연을 열었고 약 4만 5천 명이 모였습니다. 데뷔 20주년을 앞두고 규리도 다시 돔에서 공연하고 싶다고 말했어요. 그 풍경을 다시 보기 위해 이 페이지를 만들었습니다.",
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
@@ -981,7 +1030,7 @@ const EN = {
   of_tv9:"Dec 2024 — Fuji TV “Run for Money: Tosochu” New Year’s Eve special (Jiyoung, as a runner)",of_ji_10:"Runner on Fuji TV’s “Run for Money: Tosochu” New Year’s Eve special (Dec 2024)",of_ji_11:"Appeared on Fuji TV’s “Shinken Yugi! THE Battle SHOW” (Nov 2026)",
   of_tv10:"Dec 2022 — TV Asahi “Music Station Ultra SUPER LIVE 2022”, Fuji TV “Run for Money: Tosochu” New Year’s Eve special (“Hunters vs Superstars” round), TBS “CDTV Live! Live! New Year’s Eve special” (KARA, right after their reunion)",
   of_back:"← Back",
-  nav_more:"More",foot_top:"Back to top ↑",
+  nav_more:"More",music_t:"Listen to Happy Hour",music_close:"Close",music_min:"Hide",foot_top:"Back to top ↑",
   nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"DVDs",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
   motto_sub:"Memories, like constellations",
   ph_more:"See more photos on Instagram",
@@ -1126,7 +1175,7 @@ events.forEach((e,i)=>{
   const c=el("circle",{cx:p.x,cy:p.y,r:an?6:live?4:2.4,fill:color[e.group],class:"star"+(hash("tw"+i)>.6?" tw":""),tabindex:0,role:"button","aria-label":`${e.date} ${e.artist} ${e.title}`},sky);
   if(c.classList.contains("tw")) c.style.animationDelay=(hash("d"+i)*3).toFixed(2)+"s";
   const pick=()=>{mark(c);showCard(e)};
-  STARS.push({c,show:pick,date:e.date});
+  STARS.push({c,show:pick,date:e.date,e});
   c.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick()}});
   e._star=c;
 });
@@ -1137,7 +1186,22 @@ events.forEach((e,i)=>{
 STARS.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
 const nIdx=()=>STARS.findIndex(s=>s.c===selStar);
 const rN=()=>{const i=nIdx();document.getElementById("sky-n").textContent=i<0?"":`${i+1} / ${STARS.length}`};
-const go=i=>{const s=STARS[(i+STARS.length)%STARS.length];s.show();rN()};
+const skyBox=document.querySelector(".sky-box");
+const tipEl=document.createElement("div");tipEl.className="sky-tip";tipEl.hidden=true;tipEl.setAttribute("aria-hidden","true");skyBox.appendChild(tipEl);
+function tip(s){
+  if(!s){tipEl.hidden=true;return}
+  const e=s.e, d=s.date.replaceAll("-",".");
+  const t=e?`${tr(e.artist)} ${tr(e.title)}`:(lang==="ja"?"テレビでKARAを見て、ファンになった日":u("origT"));
+  tipEl.innerHTML=`<span class="d">${d}</span>${esc(t)}`;
+  const br=skyBox.getBoundingClientRect(), cr=s.c.getBoundingClientRect();
+  const x=cr.left+cr.width/2-br.left+skyBox.scrollLeft, y=cr.top+cr.height/2-br.top;
+  const half=120, minX=skyBox.scrollLeft+half+6, maxX=skyBox.scrollLeft+skyBox.clientWidth-half-6;
+  tipEl.style.left=Math.max(minX,Math.min(maxX,x))+"px";tipEl.style.top=y+"px";
+  tipEl.classList.toggle("below",y<80);tipEl.hidden=false;
+}
+const selS=()=>STARS.find(s=>s.c===selStar);
+RR.push(()=>{if(!tipEl.hidden)tip(selS())});
+const go=i=>{const s=STARS[(i+STARS.length)%STARS.length];s.show();rN();tip(s)};
 function nearest(ev){
   const m=sky.getScreenCTM();if(!m)return null;
   const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());
@@ -1146,14 +1210,15 @@ function nearest(ev){
   return best;
 }
 const hov=el("circle",{class:"sel-hover",r:10,visibility:"hidden"},sky);
-sky.addEventListener("click",ev=>{const s=nearest(ev);if(s){s.show();rN()}});
+sky.addEventListener("click",ev=>{const s=nearest(ev);if(s){s.show();rN();tip(s)}});
 sky.addEventListener("pointermove",ev=>{
   if(ev.pointerType!=="mouse")return;
-  const s=nearest(ev);sky.classList.toggle("near",!!s);
+  const s=nearest(ev);sky.classList.toggle("near",!!s);tip(s||null);
   if(s&&s.c!==selStar){hov.setAttribute("cx",s.c.getAttribute("cx"));hov.setAttribute("cy",s.c.getAttribute("cy"));hov.setAttribute("visibility","visible");sky.appendChild(hov)}
   else hov.setAttribute("visibility","hidden");
 });
-sky.addEventListener("pointerleave",()=>{hov.setAttribute("visibility","hidden");sky.classList.remove("near")});
+sky.addEventListener("pointerleave",ev=>{hov.setAttribute("visibility","hidden");sky.classList.remove("near");if(ev.pointerType==="mouse")tip(null)});
+skyBox.addEventListener("scroll",()=>{tipEl.hidden=true},{passive:true});
 document.getElementById("sky-prev").addEventListener("click",()=>go(nIdx()-1));
 document.getElementById("sky-next").addEventListener("click",()=>go(nIdx()+1));
 STARS.forEach(s=>s.c.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){ev.preventDefault();go(nIdx()+(ev.key==="ArrowRight"?1:-1));selStar.focus()}}));
@@ -1637,5 +1702,92 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
   const on=document.querySelector('.lang-menu [aria-pressed="true"]'), c=document.querySelector(".lang-cur");
   if(on&&c)c.textContent=on.textContent;
+})();
+</script>
+
+<script>
+/* 演出3：BGM・20周年・オープニング・タップの星・進み具合・写真の拡大・星空 */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const L=()=>document.documentElement.lang||"ja";
+
+  /* BGM：KARA公式（KARA - Topic）の音源を、ボタンを押したときだけ再生 */
+  const mu=document.getElementById("music"), mb=document.getElementById("music-btn"), mp=document.getElementById("music-panel");
+  const VID="po_A593ynYE";
+  mb.addEventListener("click",()=>{
+    if(mp.hidden){
+      const f=document.createElement("iframe");
+      f.src=`https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1`;
+      f.title="KARA「Happy Hour」";f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";
+      mp.appendChild(f);mp.hidden=false;mu.classList.add("on");mu.classList.remove("min");mb.setAttribute("aria-expanded","true");
+    }else{
+      const m=mu.classList.toggle("min");mb.setAttribute("aria-expanded",String(!m));
+    }
+  });
+  document.getElementById("music-min").addEventListener("click",()=>{mu.classList.add("min");mb.setAttribute("aria-expanded","false")});
+  document.getElementById("music-close").addEventListener("click",()=>{const f=mp.querySelector("iframe");f&&f.remove();mp.hidden=true;mu.classList.remove("on","min");mb.setAttribute("aria-expanded","false")});
+
+  /* 20周年カウントダウン（2007.3.29デビュー） */
+  const an=document.getElementById("anniv");
+  const rAn=()=>{
+    const n=new Date(), t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()), D=new Date(2027,2,29), END=new Date(2028,2,29);
+    const d=Math.round((D-t0)/864e5), l=L();
+    if(t0>=END){an.hidden=true;return}
+    an.hidden=false;
+    if(d>0) an.innerHTML=l==="ko"?`✦ KARA 데뷔 20주년(2027.3.29)까지 <b>D-${d}</b>`:l==="en"?`✦ <b>${d}</b> days until KARA's 20th anniversary (2027.3.29)`:`✦ KARAデビュー20周年（2027.3.29）まで あと<b>${d}</b>日`;
+    else if(d===0) an.innerHTML=l==="ko"?"✦ KARA 데뷔 20주년 축하해요! ✦":l==="en"?"✦ Happy 20th anniversary, KARA! ✦":"✦ KARAデビュー20周年おめでとう！ ✦";
+    else an.innerHTML=l==="ko"?"✦ KARA 데뷔 20주년 ✦":l==="en"?"✦ KARA's 20th anniversary year ✦":"✦ KARAデビュー20周年イヤー ✦";
+  };
+  rAn();new MutationObserver(rAn).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+
+  /* オープニング：星が集まって Tachi に（初回だけ） */
+  const op=document.getElementById("op");
+  if(op){
+    const w=op.querySelector(".w"), N=26;
+    for(let i=0;i<N;i++){const d=document.createElement("span");d.className="d";
+      const a=Math.random()*Math.PI*2, r=Math.max(innerWidth,innerHeight)*(.45+Math.random()*.3);
+      d.style.setProperty("--sx",Math.cos(a)*r+"px");d.style.setProperty("--sy",Math.sin(a)*r+"px");
+      d.style.setProperty("--ex",(Math.random()-.5)*Math.min(300,innerWidth*.6)+"px");d.style.setProperty("--ey",(Math.random()-.5)*60+"px");
+      d.style.animationDelay=(Math.random()*.25).toFixed(2)+"s";op.appendChild(d)}
+    const done=()=>{if(op.classList.contains("out"))return;op.classList.add("out");try{localStorage.setItem("op_seen","1")}catch(e){}setTimeout(()=>op.remove(),700)};
+    op.addEventListener("click",done);setTimeout(done,2100);
+  }
+
+  /* スクロールの進み具合・星空がゆっくり流れる */
+  const pr=document.querySelector(".prog"), bg=[...document.querySelectorAll(".bg-stars i")];
+  let tk=false;
+  const upd=()=>{tk=false;const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;
+    if(!reduce){bg[0].style.transform=`translate3d(0,${-(scrollY*.06%420)}px,0)`;bg[1].style.transform=`translate3d(0,${-(scrollY*.14%260)}px,0)`}};
+  addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",upd);upd();
+
+  /* タップした所に星が散る */
+  if(!reduce) addEventListener("pointerdown",e=>{
+    if(e.button!==0||e.target.closest("input,textarea,select,iframe,.lb"))return;
+    for(let i=0;i<6;i++){const s=document.createElement("span");s.className="spark";s.textContent="✦";
+      const a=i/6*Math.PI*2+Math.random()*.6, r=22+Math.random()*16;
+      s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.setProperty("--dx",Math.cos(a)*r+"px");s.style.setProperty("--dy",Math.sin(a)*r+"px");
+      document.body.appendChild(s);setTimeout(()=>s.remove(),750)}
+  },{passive:true});
+
+  /* 写真をタップで拡大 */
+  const show=document.getElementById("show");
+  if(show){
+    const box=document.createElement("div");box.className="lb";box.id="plb";box.hidden=true;box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","写真");
+    box.innerHTML=`<div class="bar2"><span id="plb-cap"></span><button type="button" id="plb-close" aria-label="閉じる">✕</button></div><figure><img id="plb-img" alt=""></figure><div class="nav2"><button type="button" id="plb-prev" aria-label="前へ">‹</button><button type="button" id="plb-next" aria-label="次へ">›</button></div>`;
+    document.body.appendChild(box);
+    let list=[],at=0,back=null,resume=false;
+    const img=box.querySelector("#plb-img"),cap=box.querySelector("#plb-cap");
+    const sh=i=>{at=(i+list.length)%list.length;const f=list[at],im=f.querySelector("img:not(.bg)"),fc=f.querySelector("figcaption");img.src=im.src;img.alt=im.alt;cap.innerHTML=`${fc?fc.innerHTML:""}<i>${at+1} / ${list.length}</i>`};
+    const close=()=>{box.hidden=true;document.documentElement.style.overflow="";if(resume){const pb=document.getElementById("sh-play");pb&&pb.click()}resume=false;back&&back.focus&&back.focus()};
+    show.addEventListener("click",e=>{const f=e.target.closest("figure");if(!f||!e.target.matches("img"))return;
+      list=[...show.querySelectorAll("figure:not([aria-hidden])")];let i=list.indexOf(f);
+      if(i<0){const all=[...show.querySelectorAll("figure")];i=(all.indexOf(f))%list.length}
+      const pb=document.getElementById("sh-play");resume=!!(pb&&pb.textContent==="❚❚");if(resume)pb.click();
+      back=document.activeElement;sh(i);box.hidden=false;document.documentElement.style.overflow="hidden";box.querySelector("#plb-close").focus()});
+    box.querySelector("#plb-close").onclick=close;box.querySelector("#plb-prev").onclick=()=>sh(at-1);box.querySelector("#plb-next").onclick=()=>sh(at+1);
+    box.addEventListener("click",e=>{if(e.target===box||e.target.tagName==="FIGURE")close()});
+    document.addEventListener("keydown",e=>{if(box.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")sh(at-1);if(e.key==="ArrowRight")sh(at+1)});
+    let x0=null;box.addEventListener("pointerdown",e=>{x0=e.clientX});box.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)sh(at+(dx<0?1:-1))});
+  }
 })();
 </script>
