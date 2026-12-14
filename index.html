@@ -525,11 +525,21 @@ footer.site{position:relative;padding-block:44px 64px;background:radial-gradient
 .foot-links a:hover{color:var(--star)}
 .foot-note{font-size:12px;color:var(--mute)}
 @media (max-width:520px){.foot-motto{display:block;margin:4px 0 0}}
+/* 言語：選んで開くリスト */
+.lang-dd{position:relative;flex:none;margin-left:auto}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--star);font:500 12px var(--f-body);padding:4px 10px;cursor:pointer;white-space:nowrap}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--peach)}
+.lang-btn .caret{color:var(--mute);font-size:10px}
+.lang.lang-menu{position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;min-width:140px;padding:6px;border-radius:10px;overflow:visible;background:color-mix(in srgb,var(--sky-2) 96%,transparent);box-shadow:0 12px 32px rgba(0,0,0,.5);backdrop-filter:blur(8px);z-index:7}
+.lang.lang-menu button{font:13px var(--f-body);text-align:left;padding:8px 12px;border-radius:6px;color:var(--mute)}
+.lang.lang-menu button:hover{color:var(--star);background:color-mix(in srgb,var(--nemo) 14%,transparent)}
+.lang.lang-menu button[aria-pressed="true"]{background:none;color:var(--peach)}
+.lang.lang-menu button[aria-pressed="true"]::after{content:" ✓"}
+nav.top .more{margin-left:0}
 </style>
 
 <nav class="top" aria-label="ページ内">
   <div class="wrap">
-    <a class="brand" href="#top">Tachi</a>
     <ul>
       <li><a href="#photos" data-i="nav_ph">写真</a></li>
       <li><a href="#schedule" data-i="nav_sched">予定</a></li>
@@ -547,10 +557,13 @@ footer.site{position:relative;padding-block:44px 64px;background:radial-gradient
         <a href="#highlights" data-i="nav_hl">ハイライト</a>
       </div>
     </div>
-    <div class="lang" role="group" aria-label="言語">
-      <button id="lang-ja" aria-pressed="true">JA</button>
-      <button id="lang-ko" aria-pressed="false">KO</button>
-      <button id="lang-en" aria-pressed="false">EN</button>
+    <div class="lang-dd">
+      <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="言語 / 언어 / Language"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="lang-cur">日本語</span><span class="caret">▾</span></button>
+      <div class="lang lang-menu" role="group" aria-label="言語" hidden>
+        <button id="lang-ja" aria-pressed="true">日本語</button>
+        <button id="lang-ko" aria-pressed="false">한국어</button>
+        <button id="lang-en" aria-pressed="false">English</button>
+      </div>
     </div>
   </div>
 </nav>
@@ -1015,6 +1028,7 @@ function setLang(l){
     el.classList.toggle("ko-only", l==="ko");
   });
   ["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).setAttribute("aria-pressed",l===x));
+  {const c=document.querySelector(".lang-cur");if(c)c.textContent=document.getElementById("lang-"+l).textContent}
   try{localStorage.setItem("lang",l)}catch(e){}
   renderLikesLead();
   RR.forEach(f=>{try{f()}catch(e){}});
@@ -1600,5 +1614,19 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
       })},{threshold:.4});
     io2.observe(bars);
   }
+})();
+</script>
+
+<script>
+/* 言語のリスト */
+(function(){
+  const b=document.querySelector(".lang-btn"), m=document.querySelector(".lang-menu");
+  const close=()=>{m.hidden=true;b.setAttribute("aria-expanded","false")};
+  b.addEventListener("click",e=>{e.stopPropagation();const o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o))});
+  m.addEventListener("click",e=>{if(e.target.closest("button"))close()});
+  document.addEventListener("click",e=>{if(!e.target.closest(".lang-dd"))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  const on=document.querySelector('.lang-menu [aria-pressed="true"]'), c=document.querySelector(".lang-cur");
+  if(on&&c)c.textContent=on.textContent;
 })();
 </script>
