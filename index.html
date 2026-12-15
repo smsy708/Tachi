@@ -585,6 +585,7 @@ nav.top .more{margin-left:0}
 .music-panel button{background:none;border:1px solid var(--line);color:var(--star);border-radius:999px;height:30px;padding:0 10px;cursor:pointer;font-size:12px}
 .music.min .music-panel{visibility:hidden;height:0;border:0}
 @media (max-width:520px){.music-btn .mt{display:none}.music-btn{padding:0 14px}}
+#star-card .plan{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--peach);color:var(--peach);font-size:11px;vertical-align:1px}
 </style>
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
@@ -973,7 +974,8 @@ const RAW = `2011|06/11 KARA ファンミーティング「今、伝えたい言
 2026|08/08 KARA HONG KONG FANMEETING：Hello, KAMILIA!＠HONG KONG MACPHERSON STADIUM
 2026|09/20 ジヨン KOREA HOUSE＠Lives NAGOYA
 2026|10/23 KARA JAPAN FAN-CON : Hello, KAMILIA! -GRAND FINALE in JAPAN-＠横浜BUNTAI
-2026|10/24 KARA JAPAN FAN-CON : Hello, KAMILIA! -GRAND FINALE in JAPAN-＠横浜BUNTAI`;
+2026|10/24 KARA JAPAN FAN-CON : Hello, KAMILIA! -GRAND FINALE in JAPAN-＠横浜BUNTAI
+2027|01/16 IU 2027 WORLD TOUR CONCERT IN BANGKOK＠Rajamangala National Stadium`;
 
 const ARTISTS = ["KARA","ギュリ","スンヨン","ニコル","ジヨンジ","ジヨン","ヨンジ","IU","SNSD","RAINBOW"];
 const MEMBERS = ["ギュリ","スンヨン","ニコル","ジヨン","ヨンジ"];
@@ -1012,7 +1014,7 @@ const KO = {
   of_tv9:"2024년 12월　후지TV 「도주중」 섣달그믐 SP (지영, 도주자로 참가)",of_ji_10:"후지TV 「도주중」 섣달그믐 SP에 도주자로 출연 (2024년 12월)",of_ji_11:"후지TV 「진검유희! THE 배틀 SHOW」 출연 (2026년 11월)",
   of_tv10:"2022년 12월　TV아사히 「뮤직 스테이션 울트라 SUPER LIVE 2022」, 후지TV 「도주중」 섣달그믐 SP (「헌터 VS 슈퍼스타」에 참가), TBS 「CDTV 라이브! 라이브! 연말 스페셜」 (KARA, 재결합 직후 연말 특집)",
   of_back:"← 돌아가기",
-  nav_more:"더보기",music_t:"Happy Hour 듣기",music_close:"닫기",music_min:"접기",foot_top:"맨 위로 ↑",
+  nav_more:"더보기",plan:"참전 예정",music_t:"Happy Hour 듣기",music_close:"닫기",music_min:"접기",foot_top:"맨 위로 ↑",
   nav_sched:"일정",nav_dome:"도쿄돔으로",sched_h:"KARA 주요 일정·출연 프로그램",sched_note:"（일부만 소개합니다）",sched_recent:"최근 출연·이벤트",
   dome_h:"다시 한번, 도쿄돔으로",dome_lead:"2013년 1월 6일, KARA는 한국 걸그룹 최초로 도쿄돔 단독 공연을 열었고 약 4만 5천 명이 모였습니다. 데뷔 20주년을 앞두고 규리도 다시 돔에서 공연하고 싶다고 말했어요. 그 풍경을 다시 보기 위해 이 페이지를 만들었습니다.",
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
@@ -1039,7 +1041,7 @@ const EN = {
   of_tv9:"Dec 2024 — Fuji TV “Run for Money: Tosochu” New Year’s Eve special (Jiyoung, as a runner)",of_ji_10:"Runner on Fuji TV’s “Run for Money: Tosochu” New Year’s Eve special (Dec 2024)",of_ji_11:"Appeared on Fuji TV’s “Shinken Yugi! THE Battle SHOW” (Nov 2026)",
   of_tv10:"Dec 2022 — TV Asahi “Music Station Ultra SUPER LIVE 2022”, Fuji TV “Run for Money: Tosochu” New Year’s Eve special (“Hunters vs Superstars” round), TBS “CDTV Live! Live! New Year’s Eve special” (KARA, right after their reunion)",
   of_back:"← Back",
-  nav_more:"More",music_t:"Listen to Happy Hour",music_close:"Close",music_min:"Hide",foot_top:"Back to top ↑",
+  nav_more:"More",plan:"Upcoming",music_t:"Listen to Happy Hour",music_close:"Close",music_min:"Hide",foot_top:"Back to top ↑",
   nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"DVDs",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
   motto_sub:"Memories, like constellations",
   ph_more:"See more photos on Instagram",
@@ -1106,8 +1108,9 @@ const DAY=86400000;
 const today=new Date(); today.setHours(0,0,0,0);
 document.getElementById("c-days").textContent = Math.floor((today-new Date(2010,7,30))/DAY).toLocaleString();
 document.getElementById("c-20th").textContent = Math.max(0,Math.ceil((new Date(2027,2,29)-today)/DAY)).toLocaleString();
-document.getElementById("c-total").textContent = events.length;
-const rTotal=()=>{const k=events.filter(e=>e.group==="kara").length;document.getElementById("c-total-s").textContent = lang==="ja"?`うちKARA ${k}回`:u("ofKara")(k)};rTotal();RR.push(rTotal);
+const _td=new Date(),_tds=`${_td.getFullYear()}-${String(_td.getMonth()+1).padStart(2,"0")}-${String(_td.getDate()).padStart(2,"0")}`,doneEv=events.filter(e=>e.date<=_tds);
+document.getElementById("c-total").textContent = doneEv.length;
+const rTotal=()=>{const k=doneEv.filter(e=>e.group==="kara").length;document.getElementById("c-total-s").textContent = lang==="ja"?`うちKARA ${k}回`:u("ofKara")(k)};rTotal();RR.push(rTotal);
 
 /* ===== 星座 ===== */
 const NS="http://www.w3.org/2000/svg";
@@ -1159,7 +1162,7 @@ function mark(c){
 let CUR=null,ORIG_SHOW=null;const STARS=[];
 function showCard(e){
   CUR=e;
-  card.innerHTML=`<div class="d">${e.date.replaceAll("-",".")}</div><div class="t">${esc(tr(e.artist))} ${esc(tr(e.title))}</div><div class="v">${esc(tr(e.venue))}${e.mode!=="現地"?`（${esc(tr(e.mode))}）`:""}</div>`;
+  card.innerHTML=`<div class="d">${e.date.replaceAll("-",".")}</div><div class="t">${esc(tr(e.artist))} ${esc(tr(e.title))}</div><div class="v">${esc(tr(e.venue))}${e.mode!=="現地"?`（${esc(tr(e.mode))}）`:""}${e.date>_tds?`<span class="plan">${lang==="ja"?"参戦予定":u("plan")}</span>`:""}</div>`;
 }
 RR.push(()=>{if(CUR)showCard(CUR);else if(ORIG_SHOW&&selStar&&!selStar.__e)ORIG_SHOW()});
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
