@@ -1226,8 +1226,9 @@ const nIdx=()=>STARS.findIndex(s=>s.c===selStar);
 const rN=()=>{const i=nIdx();document.getElementById("sky-n").textContent=i<0?"":`${i+1} / ${STARS.length}`};
 const skyBox=document.querySelector(".sky-box");
 const tipEl=document.createElement("div");tipEl.className="sky-tip";tipEl.hidden=true;tipEl.setAttribute("aria-hidden","true");skyBox.appendChild(tipEl);
+const narrowSky=()=>matchMedia("(max-width:640px)").matches;   // スマホは星座が狭く、ふきだしが星や日付を隠すので出さない（下の欄に同じ内容が出る）
 function tip(s){
-  if(!s){tipEl.hidden=true;return}
+  if(!s||narrowSky()){tipEl.hidden=true;return}
   const e=s.e, d=s.date.replaceAll("-",".");
   const t=e?`${tr(e.artist)} ${tr(e.title)}`:(lang==="ja"?"テレビでKARAを見て、ファンになった日":u("origT"));
   tipEl.innerHTML=`<span class="d">${d}</span>${esc(t)}`;
@@ -1239,7 +1240,9 @@ function tip(s){
 }
 const selS=()=>STARS.find(s=>s.c===selStar);
 RR.push(()=>{if(!tipEl.hidden)tip(selS())});
-const go=i=>{const s=STARS[(i+STARS.length)%STARS.length];s.show();rN();tip(s)};
+const go=i=>{const s=STARS[(i+STARS.length)%STARS.length];s.show();rN();tip(s);
+  if(narrowSky()){const br=skyBox.getBoundingClientRect(),cr=s.c.getBoundingClientRect();   // 選んだ星が枠の外なら、真ん中に来るよう横に動かす
+    if(cr.left<br.left+20||cr.right>br.right-20)skyBox.scrollTo({left:skyBox.scrollLeft+cr.left+cr.width/2-br.left-skyBox.clientWidth/2,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}};
 function nearest(ev){
   const m=sky.getScreenCTM();if(!m)return null;
   const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());
