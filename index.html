@@ -594,7 +594,8 @@ nav.top .more{margin-left:0}
 .of-tag .d{font-size:13px;color:var(--mute);line-height:1.7}
 .of-tag .go{font-size:13px;color:var(--nemo)}
 .sup-sns{margin-top:28px}
-.sns-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sns-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.sns-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sns-list a{font-size:11px;padding:4px 8px}.sns-list a span{overflow:hidden;text-overflow:ellipsis}.sns-list .bt,.sns-list a{max-width:100%;min-width:0}}
 .sns-list li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px;align-content:start}
 .sns-list b{color:var(--nemo);font-size:13px}
 .sns-list .bt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
