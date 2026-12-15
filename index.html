@@ -593,6 +593,14 @@ nav.top .more{margin-left:0}
 .of-tag .t{font-family:var(--f-disp);font-size:20px;color:var(--peach);font-weight:700}
 .of-tag .d{font-size:13px;color:var(--mute);line-height:1.7}
 .of-tag .go{font-size:13px;color:var(--nemo)}
+.sup-sns{margin-top:28px}
+.sns-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.sns-list li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.sns-list b{color:var(--nemo);font-size:13px}
+.sns-list .bt{display:flex;flex-wrap:wrap;gap:6px}
+.sns-list a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;text-decoration:none;color:inherit;transition:border-color .2s}
+.sns-list a:hover{border-color:var(--peach)}
+.sns-list svg{width:14px;height:14px;flex:none}
 </style>
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
@@ -697,6 +705,7 @@ nav.top .more{margin-left:0}
       <div class="sup-fc"><h3 data-i="sup_fc">ファンクラブ</h3><ul class="sup-list" id="sup-clubs"></ul></div>
     </div>
     <div class="sup-yt" id="sup-yt-box" hidden><h3 data-i="sup_yt">メンバーのYouTube</h3><ul class="yt-list" id="sup-yt"></ul></div>
+    <div class="sup-sns" id="sup-sns-box" hidden><h3 data-i="sup_sns">メンバーのInstagram・X</h3><ul class="sns-list" id="sup-sns"></ul></div>
   </div>
 </section>
 
@@ -1036,7 +1045,7 @@ const KO = {
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
   nav_sky:"별자리",nav_hist:"참전 기록",nav_songs:"My Favorites",nav_likes:"좋아요·답장",nav_essay:"KARA와 나",nav_intro:"KARA 입문",nav_col:"컬렉션",
   motto_sub:"추억들은 별자리처럼",
-  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 DVD",picks_h:"특히 추천하고 싶은 DVD",picks_lead:"몇 번이고 다시 본 DVD들. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_yt:"멤버들의 YouTube",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
+  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 DVD",picks_h:"특히 추천하고 싶은 DVD",picks_lead:"몇 번이고 다시 본 DVD들. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
   sky_h:"추억의 별자리",sky_prev:"← 이전 별",sky_next:"다음 별 →",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
   lg1:"KARA (그룹)",lg2:"멤버 솔로",lg3:"그 외 (IU·소녀시대 등)",lg4:"큰 별=현장 / 작은 별=라이브뷰잉·스트리밍",
   hist_h:"공연·이벤트 참전 기록",hist_lead:"현장도, 라이브뷰잉도, 스트리밍도. 숫자는 목록에서 자동으로 세고 있어요.",
@@ -1063,7 +1072,7 @@ const EN = {
   ph_more:"See more photos on Instagram",
   c1:"Since 2010.08.30",days:" days",c1s:"Since the day I saw KARA on TV and became a fan",c2:"Until the 20th anniversary",c3:"Concerts & events attended",times:"",
   sched_h:"KARA's Upcoming Schedule",sched_note:"(selected highlights)",sched_recent:"Recent appearances & events",
-  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",sup_yt:"Members' YouTube",
+  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",sup_yt:"Members' YouTube",sup_sns:"Members' Instagram & X",
   songs_h:"My Favorites",
   tags_h:"Hashtags to Check on X",tags_lead:"Tap to open posts with that hashtag on X.",
   sky_h:"Constellation of Memories",sky_prev:"← Previous",sky_next:"Next →",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
@@ -1504,6 +1513,10 @@ function renderSupport(d){
   const row=x=>`<li><span class="w">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}${esc(tr(x.who))}</span><span class="b">${link(x.url,tr(x.name))}<span class="price">${x.price?esc(tr(x.price))+(J?"（税込）":u("taxIn")):(J?"料金はアプリ内で確認":u("priceApp"))}</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></li>`;
   document.getElementById("sup-clubs").innerHTML=(d.clubs||[]).map(row).join("");
   document.getElementById("sup-chats").innerHTML=(d.chats||[]).map(row).join("");
+  const sns=d.sns||[];document.getElementById("sup-sns-box").hidden=!sns.length;
+  const IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>';
+  const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>';
+  document.getElementById("sup-sns").innerHTML=sns.map(x=>`<li><b>${esc(tr(x.who))}</b><span class="bt">${x.instagram?`<a href="https://www.instagram.com/${encodeURIComponent(x.instagram)}/" target="_blank" rel="noopener" aria-label="${esc(tr(x.who))} Instagram">${IG}<span>@${esc(x.instagram)}</span></a>`:""}${x.x?`<a href="https://x.com/${encodeURIComponent(x.x)}" target="_blank" rel="noopener" aria-label="${esc(tr(x.who))} X">${XI}<span>@${esc(x.x)}</span></a>`:""}</span></li>`).join("");
   const yt=d.youtube||[];document.getElementById("sup-yt-box").hidden=!yt.length;
   document.getElementById("sup-yt").innerHTML=yt.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}<span><b>${esc(tr(x.who))}</b><span class="n">${esc(x.name)} ↗</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></a></li>`).join("");
 }

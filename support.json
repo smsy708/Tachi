@@ -129,5 +129,37 @@
       "icon": "icons/yt-youngji.jpg",
       "note": "お姉さんのソンヨンさんとの姉妹チャンネル"
     }
+  ],
+  "sns": [
+    {
+      "who": "ギュリ",
+      "instagram": "gyuri_88",
+      "x": "gyuri88"
+    },
+    {
+      "who": "スンヨン",
+      "instagram": "thesy88",
+      "x": "fateflysy"
+    },
+    {
+      "who": "ニコル",
+      "instagram": "nicole__jung",
+      "x": "_911007"
+    },
+    {
+      "who": "ハラ",
+      "instagram": "koohara__",
+      "x": "_sweethara"
+    },
+    {
+      "who": "ジヨン",
+      "instagram": "kkangjji_",
+      "x": "kkangjji_0"
+    },
+    {
+      "who": "ヨンジ",
+      "instagram": "young_g_hur",
+      "x": "youngjijjang2ya"
+    }
   ]
 }
