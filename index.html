@@ -585,7 +585,8 @@ nav.top .more{margin-left:0}
 .music-panel button{background:none;border:1px solid var(--line);color:var(--star);border-radius:999px;height:30px;padding:0 10px;cursor:pointer;font-size:12px}
 .music.min .music-panel{visibility:hidden;height:0;border:0}
 @media (max-width:520px){.music-btn .mt{display:none}.music-btn{padding:0 14px}}
-#star-card .plan{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--peach);color:var(--peach);font-size:11px;vertical-align:1px}
+#star-card .plan,.plan-l{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--peach);color:var(--peach);font-size:11px;vertical-align:1px}
+.plan-l{font-size:10px;padding:0 6px;margin-left:6px;vertical-align:0}
 </style>
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
@@ -1238,15 +1239,15 @@ STARS.forEach(s=>s.c.addEventListener("keyup",rN));
 rN();
 
 /* ===== 集計 ===== */
-const venues=new Set(events.filter(e=>e.venue).map(e=>e.venue.replace(/\s/g,"").replace(/[（(].*$/,"")));
-const cnt=f=>events.filter(f).length;
+const venues=new Set(doneEv.filter(e=>e.venue).map(e=>e.venue.replace(/\s/g,"").replace(/[（(].*$/,"")));
+const cnt=f=>doneEv.filter(f).length;
 const stats=[
-  ["参戦した回数",events.length],
+  ["参戦した回数",doneEv.length],
   ["KARA（グループ）",cnt(e=>e.group==="kara")],
   ["現地",cnt(e=>e.mode==="現地")],
   ["ライブビューイング・配信・上映",cnt(e=>e.mode!=="現地")],
   ["行った会場",venues.size],
-  ["現地で行った国・地域",new Set(events.filter(e=>e.mode==="現地").map(e=>country(e))).size],
+  ["現地で行った国・地域",new Set(doneEv.filter(e=>e.mode==="現地").map(e=>country(e))).size],
 ];
 const rStats=()=>document.getElementById("stats").innerHTML=stats.map(([k,v],i)=>`<div class="stat"><div class="v">${v}</div><div class="k">${lang==="ja"?k:u("st")[i]}</div></div>`).join("");rStats();RR.push(rStats);
 /* 6人に会えた回数：KARA公演は在籍期間で数え、ソロを足す */
@@ -1272,11 +1273,12 @@ function country(e){
   const s=e.title+" "+e.venue;
   if(/HONG KONG/i.test(s)) return "香港";
   if(/Macau/i.test(s)) return "マカオ";
+  if(/BANGKOK|Rajamangala/i.test(s)) return "タイ";
   if(/蚕室|世宗大学|イルジアート|SEOCHO|아이오쓰리|SEOUL/i.test(s)) return "韓国";
   return "日本";
 }
-const ctyOrder=["日本","韓国","マカオ","香港"];
-const ctyRows=ctyOrder.map(c=>{const l=events.filter(e=>country(e)===c);return [c,l.filter(e=>e.mode==="現地").length,l.filter(e=>e.mode!=="現地").length,l.length]});
+const ctyOrder=["日本","韓国","マカオ","香港","タイ"];
+const ctyRows=ctyOrder.map(c=>{const l=doneEv.filter(e=>country(e)===c);return [c,l.filter(e=>e.mode==="現地").length,l.filter(e=>e.mode!=="現地").length,l.length]}).filter(r=>r[3]>0);
 const rCty=()=>{const H=lang==="ja"?["開催地","現地","LV・配信","計"]:u("cty");document.getElementById("cty").innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${ctyRows.map(([c,a,b,t])=>`<tr><td>${tr(c)}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n">${t}</td></tr>`).join("")}</tbody>`};rCty();RR.push(rCty);
 
 /* ===== 一覧と絞り込み ===== */
@@ -1305,7 +1307,7 @@ function renderYears(){
   box.innerHTML=years.map((y,idx)=>{
     const ev=list.filter(e=>e.y===y).sort((a,b)=>a.date<b.date?1:-1);
     const filtered=fa!=="all"||fm!=="all";
-    return `<details class="year" ${(idx===0||filtered)?"open":""}><summary><span class="y">${y}</span><span class="c">${N(ev.length)}</span></summary><ol class="events">${ev.map(e=>`<li><span class="d">${e.md}</span><span class="a ${e.group==="kara"?"kara":""}">${esc(tr(e.artist))}</span><span class="body">${esc(tr(e.title))}${e.mode!=="現地"?`<span class="mode">${esc(tr(e.mode))}</span>`:""}<span class="venue">${esc(tr(e.venue))}</span></span></li>`).join("")}</ol></details>`;
+    return `<details class="year" ${(idx===0||filtered)?"open":""}><summary><span class="y">${y}</span><span class="c">${N(ev.length)}</span></summary><ol class="events">${ev.map(e=>`<li><span class="d">${e.md}</span><span class="a ${e.group==="kara"?"kara":""}">${esc(tr(e.artist))}</span><span class="body">${esc(tr(e.title))}${e.mode!=="現地"?`<span class="mode">${esc(tr(e.mode))}</span>`:""}<span class="venue">${esc(tr(e.venue))}</span>${e.date>_tds?`<span class="mode plan-l">${lang==="ja"?"参戦予定":u("plan")}</span>`:""}</span></li>`).join("")}</ol></details>`;
   }).join("") || `<p class="lead">${lang==="ja"?"この条件に当てはまる公演はありません。":u("none")}</p>`;
 }
 renderYears();
