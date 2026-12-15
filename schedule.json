@@ -1,6 +1,6 @@
 {
   "_使い方": "予定を1件ずつ items に足す。kind は 発売・イベント・公演・テレビ・映画・記念日 のどれか。申し込みがあるものは apply に start と end（YYYY-MM-DD）を入れると、その期間だけページの一番上に出る。anniversaries は毎年くり返す記念日（誕生日など）。date は最初の年月日、count を \"周年\" にすると「◯周年」を自動で付ける。記念日は当日まで30日以内になったときだけ表示される。 rumors は噂情報（公式発表前の話）。text と note を書くと、予定の上に「噂」の印を付けて出る。発表されたら items に移して rumors から消す。 日付が決まっていず月だけ分かっているものは date をその月の末日にして \"date_tbd\": true を付けると「2027.01 日付未定」と出る。 country は日本なら \"JP\"、韓国なら \"KR\"（日付の横に「日本」「韓国」の印が出る）。",
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "items": [
     {
       "kind": "イベント",
@@ -143,6 +143,14 @@
       "place": "",
       "url": "https://x.com/k_jiyoung_",
       "country": "JP"
+    },
+    {
+      "kind": "イベント",
+      "date": "2027-03-28",
+      "who": "KARA",
+      "title": "KARA 20周年記念カフェ「STILL OUR YOUTH」（ファン主催・3/28〜3/29の2日間）",
+      "place": "カフェ ザ・ヌック（카페 더 누크）・詳細は後日発表",
+      "url": "https://x.com/stillouryouth/status/2132717295906783518"
     }
   ],
   "anniversaries": [
