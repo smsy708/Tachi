@@ -582,7 +582,7 @@ nav.top .more{margin-left:0}
 .hl-more button{background:none;border:1px solid var(--line);color:var(--star);border-radius:999px;height:40px;padding:0 20px;font-size:13px;cursor:pointer}
 .hl-more button:hover{border-color:var(--peach);color:var(--peach)}
 @media (max-width:640px){footer.site{padding-bottom:96px}}
-.music-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);backdrop-filter:blur(6px);color:var(--star);font-size:13px;cursor:pointer}
+.music-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);backdrop-filter:blur(6px);color:var(--star);font-size:13px;cursor:pointer}
 .music-btn:hover,.music.on .music-btn{border-color:var(--peach);color:var(--peach)}
 .music-btn .note{font-size:15px}
 @media (prefers-reduced-motion:no-preference){.music.on .music-btn .note{animation:bob 1s ease-in-out infinite}}
@@ -596,7 +596,7 @@ nav.top .more{margin-left:0}
 .music-panel .mh b{color:var(--star);font-weight:500}
 .music-panel button{background:none;border:1px solid var(--line);color:var(--star);border-radius:999px;height:30px;padding:0 10px;cursor:pointer;font-size:12px}
 .music.min .music-panel{visibility:hidden;height:0;border:0}
-@media (max-width:520px){.music-btn .mt{display:none}.music-btn{padding:0 14px}}
+@media (max-width:520px){.music-btn .mt{display:none}}
 #star-card .plan,.plan-l{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--peach);color:var(--peach);font-size:11px;vertical-align:1px}
 .plan-l{font-size:10px;padding:0 6px;margin-left:6px;vertical-align:0}
 .of-org-lead{color:var(--mute);font-size:13px;margin:-4px 0 10px}
@@ -623,11 +623,7 @@ nav.top .more{margin-left:0}
 <div class="prog" aria-hidden="true"></div>
 <div class="bg-stars" aria-hidden="true"><i></i><i></i></div>
 <div class="music" id="music">
-  <div class="music-panel" id="music-panel" hidden>
-    <div class="mh"><span><b>KARA「Happy Hour」</b></span><span><button type="button" id="music-min" data-i="music_min">しまう</button> <button type="button" id="music-close" data-i="music_close">止める</button></span></div>
-    <div class="mrow"><button type="button" class="mpp" id="music-pp" aria-label="一時停止">❚❚</button><input type="range" id="music-seek" min="0" max="1000" value="0" aria-label="再生位置"><span class="mtime" id="music-time">0:00</span></div>
-  </div>
-  <button type="button" class="music-btn" id="music-btn" aria-expanded="false" aria-controls="music-panel"><span class="note" aria-hidden="true">♪</span><span class="mt" data-i="music_t">Happy Hourを聴く</span></button>
+  <button type="button" class="music-btn" id="music-btn" aria-pressed="false" aria-label="KARA「Happy Hour」を再生" title="KARA「Happy Hour」"><span class="note" aria-hidden="true">♪</span></button>
 </div>
 <nav class="top" aria-label="ページ内">
   <div class="wrap">
@@ -1798,22 +1794,12 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L=()=>document.documentElement.lang||"ja";
 
-  /* BGM：KARA「Happy Hour」（audio/happy-hour.m4a）を、ボタンを押したときだけ再生。くり返し流す */
-  const mu=document.getElementById("music"), mb=document.getElementById("music-btn"), mp=document.getElementById("music-panel");
-  const pp=document.getElementById("music-pp"), sk=document.getElementById("music-seek"), tm=document.getElementById("music-time");
+  /* BGM：♪を押すとKARA「Happy Hour」（audio/happy-hour.m4a）を再生、もう一度押すと止める。くり返し流す */
+  const mu=document.getElementById("music"), mb=document.getElementById("music-btn");
   const au=new Audio("audio/happy-hour.m4a"); au.loop=true; au.preload="none"; au.volume=.75;
-  const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
-  const sync=()=>{const on=!au.paused;mu.classList.toggle("on",on);pp.textContent=on?"❚❚":"▶";pp.setAttribute("aria-label",on?"一時停止":"再生")};
+  const sync=()=>{const on=!au.paused;mu.classList.toggle("on",on);mb.setAttribute("aria-pressed",String(on));mb.setAttribute("aria-label",on?"BGMを止める":"KARA「Happy Hour」を再生")};
   au.addEventListener("play",sync);au.addEventListener("pause",sync);
-  au.addEventListener("timeupdate",()=>{if(!au.duration)return;if(!sk.matches(":active"))sk.value=Math.round(au.currentTime/au.duration*1000);tm.textContent=fmt(au.currentTime)});
-  sk.addEventListener("input",()=>{if(au.duration)au.currentTime=sk.value/1000*au.duration});
-  pp.addEventListener("click",()=>{au.paused?au.play().catch(()=>{}):au.pause()});
-  mb.addEventListener("click",()=>{
-    if(mp.hidden){mp.hidden=false;mu.classList.remove("min");mb.setAttribute("aria-expanded","true");au.play().catch(()=>{});}
-    else{const m=mu.classList.toggle("min");mb.setAttribute("aria-expanded",String(!m));}
-  });
-  document.getElementById("music-min").addEventListener("click",()=>{mu.classList.add("min");mb.setAttribute("aria-expanded","false")});
-  document.getElementById("music-close").addEventListener("click",()=>{au.pause();au.currentTime=0;sk.value=0;tm.textContent="0:00";mp.hidden=true;mu.classList.remove("on","min");mb.setAttribute("aria-expanded","false")});
+  mb.addEventListener("click",()=>{au.paused?au.play().catch(()=>{}):au.pause()});
 
   /* 20周年カウントダウン（2007.3.29デビュー） */
   /* 記念日・誕生日（その日は特別なオープニングと、上に「おめでとう」の帯） */
