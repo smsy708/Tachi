@@ -583,7 +583,9 @@ nav.top .more{margin-left:0}
 .hl-more button:hover{border-color:var(--peach);color:var(--peach)}
 @media (max-width:640px){footer.site{padding-bottom:96px}}
 .music-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);backdrop-filter:blur(6px);color:var(--star);font-size:13px;cursor:pointer}
-.music-btn:hover,.music.on .music-btn{border-color:var(--peach);color:var(--peach)}
+.music.on .music-btn{border-color:var(--peach);color:var(--peach)}
+@media (hover:hover){.music:not(.on) .music-btn:hover{border-color:color-mix(in srgb,var(--peach) 45%,var(--line))}}
+.music-btn:focus:not(:focus-visible){outline:none}
 .music-btn .note{font-size:15px}
 @media (prefers-reduced-motion:no-preference){.music.on .music-btn .note{animation:bob 1s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(-3px)}}
@@ -1800,6 +1802,10 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   const sync=()=>{const on=!au.paused;mu.classList.toggle("on",on);mb.setAttribute("aria-pressed",String(on));mb.setAttribute("aria-label",on?"BGMを止める":"KARA「Happy Hour」を再生")};
   au.addEventListener("play",sync);au.addEventListener("pause",sync);
   mb.addEventListener("click",()=>{au.paused?au.play().catch(()=>{}):au.pause()});
+  /* ほかのタブやアプリに移ったら止め、戻ってきたら続きから流す */
+  let resumeBgm=false;
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){resumeBgm=!au.paused;au.pause()}else if(resumeBgm){resumeBgm=false;au.play().catch(()=>{})}});
+  addEventListener("pagehide",()=>{au.pause()});
 
   /* 20周年カウントダウン（2007.3.29デビュー） */
   /* 記念日・誕生日（その日は特別なオープニングと、上に「おめでとう」の帯） */
