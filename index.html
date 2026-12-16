@@ -1823,6 +1823,10 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   const sync=()=>{const on=!au.paused;mu.classList.toggle("on",on);mb.setAttribute("aria-pressed",String(on));mb.setAttribute("aria-label",on?"BGMを止める":"KARA「Happy Hour」を再生")};
   au.addEventListener("play",sync);au.addEventListener("pause",sync);
   mb.addEventListener("click",()=>{au.paused?au.play().catch(()=>{}):au.pause()});
+/* 反応を速くする：ページが落ち着いたら曲の頭の情報だけ先に読み、♪に指やマウスが近づいた時点で本体を読み始める */
+const warm=()=>{if(au.preload!=="auto"&&au.paused&&!au.currentTime){au.preload="auto";au.load()}};
+["pointerenter","pointerdown","touchstart","focus"].forEach(e=>mb.addEventListener(e,warm,{passive:true,once:true}));
+addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!au.currentTime){au.preload="metadata";au.load()}},1500));
   /* ほかのタブやアプリに移ったら止め、戻ってきたら続きから流す */
   let resumeBgm=false;
   document.addEventListener("visibilitychange",()=>{if(document.hidden){resumeBgm=!au.paused;au.pause()}else if(resumeBgm){resumeBgm=false;au.play().catch(()=>{})}});
