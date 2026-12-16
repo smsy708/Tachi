@@ -575,7 +575,13 @@ nav.top .more{margin-left:0}
 .sky-tip.below{transform:translate(-50%,14px)}
 .sky-tip .d{display:block;font-family:var(--f-mono);color:var(--peach);font-size:11px}
 .sky-tip[hidden]{display:none}
-.music{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6}
+.music{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;transition:opacity .25s,transform .25s}
+.music.fab-hide,.to-top.fab-hide{opacity:0!important;transform:translateY(16px)!important;pointer-events:none!important}
+:root{scrollbar-color:#2b3452 transparent}
+.hl-more{text-align:center;margin:18px 0 0}
+.hl-more button{background:none;border:1px solid var(--line);color:var(--star);border-radius:999px;height:40px;padding:0 20px;font-size:13px;cursor:pointer}
+.hl-more button:hover{border-color:var(--peach);color:var(--peach)}
+@media (max-width:640px){footer.site{padding-bottom:96px}}
 .music-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);backdrop-filter:blur(6px);color:var(--star);font-size:13px;cursor:pointer}
 .music-btn:hover,.music.on .music-btn{border-color:var(--peach);color:var(--peach)}
 .music-btn .note{font-size:15px}
@@ -598,7 +604,7 @@ nav.top .more{margin-left:0}
 .of-tag .go{font-size:13px;color:var(--nemo)}
 .sup-sns{margin-top:28px}
 .sns-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:640px){.sns-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sns-list a{font-size:11px;padding:4px 8px}.sns-list a span{overflow:hidden;text-overflow:ellipsis}.sns-list .bt,.sns-list a{max-width:100%;min-width:0}}
+@media (max-width:640px){.sns-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sns-list a{font-size:11px;padding:4px 8px}.sns-list a span{overflow-wrap:anywhere}.sns-list .bt,.sns-list a{max-width:100%;min-width:0}}
 .sns-list li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px;align-content:start}
 .sns-list b{color:var(--nemo);font-size:13px}
 .sns-list .hd{display:flex;align-items:center;gap:10px}
@@ -1550,7 +1556,13 @@ fetch("highlights.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const posts=(d.posts||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.url>a.url?1:-1));
   if(!posts.length) return;
   const box=document.getElementById("hl-list");
-  box.innerHTML=posts.map(p=>`<article><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="${lang==="ko"?"ko":lang==="en"?"en":"ja"}" data-conversation="none" data-align="center"><div class="who"><b>Tachi</b><span>${esc(p.date.replaceAll("-","."))}</span>${p.media?`<i class="md">${esc(lang==="ja"?p.media:u("video"))}</i>`:""}</div><p>${esc(p.text)}</p><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${lang==="ja"?"Xで開く ↗":u("openX")}</a></blockquote>${p.note?`<div class="note">${esc(p.note)}</div>`:""}</article>`).join("");
+  const card=p=>`<article><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="${lang==="ko"?"ko":lang==="en"?"en":"ja"}" data-conversation="none" data-align="center"><div class="who"><b>Tachi</b><span>${esc(p.date.replaceAll("-","."))}</span>${p.media?`<i class="md">${esc(lang==="ja"?p.media:u("video"))}</i>`:""}</div><p>${esc(p.text)}</p><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${lang==="ja"?"Xで開く ↗":u("openX")}</a></blockquote>${p.note?`<div class="note">${esc(p.note)}</div>`:""}</article>`;
+  /* 最初は4件だけ。残りはボタンで出す（スマホで欄が長くなりすぎるため） */
+  const FIRST=4;
+  box.innerHTML=posts.slice(0,FIRST).map(card).join("");
+  if(posts.length>FIRST){const n=posts.length-FIRST,mb=document.createElement("p");mb.className="hl-more";
+    mb.innerHTML=`<button type="button">${lang==="ko"?`나머지 ${n}개 보기`:lang==="en"?`Show ${n} more`:`残り${n}件を見る`}</button>`;
+    box.after(mb);mb.querySelector("button").onclick=()=>{box.insertAdjacentHTML("beforeend",posts.slice(FIRST).map(card).join(""));mb.remove();if(window.twttr&&twttr.widgets)twttr.widgets.load(box)}}
   /* 欄に近づいたらXの埋め込みを読み込む（読み込めないときは上のカードのまま） */
   const load=()=>{if(window.twttr&&twttr.widgets){twttr.widgets.load(box);return}
     const sc=document.createElement("script");sc.src="https://platform.twitter.com/widgets.js";sc.async=true;sc.charset="utf-8";document.body.appendChild(sc)};
@@ -1710,6 +1722,12 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
     if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll(".rv").forEach(x=>x.classList.add("in"))}
   }
 
+  /* スマホ：下へスクロール中は♪と↑を隠し、上へ戻すと出す（本文に重ならないように） */
+  {const mu=document.getElementById("music"),tp=document.querySelector(".to-top");let ly=scrollY,tk2=false;
+    addEventListener("scroll",()=>{if(tk2)return;tk2=true;requestAnimationFrame(()=>{tk2=false;const y=scrollY,dn=y>ly+4,up=y<ly-4;ly=y;
+      if(!matchMedia("(max-width:640px)").matches){mu&&mu.classList.remove("fab-hide");tp&&tp.classList.remove("fab-hide");return}
+      const pn=mu&&mu.querySelector(".music-panel"),open=pn&&!pn.hidden&&!mu.classList.contains("min");
+      if(dn&&y>80){if(mu&&!open)mu.classList.add("fab-hide");tp&&tp.classList.add("fab-hide")}else if(up){mu&&mu.classList.remove("fab-hide");tp&&tp.classList.remove("fab-hide")}})},{passive:true})}
   const tt=document.querySelector(".to-top");
   const tog=()=>tt.classList.toggle("show",scrollY>innerHeight*1.2);
   addEventListener("scroll",tog,{passive:true});tog();
