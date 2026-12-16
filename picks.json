@@ -1,5 +1,5 @@
 {
-  "_使い方": "dvd は特におすすめしたいDVD（上から順に並ぶ。数に上限なし。最後に「and more…」が自動で付く）。title は商品名、url はAmazonなどのリンク、comment は自分のひとこと、tag は分類（DVD・CD+DVDなど）。",
+  "_使い方": "dvd は特におすすめしたい作品（DVD・番組など）（上から順に並ぶ。数に上限なし。最後に「and more…」が自動で付く）。title は商品名、url はAmazonなどのリンク、comment は自分のひとこと、tag は分類（DVD・CD+DVDなど）。 site を書くとボタンが「〇〇で見る」になる（書かなければ「Amazonで見る」）。",
   "dvd": [
     {
       "title": "メイキング・オブ URAKARA",
@@ -24,6 +24,13 @@
       "url": "https://www.amazon.co.jp/dp/B003YMU81W",
       "comment": "収録のDVDに日本デビューの来日ドキュメンタリーが入っている。（追記予定）",
       "tag": "CD+DVD"
+    },
+    {
+      "title": "WISH I HAVE KARA",
+      "url": "https://mnetjp.com/program/3185/",
+      "site": "Mnet Smart+",
+      "comment": "デビュー15年を迎えた5人が、初めて全員そろって旅をしたリアリティ番組。マレーシア・コタキナバルの海で過ごす素の姿や、ハラへの思いを語る場面もあり、今のKARAの絆が伝わってくる。日本語字幕付き。",
+      "tag": "配信番組"
     }
   ]
 }

@@ -637,7 +637,7 @@ nav.top .more{margin-left:0}
       <li class="x"><a href="#tags" data-i="nav_tags">ハッシュタグ</a></li>
       <li><a href="#sky" data-i="nav_sky">星座</a></li>
       <li><a href="#history" data-i="nav_hist">参戦歴</a></li>
-      <li class="x"><a href="#picks" data-i="nav_picks">おすすめDVD</a></li>
+      <li class="x"><a href="#picks" data-i="nav_picks">おすすめ作品</a></li>
       <li class="x"><a href="#likes" data-i="nav_likes">いいね・返信</a></li>
       <li class="x"><a href="#highlights" data-i="nav_hl">ハイライト</a></li>
     </ul>
@@ -646,7 +646,7 @@ nav.top .more{margin-left:0}
       <div class="more-menu" hidden>
         <a href="#songs" data-i="nav_songs">My Favorites</a>
         <a href="#tags" data-i="nav_tags">ハッシュタグ</a>
-        <a href="#picks" data-i="nav_picks">おすすめDVD</a>
+        <a href="#picks" data-i="nav_picks">おすすめ作品</a>
         <a href="#likes" data-i="nav_likes">いいね・返信</a>
         <a href="#highlights" data-i="nav_hl">ハイライト</a>
       </div>
@@ -790,7 +790,7 @@ nav.top .more{margin-left:0}
 <section id="picks">
   <div class="wrap">
     <p class="eyebrow">Picks</p>
-    <h2 data-i="picks_h">特におすすめしたいDVD</h2>
+    <h2 data-i="picks_h">特におすすめしたい作品</h2>
     <ol class="top3 x-scroll" id="top3"></ol>
   </div>
 </section>
@@ -1059,7 +1059,7 @@ const KO = {
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
   nav_sky:"별자리",nav_hist:"참전 기록",nav_songs:"My Favorites",nav_likes:"좋아요·답장",nav_essay:"KARA와 나",nav_intro:"KARA 입문",nav_col:"컬렉션",
   motto_sub:"추억들은 별자리처럼",
-  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 DVD",picks_h:"특히 추천하고 싶은 DVD",picks_lead:"몇 번이고 다시 본 DVD들. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
+  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 작품",picks_h:"특히 추천하고 싶은 작품",picks_lead:"몇 번이고 다시 본 DVD와 프로그램. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
   sky_h:"추억의 별자리",sky_prev:"← 이전 별",sky_next:"다음 별 →",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
   lg1:"KARA (그룹)",lg2:"멤버 솔로",lg3:"그 외 (IU·소녀시대 등)",lg4:"큰 별=현장 / 작은 별=라이브뷰잉·스트리밍",
   hist_h:"공연·이벤트 참전 기록",hist_lead:"현장도, 라이브뷰잉도, 스트리밍도. 숫자는 목록에서 자동으로 세고 있어요.",
@@ -1081,7 +1081,7 @@ const EN = {
   of_tv10:"Dec 2022 — TV Asahi “Music Station Ultra SUPER LIVE 2022”, Fuji TV “Run for Money: Tosochu” New Year’s Eve special (“Hunters vs Superstars” round), TBS “CDTV Live! Live! New Year’s Eve special” (KARA, right after their reunion)",
   of_back:"← Back",
   nav_more:"More",plan:"Upcoming",music_t:"Listen to Happy Hour",music_close:"Close",music_min:"Hide",foot_top:"Back to top ↑",
-  nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"DVDs",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
+  nav_ph:"Photos",nav_sched:"Schedule",nav_sup:"Support",nav_songs:"My Favorites",nav_tags:"Hashtags",nav_sky:"Constellation",nav_hist:"Concerts",nav_picks:"Picks",nav_likes:"Likes & Replies",nav_hl:"Highlights",nav_dome:"To Tokyo Dome",nav_essay:"KARA & Me",nav_intro:"KARA 101",nav_col:"Collection",
   motto_sub:"Memories, like constellations",
   ph_more:"See more photos on Instagram",
   c1:"Since 2010.08.30",days:" days",c1s:"Since the day I saw KARA on TV and became a fan",c2:"Until the 20th anniversary",c3:"Concerts & events attended",times:"",
@@ -1093,7 +1093,7 @@ const EN = {
   lg1:"KARA (group)",lg2:"Member solo",lg3:"Others (IU, Girls' Generation, etc.)",lg4:"Large star = in person / small star = live viewing or stream",
   hist_h:"Concerts & Events Attended",hist_lead:"In person, live viewings, and streams. The numbers are counted automatically from the list.",
   six_h:"Times I Met Each Member",six_note:"KARA concerts count for every member at the time, plus solo events.",cty_h:"By Country / Region",cty_note:"Counted by where the show took place. Live viewings and streams count toward the venue's location, even when I watched from Japan.",
-  picks_h:"DVDs I Especially Recommend",
+  picks_h:"Shows & DVDs I Especially Recommend",
   likes_h:"Likes & Replies from KARA",
   hl_h:"Highlights",hl_lead:"Highlights from my past posts. Tap to open on X.",
   intro_h:"KARA 101",intro_lead:"What I'd like people I meet on X to see first.",
@@ -1109,7 +1109,7 @@ const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
 const UI={
  ko:{wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
   noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
-  taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 DVD는 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
+  taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
   gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
   st:["참전 횟수","KARA (그룹)","현장","라이브뷰잉·스트리밍·상영","가 본 공연장","현장으로 간 나라·지역"],cty:["개최지","현장","LV·스트리밍","합계"],
   all:"전체",other:"그 외",remote:"LV·스트리밍·상영·온라인",n:k=>`${k}건`,none:"이 조건에 맞는 공연이 없어요.",
@@ -1546,9 +1546,9 @@ fetch("schedule.json").then(r=>r.ok?r.json():Promise.reject()).then(renderSchedu
 
 /* ===== おすすめ（picks.json） ===== */
 fetch("picks.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-  const go=h=>h?`<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${lang==="ja"?"Amazonで見る ↗":u("amazon")}</a>`:"";
+  const go=(h,s)=>h?`<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${s?(lang==="ja"?`${esc(s)}で見る ↗`:lang==="ko"?`${esc(s)}에서 보기 ↗`:`Watch on ${esc(s)} ↗`):(lang==="ja"?"Amazonで見る ↗":u("amazon"))}</a>`:"";
   const dvd=d.dvd||[];
-  const rPicks=()=>document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(tr(x.title))}</b>${x.comment?`<p>${esc(tr(x.comment))}</p>`:""}${go(x.url)}</li>`).join("")
+  const rPicks=()=>document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(tr(x.title))}</b>${x.comment?`<p>${esc(tr(x.comment))}</p>`:""}${go(x.url,x.site)}</li>`).join("")
     +`<li class="wait more"><span class="am">and more…</span><span>${lang==="ja"?"おすすめは順次追加していきます":u("more")}</span></li>`;
   rPicks();RR.push(rPicks);
 }).catch(()=>{document.getElementById("picks").hidden=true});
