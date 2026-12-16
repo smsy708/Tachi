@@ -153,6 +153,8 @@ ol.events .venue{display:block;color:var(--mute);font-size:12px}
 
 /* songs */
 .songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+/* My Favorites：PCでも横1列に並べ、一定時間ごとに1枚ずつ横に送る（スマホは .x-scroll の設定） */
+@media (min-width:641px){#song-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#song-list::-webkit-scrollbar{display:none}#song-list>*{scroll-snap-align:start;min-width:0}}
 .song{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .song h3{font-family:var(--f-disp);margin:0;font-size:18px}
 .song p{margin:0;color:var(--mute);font-size:13px}
@@ -1365,6 +1367,8 @@ const SONGS=[
   ["ラジオ：古家正亨のKTRACKS（2024.05.11）","スンヨンから、おすすめのコーヒー豆の産地と淹れ方を教わる（18:14–21:25）","","73kJda4Zwsc",1094],
   ["ラジオ：NHK R1「古家正亨のPOP★A」（2024.01.03）","ニコル出演の回で、古家さんにメッセージを読まれる（6:30–6:45）","","s85Lxcg00Bo",390],
 ];
+/* 並び順は開くたびにランダム */
+for(let i=SONGS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[SONGS[i],SONGS[j]]=[SONGS[j],SONGS[i]]}
 /* 4つ目に YouTube の動画ID を入れると、押したときにページ内で再生する（読み込みは押してから） */
 const rSongs=()=>document.getElementById("song-list").innerHTML=SONGS.map(([t,d,q,v,st])=>{
   const url=v?`https://www.youtube.com/watch?v=${v}${st?`&t=${st}s`:""}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
@@ -1372,6 +1376,23 @@ const rSongs=()=>document.getElementById("song-list").innerHTML=SONGS.map(([t,d,
   return `<article class="song">${player}<h3>${esc(tr(t))}</h3><p>${esc(tr(d))}</p><a href="${url}" target="_blank" rel="noopener">${lang==="ja"?"YouTubeで見る ↗":u("yt")}</a></article>`;
 }).join("");
 rSongs();RR.push(rSongs);
+/* 5秒ごとに1枚ずつ横に送り、最後まで来たら最初に戻る。触っている間・見えていない間・動画の再生後は止める */
+(()=>{
+  const box=document.getElementById("song-list"); if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  let seen=false,hold=0,stop=false;
+  new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(box);
+  const pause=()=>{hold=Date.now()+8000};
+  ["pointerdown","wheel","touchstart","focusin"].forEach(e=>box.addEventListener(e,pause,{passive:true}));
+  box.addEventListener("mouseenter",()=>{hold=Infinity});box.addEventListener("mouseleave",()=>{hold=Date.now()+2000});
+  box.addEventListener("click",e=>{if(e.target.closest("button.yt"))stop=true});
+  setInterval(()=>{
+    if(stop||!seen||document.hidden||Date.now()<hold||box.querySelector("iframe")) return;
+    const c=box.firstElementChild; if(!c) return;
+    const step=c.getBoundingClientRect().width+parseFloat(getComputedStyle(box).columnGap||0);
+    const end=box.scrollLeft+box.clientWidth>=box.scrollWidth-4;
+    box.scrollTo({left:end?0:box.scrollLeft+step,behavior:"smooth"});
+  },5000);
+})();
 
 
 document.addEventListener("click",ev=>{
