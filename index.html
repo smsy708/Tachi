@@ -1577,10 +1577,7 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   /* pin:true の写真（2022.06.11 KAMILIAデーの集合写真）は毎回いちばん最初に */
   ph.sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
   const box=document.getElementById("show"), n=ph.length;
-  /* 軽いWebP版（photos/webp/）を使う。無い写真は元のjpgに戻す */
-  const wp=(src,suf)=>src.replace(/^photos\/(.+)\.jpe?g$/i,`photos/webp/$1${suf}.webp`);
-  const fb=src=>`onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${esc(src)}'"`;
-  const fig=(p,i,clone)=>`<figure${clone?' aria-hidden="true"':""}><img class="bg" src="${esc(wp(p.src,"-bg"))}" ${fb(p.src)} alt="" aria-hidden="true" loading="${i<3?"eager":"lazy"}"><img src="${esc(wp(p.src,""))}" srcset="${esc(wp(p.src,"-640"))} 640w, ${esc(wp(p.src,""))} 960w" sizes="(max-width:640px) 100vw, 34vw" ${fb(p.src)} data-full="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}"${i===0&&!clone?' fetchpriority="high"':""}>${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
+  const fig=(p,i,clone)=>`<figure${clone?' aria-hidden="true"':""}><img class="bg" src="${esc(p.src)}" alt="" aria-hidden="true" loading="${i<3?"eager":"lazy"}"><img src="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}"${i===0&&!clone?' fetchpriority="high"':""}>${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
   /* 末尾に先頭3枚の写しを付けて、最後から最初へ切れ目なくつなぐ */
   box.innerHTML=`<div class="stage" id="stage"><div class="track" id="track">${ph.map((p,i)=>fig(p,i)).join("")}${n>1?ph.slice(0,3).map((p,i)=>fig(p,i,true)).join(""):""}</div></div>
   <div class="ctl"><button type="button" id="sh-prev" aria-label="前の写真">‹</button><button type="button" id="sh-play" aria-label="一時停止">❚❚</button><button type="button" id="sh-next" aria-label="次の写真">›</button></div>`;
