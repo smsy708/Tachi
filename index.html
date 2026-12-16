@@ -1914,7 +1914,7 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
         const cols=["#f6c2b0","#9ec9ff","#c7b3ff","#a8e6cf","#ffb3c8","#ffe29a"].map(sprite);
         const C=Array.from({length:W<600?60:100},(_,i)=>({x:rnd(0,W),y:rnd(-H*.6,-10),v:rnd(40,110),sw:rnd(.5,1.6),ph:rnd(0,6.283),img:cols[i%6],s:rnd(.4,.9)}));
         confetti=t=>{const u=t-(LIT-.4);if(u<0)return;FM=1;C.forEach(c=>{const y=c.y+c.v*u,x=c.x+Math.sin(u*c.sw+c.ph)*24;dot(c.img,x,y%(H+40),c.s,Math.min(1,u/.6))})};
-      }else P[want>=1&&want<=P.length?want-1:Math.floor(Math.random()*P.length)]();
+      }else{const POOL=[0,1,2,3,4,6];/* 6「光の輪が広がる」は使わない */P[POOL.includes(want-1)?want-1:POOL[Math.floor(Math.random()*POOL.length)]]()}
       const t0=performance.now();let lit=false;
       const loop=now=>{const t=(now-t0)/1000;g.globalAlpha=1;g.clearRect(0,0,W,H);FM=SP&&t>LIT?Math.max(0,1-(t-LIT)/1.2):1;draw(t);if(confetti)confetti(t);
         if(!lit&&t>=LIT){lit=true;onLit()}if(t>=END)done();if(!fin)raf=requestAnimationFrame(loop)};
