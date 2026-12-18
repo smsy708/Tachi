@@ -293,6 +293,8 @@ blockquote.essay footer{font-family:var(--f-mono);font-size:12px;color:var(--mut
 /* picks */
 .top3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .top3 li{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;background:color-mix(in srgb,var(--sky-2) 50%,transparent)}
+.top3 .jk{height:210px;margin:-6px -6px 4px;border-radius:8px;background:radial-gradient(ellipse at 50% 60%,#1b2246,#070a16 75%);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+.top3 .jk img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .top3 li.first{border-color:color-mix(in srgb,var(--peach) 60%,transparent)}
 .top3 .rk{font-family:var(--f-disp);font-size:30px;line-height:1;color:var(--peach)}
 .top3 .rk small{font-size:14px;margin-left:2px}
@@ -1569,7 +1571,7 @@ fetch("schedule.json").then(r=>r.ok?r.json():Promise.reject()).then(renderSchedu
 fetch("picks.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const go=(h,s)=>h?`<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${s?(lang==="ja"?`${esc(s)}で見る ↗`:lang==="ko"?`${esc(s)}에서 보기 ↗`:`Watch on ${esc(s)} ↗`):(lang==="ja"?"Amazonで見る ↗":u("amazon"))}</a>`:"";
   const dvd=d.dvd||[];
-  const rPicks=()=>document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(tr(x.title))}</b>${x.comment?`<p>${esc(tr(x.comment))}</p>`:""}${go(x.url,x.site)}</li>`).join("")
+  const rPicks=()=>document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.img?`<div class="jk"><img src="${esc(x.img)}" alt="${esc(tr(x.title))}" loading="lazy"></div>`:""}${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(tr(x.title))}</b>${x.comment?`<p>${esc(tr(x.comment))}</p>`:""}${go(x.url,x.site)}</li>`).join("")
     +`<li class="wait more"><span class="am">and more…</span><span>${lang==="ja"?"おすすめは順次追加していきます":u("more")}</span></li>`;
   rPicks();RR.push(rPicks);
 }).catch(()=>{document.getElementById("picks").hidden=true});
