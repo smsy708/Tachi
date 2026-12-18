@@ -98,16 +98,6 @@
     },
     {
       "kind": "テレビ",
-      "date": "2026-12-26",
-      "time": "17:00〜（韓国時間）",
-      "who": "ジヨン",
-      "title": "クーパンプレイのバラエティ『日韓巫堂戦（한일 무당전）』配信開始",
-      "place": "クーパンプレイ（韓国）",
-      "url": "https://www.coupangplay.com/",
-      "country": "KR"
-    },
-    {
-      "kind": "テレビ",
       "date": "2027-01-29",
       "time": "19:00〜（2時間SP）",
       "who": "ジヨン",
@@ -115,16 +105,6 @@
       "place": "TBS",
       "url": "https://x.com/ookami_tbs",
       "country": "JP"
-    },
-    {
-      "kind": "テレビ",
-      "date": "2027-01-31",
-      "date_tbd": true,
-      "who": "ジヨン",
-      "title": "SBS『バンド王（밴드왕）』に韓国側マスターとして出演（日韓バンドオーディション番組）",
-      "place": "SBS（韓国）・2027年1月 初回放送予定",
-      "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=27058",
-      "country": "KR"
     },
     {
       "kind": "映画",
