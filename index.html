@@ -1130,7 +1130,7 @@ const UI={
 };
 const u=k=>(UI[lang]||{})[k];
 const RR=[]; /* 言語を切り替えたときに描き直す処理 */
-function setLang(l){
+function setLang(l,auto){
   lang=l;
   document.documentElement.lang = l;
   const D=l==="ko"?KO:l==="en"?EN:JA;
@@ -1140,7 +1140,7 @@ function setLang(l){
   });
   ["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).setAttribute("aria-pressed",l===x));
   {const c=document.querySelector(".lang-cur");if(c)c.textContent=document.getElementById("lang-"+l).textContent;const fc=document.querySelector(".flag-cur"),fl=document.querySelector("#lang-"+l+" .flag");if(fc&&fl)fc.innerHTML=fl.innerHTML}
-  try{localStorage.setItem("lang",l)}catch(e){}
+  if(!auto)try{localStorage.setItem("lang",l)}catch(e){}
   renderLikesLead();
   RR.forEach(f=>{try{f()}catch(e){}});
 }
@@ -1667,7 +1667,9 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
 /* 中身の訳を読み込んで、日本語以外なら描き直す */
 fetch("i18n.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{CT={ko:d.ko||{},en:d.en||{}};if(lang!=="ja")RR.forEach(f=>{try{f()}catch(e){}})}).catch(()=>{});
 /* 初期言語 */
-try{ const sl=localStorage.getItem("lang"); if(sl==="ko"||sl==="en") setLang(sl); else renderLikesLead(); }catch(e){ renderLikesLead(); }
+/* 選んだ言語がなければ、ブラウザの言語に合わせる（日本語・韓国語以外は英語） */
+const navLang=()=>{for(const x of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])){const l=String(x).toLowerCase().slice(0,2);if(l==="ja"||l==="ko"||l==="en")return l}return "en"};
+try{ const sl=localStorage.getItem("lang")||navLang(); if(sl==="ko"||sl==="en") setLang(sl,!localStorage.getItem("lang")); else renderLikesLead(); }catch(e){ renderLikesLead(); }
 
 /* 応援：スマホではファンクラブとチャットをタブで切り替え */
 document.querySelectorAll(".sup-tabs button").forEach(b=>b.addEventListener("click",()=>{
