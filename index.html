@@ -1358,7 +1358,7 @@ function renderYears(){
   box.innerHTML=years.map((y,idx)=>{
     const ev=list.filter(e=>e.y===y).sort((a,b)=>a.date<b.date?1:-1);
     const filtered=fa!=="all"||fm!=="all";
-    return `<details class="year" ${(idx===0||filtered)?"open":""}><summary><span class="y">${y}</span><span class="c">${N(ev.length)}</span></summary><ol class="events">${ev.map(e=>`<li><span class="d">${e.md}</span><span class="a ${e.group==="kara"?"kara":""}">${esc(tr(e.artist))}</span><span class="body">${esc(tr(e.title))}${e.mode!=="現地"?`<span class="mode">${esc(tr(e.mode))}</span>`:""}<span class="venue">${esc(tr(e.venue))}</span>${e.date>_tds?`<span class="mode plan-l">${lang==="ja"?"参戦予定":u("plan")}</span>`:""}</span></li>`).join("")}</ol></details>`;
+    return `<details class="year" ${(idx===0||Number(y)>=new Date().getFullYear()||filtered)?"open":""}><summary><span class="y">${y}</span><span class="c">${N(ev.length)}</span></summary><ol class="events">${ev.map(e=>`<li><span class="d">${e.md}</span><span class="a ${e.group==="kara"?"kara":""}">${esc(tr(e.artist))}</span><span class="body">${esc(tr(e.title))}${e.mode!=="現地"?`<span class="mode">${esc(tr(e.mode))}</span>`:""}<span class="venue">${esc(tr(e.venue))}</span>${e.date>_tds?`<span class="mode plan-l">${lang==="ja"?"参戦予定":u("plan")}</span>`:""}</span></li>`).join("")}</ol></details>`;
   }).join("") || `<p class="lead">${lang==="ja"?"この条件に当てはまる公演はありません。":u("none")}</p>`;
 }
 renderYears();
