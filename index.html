@@ -242,6 +242,9 @@ blockquote.essay footer{font-family:var(--f-mono);font-size:12px;color:var(--mut
 .sched .w{font-size:12px;color:var(--nemo);font-weight:700;margin-right:6px}
 .sched .p{display:block;font-size:12px;color:var(--mute)}
 .sched .ap{font-size:11px;color:var(--mute);font-family:var(--f-mono)}
+.sched-more summary{list-style:none;cursor:pointer;display:inline-block;margin:14px 0 4px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}
+.sched-more summary::-webkit-details-marker{display:none}
+.sched-more summary:hover{color:inherit}
 .sched-sub{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;color:var(--mute);margin:28px 0 4px}
 @media (max-width:520px){.sched li{grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}.sched .k{grid-column:2;grid-row:1}.sched .b{grid-column:1/-1}.sched .d small{display:inline;margin-left:6px}}
 
@@ -705,6 +708,7 @@ nav.top .more{margin-left:0}
     <ul class="sched" id="sched-up"></ul>
     <p class="sched-sub" data-i="sched_recent">最近の出演・イベント</p>
     <ul class="sched" id="sched-past"></ul>
+    <details class="sched-more" id="sched-more" hidden><summary></summary><ul class="sched" id="sched-past-more"></ul></details>
   </div>
 </section>
 
@@ -1114,7 +1118,7 @@ let CT={ko:{},en:{}};
 const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
 const UI={
  ko:{wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
-  noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
+  noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 1년간 출연이 없어요.",pastMore:n=>`이전 출연·이벤트 (${n}건)`,asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
   taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
   gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
   st:["참전 횟수","KARA (그룹)","현장","라이브뷰잉·스트리밍·상영","가 본 공연장","현장으로 간 나라·지역"],cty:["개최지","현장","LV·스트리밍","합계"],
@@ -1122,7 +1126,7 @@ const UI={
   lkOpen:n=>`캡처 목록 보기 (${n}장)`,lkClose:"목록 닫기",lkFrom:"에게 받은 좋아요·답장",prev:"‹ 이전",nextB:"다음 ›",slide:"스와이프",openX:"X에서 열기 ↗",video:"동영상",
   ann:(t,n)=>`${t} ${n}주년`},
  en:{wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ofKara:n=>`${n} with KARA`,recruit:"Open",deadline:"Deadline: ",open:"Open now",apply:"Applications",left:n=>`${n} days left`,ended:" (closed)",
-  noApply:"No applications open right now",next:"Next: ",noUp:"Nothing scheduled yet.",noPast:"No appearances in the last two months.",asOf:d=>`Releases, events, TV appearances, and anniversaries for KARA and the members. As of ${d}.`,loadErr:"Couldn't load the schedule.",
+  noApply:"No applications open right now",next:"Next: ",noUp:"Nothing scheduled yet.",noPast:"No appearances in the past year.",pastMore:n=>`Earlier appearances & events (${n})`,asOf:d=>`Releases, events, TV appearances, and anniversaries for KARA and the members. As of ${d}.`,loadErr:"Couldn't load the schedule.",
   taxIn:" (tax incl.)",priceApp:"See the app for pricing",yt:"Watch on YouTube ↗",amazon:"View on Amazon ↗",more:"More recommendations coming",copy:"Copy",copied:"Copied",
   gap:"Six years of waiting to meet again",origT:"The day I saw KARA on TV and became a fan",origV:"The constellation starts here",
   st:["Shows attended","KARA (group)","In person","Live viewing, stream, screening","Venues visited","Countries / regions visited"],cty:["Location","In person","LV / stream","Total"],
@@ -1518,6 +1522,7 @@ function annivItems(list){
 }
 const annivNear=i=>i.kind!=="記念日"||Math.round((new Date(i.date+"T00:00:00")-today)/DAY)<=ANNIV_DAYS;
 let SCHED=null;
+document.getElementById("sched-more").addEventListener("toggle",e=>{const sm=e.target.querySelector("summary");sm.textContent=sm.textContent.replace(/ [▲▼]$/,e.target.open?" ▲":" ▼")});
 RR.push(()=>{if(SCHED)renderSchedule(SCHED)});
 function renderSchedule(data){
   SCHED=data;const J=lang==="ja";
@@ -1525,11 +1530,12 @@ function renderSchedule(data){
   document.getElementById("sched-rumor").innerHTML=(data.rumors||[]).map(r=>`<p class="rumor"><span class="tag">${J?"噂":lang==="ko"?"소문":"RUMOR"}</span><span><span class="t">${esc(tr(r.text))}</span>${r.note?`<small>${esc(tr(r.note))}</small>`:""}</span></p>`).join("");
   const items=(data.items||[]).filter(annivNear).concat(annivItems(data.anniversaries)).sort((a,b)=>a.date<b.date?-1:1);
   const up=items.filter(i=>i.date>=TODAY);
-  const recentFrom=iso(new Date(today.getTime()-60*DAY));
+  const recentFrom=iso(new Date(today.getTime()-365*DAY));
   const past=items.filter(i=>i.date<TODAY&&i.date>=recentFrom).reverse();
   document.getElementById("sched-up").innerHTML=up.map(i=>schedRow(i,false)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"決まっている予定はまだありません。":u("noUp")}</span></li>`;
   {const ofu=document.getElementById("of-up");if(ofu){const jp=up.filter(i=>i.kind!=="記念日"&&i.country==="JP"&&!i.status);ofu.innerHTML=jp.map(i=>schedRow(i,false)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"決まっている予定はまだありません。":u("noUp")}</span></li>`}}
-  document.getElementById("sched-past").innerHTML=past.map(i=>schedRow(i,true)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"最近2か月の出演はありません。":u("noPast")}</span></li>`;
+  document.getElementById("sched-past").innerHTML=past.slice(0,5).map(i=>schedRow(i,true)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"最近1年の出演はありません。":u("noPast")}</span></li>`;
+  {const more=past.slice(5),box=document.getElementById("sched-more");box.hidden=!more.length;document.getElementById("sched-past-more").innerHTML=more.map(i=>schedRow(i,true)).join("");box.querySelector("summary").textContent=(J?`それより前の出演・イベント（${more.length}件）`:u("pastMore")(more.length))+(box.open?" ▲":" ▼");}
   if(data.updated){const ud=data.updated.replaceAll("-",".");document.getElementById("sched-lead").textContent=J?`KARAとメンバーの、発売・イベント・テレビ出演・記念日。${ud} 時点。`:u("asOf")(ud)}
   const open=items.filter(i=>!i.status&&i.apply&&i.apply.start<=TODAY&&TODAY<=i.apply.end).sort((a,b)=>a.apply.end<b.apply.end?-1:1);
   const nb=document.getElementById("notice-body");
