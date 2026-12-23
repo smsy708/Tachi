@@ -585,9 +585,10 @@ nav.top .more{margin-left:0}
 .music{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;transition:opacity .25s,transform .25s}
 .music.fab-hide,.to-top.fab-hide{opacity:0!important;transform:translateY(16px)!important;pointer-events:none!important}
 :root{scrollbar-color:#2b3452 transparent}
-.hl-more{text-align:center;margin:18px 0 0}
-.hl-more button{background:none;border:1px solid var(--line);color:var(--star);border-radius:999px;height:40px;padding:0 20px;font-size:13px;cursor:pointer}
-.hl-more button:hover{border-color:var(--peach);color:var(--peach)}
+.hl-more{text-align:center;margin:26px 0 0}
+.hl-more button{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:min(100%,360px);height:56px;padding:0 28px;border:0;border-radius:999px;background:var(--peach);color:var(--sky);font:700 16px/1 var(--f-body);cursor:pointer;box-shadow:0 6px 26px rgba(246,194,176,.28);transition:transform .2s,box-shadow .2s}
+.hl-more button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.hl-more button:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(246,194,176,.42)}
 @media (max-width:640px){footer.site{padding-bottom:96px}}
 .music-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);backdrop-filter:blur(6px);color:var(--star);font-size:13px;cursor:pointer}
 .music.on .music-btn{border-color:var(--peach);color:var(--peach)}
@@ -1594,7 +1595,7 @@ fetch("highlights.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const FIRST=4;
   box.innerHTML=posts.slice(0,FIRST).map(card).join("");
   if(posts.length>FIRST){const n=posts.length-FIRST,mb=document.createElement("p");mb.className="hl-more";
-    mb.innerHTML=`<button type="button">${lang==="ko"?`나머지 ${n}개 보기`:lang==="en"?`Show ${n} more`:`残り${n}件を見る`}</button>`;
+    mb.innerHTML=`<button type="button">${lang==="ko"?`하이라이트 더 보기 (${n}개)`:lang==="en"?`See more highlights (${n})`:`ハイライトをもっと見る（残り${n}件）`}</button>`;
     box.after(mb);mb.querySelector("button").onclick=()=>{box.insertAdjacentHTML("beforeend",posts.slice(FIRST).map(card).join(""));mb.remove();if(window.twttr&&twttr.widgets)twttr.widgets.load(box)}}
   /* 欄に近づいたらXの埋め込みを読み込む（読み込めないときは上のカードのまま） */
   const load=()=>{if(window.twttr&&twttr.widgets){twttr.widgets.load(box);return}
