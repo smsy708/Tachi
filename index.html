@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* nav */
-nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--sky) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--sky) 86%,transparent);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
 nav.top .brand{font-family:var(--f-disp);font-weight:700;letter-spacing:.06em;color:var(--star);text-decoration:none}
 nav.top ul{display:flex;gap:14px;list-style:none;margin:0;padding:0;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
@@ -466,7 +466,7 @@ nav.top .more{position:relative;flex:none}
 .more-btn:hover,.more-btn[aria-expanded="true"]{color:var(--star)}
 .more-btn.on{color:var(--star)}
 .more-btn.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--peach)}
-.more-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:170px;display:flex;flex-direction:column;padding:6px;background:color-mix(in srgb,var(--sky-2) 96%,transparent);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.more-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:170px;display:flex;flex-direction:column;padding:6px;background:color-mix(in srgb,var(--sky-2) 96%,transparent);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.5);}
 .more-menu a{color:var(--mute);text-decoration:none;font-size:13px;padding:8px 12px;border-radius:6px;white-space:nowrap}
 .more-menu a:hover,.more-menu a.on{color:var(--star);background:color-mix(in srgb,var(--nemo) 14%,transparent)}
 nav.top .wrap{gap:14px}
@@ -502,7 +502,7 @@ section{padding-block:64px}
 /* スクロールでふわっと */
 @media (prefers-reduced-motion:no-preference){.rv-on .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.rv-on .rv.in{opacity:1;transform:none}}
 /* 上に戻る */
-.to-top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--sky-2) 90%,transparent);color:var(--star);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s,border-color .2s;backdrop-filter:blur(6px)}
+.to-top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--sky-2) 90%,transparent);color:var(--star);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s,border-color .2s;}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 .to-top:hover{border-color:var(--peach);color:var(--peach)}
 /* ===== 演出と仕上げ（2026-12 第2弾） ===== */
@@ -544,7 +544,7 @@ footer.site{position:relative;padding-block:44px 64px;background:radial-gradient
 .flag{display:inline-flex;flex:none;line-height:0;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .flag svg{display:block}
 .lang.lang-menu button{display:flex;align-items:center;gap:8px}
-.lang.lang-menu{position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;min-width:140px;padding:6px;border-radius:10px;overflow:visible;background:color-mix(in srgb,var(--sky-2) 96%,transparent);box-shadow:0 12px 32px rgba(0,0,0,.5);backdrop-filter:blur(8px);z-index:7}
+.lang.lang-menu{position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;min-width:140px;padding:6px;border-radius:10px;overflow:visible;background:color-mix(in srgb,var(--sky-2) 96%,transparent);box-shadow:0 12px 32px rgba(0,0,0,.5);z-index:7}
 .lang.lang-menu button{font:13px var(--f-body);text-align:left;padding:8px 12px;border-radius:6px;color:var(--mute)}
 .lang.lang-menu button:hover{color:var(--star);background:color-mix(in srgb,var(--nemo) 14%,transparent)}
 .lang.lang-menu button[aria-pressed="true"]{background:none;color:var(--peach)}
@@ -574,6 +574,10 @@ nav.top .more{margin-left:0}
 .sp-day[hidden]{display:none}
 #op canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.2s ease}
 #op.cf canvas{opacity:0}
+/* 演出の間は裏のページを描かない（重くなるため） */
+html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!important}
+#op.fx{transition:opacity .6s ease .28s}
+#op.fx .sub{text-shadow:0 0 12px #06080f,0 0 4px #06080f}
 .spark{position:fixed;z-index:60;pointer-events:none;color:var(--peach);font-size:11px;line-height:1;margin:-6px 0 0 -5px;animation:spk .7s ease-out forwards}
 @keyframes spk{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4) rotate(90deg)}}
 .show figure:not([aria-hidden]) img{cursor:zoom-in}
@@ -590,7 +594,7 @@ nav.top .more{margin-left:0}
 .hl-more button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .hl-more button:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(246,194,176,.42)}
 @media (max-width:640px){footer.site{padding-bottom:96px}}
-.music-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);backdrop-filter:blur(6px);color:var(--star);font-size:13px;cursor:pointer}
+.music-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);color:var(--star);font-size:13px;cursor:pointer}
 .music.on .music-btn{border-color:var(--peach);color:var(--peach)}
 @media (hover:hover){.music:not(.on) .music-btn:hover{border-color:color-mix(in srgb,var(--peach) 45%,var(--line))}}
 .music-btn:focus:not(:focus-visible){outline:none}
@@ -629,7 +633,7 @@ nav.top .more{margin-left:0}
 </style>
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
-<script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove()}catch(e){}</script>
+<script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
 <div class="prog" aria-hidden="true"></div>
 <div class="bg-stars" aria-hidden="true"><i></i><i></i></div>
 <div class="music" id="music">
@@ -1894,19 +1898,34 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
   };
   rAn();new MutationObserver(rAn).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  /* オープニング：毎回7つのうち1つをランダムに（?op=1〜7 で指定もできる） */
+  /* オープニング：3つのうち1つをランダムに（?op=1〜3 で指定、?op2d で前の2D演出） */
   const op=document.getElementById("op");
   if(op){
-    const w=op.querySelector(".w"), cv=op.querySelector("canvas"), g=cv.getContext("2d");
-    let fin=false, raf=0;
-    const done=()=>{if(fin)return;fin=true;window.__opDone=true;dispatchEvent(new Event("op-done"));op.classList.add("out");setTimeout(()=>{cancelAnimationFrame(raf);op.remove()},700)};
+    const w=op.querySelector(".w"), cv=op.querySelector("canvas");
+    let g=null, fin=false, raf=0, fx=null;
+    const show0=()=>document.documentElement.classList.remove("oping");
+    const done=()=>{if(fin)return;fin=true;show0();window.__opDone=true;dispatchEvent(new Event("op-done"));op.classList.add("out");setTimeout(()=>{cancelAnimationFrame(raf);if(fx)fx.stop();op.remove()},fx?950:700)};
     op.addEventListener("click",done);
     const SP=window.__SPD, spWord=SP&&(SP.find(x=>x.word)||{}).word;
     if(SP){w.textContent=spWord||"KARA";const sb=document.createElement("div");sb.className="sub";sb.innerHTML=SP.map(x=>x.sub).join("<br>");op.appendChild(sb)}
+    /* 3Dの演出（opening.js）。使えない端末・読み込みが遅いときは、下の2Dの演出にする */
+    const MODES=[1,2,3], wm=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
+    let mode=MODES.includes(wm)?wm:MODES[Math.floor(Math.random()*MODES.length)], photos=null;
+    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=1";e.onload=e.onerror=r;document.head.appendChild(e)});
+    const pic=mode===2&&!old?fetch("opening-photos.jpg?v=1").then(r=>r.blob()).then(createImageBitmap).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
     const build=()=>{
       if(fin)return;
       const WORD=w.textContent;
       { let fz=parseFloat(getComputedStyle(w).fontSize); while(w.scrollWidth>innerWidth*.9&&fz>24){fz-=4;w.style.fontSize=fz+"px"} }
+      if(window.OpFx&&OpFx.supported()){
+        if(mode===2&&!photos)mode=1;
+        op.classList.add("fx");
+        try{fx=OpFx.start({op,w,cv,mode,word:WORD,bday:!!SP,photos,onLit:()=>{op.classList.add("wl");setTimeout(show0,SP?1900:700)},done,isDone:()=>fin})||null}catch(e){fx=null}
+        if(fx)return;
+        op.classList.remove("fx");
+        if(!cv.getContext("2d")){done();return}
+      }
+      g=cv.getContext("2d");
       const W=innerWidth, H=innerHeight, dpr=Math.min(2,devicePixelRatio||1), CX=W/2, CY=H/2, R=Math.max(W,H);
       cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
       /* 文字の形の点を取る */
@@ -1986,7 +2005,8 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
       raf=requestAnimationFrame(loop);
     };
     const f=document.fonts&&document.fonts.load?document.fonts.load(`700 80px ${getComputedStyle(w).fontFamily}`):Promise.resolve();
-    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(build,build);
+    const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
+    Promise.all([wait(f,700),wait(js,1200),wait(pic,1500)]).then(build,build);
   }
 
   /* スクロールの進み具合・星空がゆっくり流れる */
