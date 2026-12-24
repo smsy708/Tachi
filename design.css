@@ -1,0 +1,224 @@
+/* 見た目と演出（2026-12-24）。index.html の指定を上書きする。外すと前の見た目に戻る */
+:root{--mute:#aab5d8;--line:#232c47}
+body{font-size:16px;line-height:1.85;background:var(--sky);overflow-x:clip}
+/* 空：欄ごとに色がゆっくり変わる */
+.aur{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.aur i{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(90% 62% at 82% -8%,var(--a),transparent 72%),radial-gradient(70% 55% at -6% 58%,var(--b),transparent 72%)}
+.aur i.on{opacity:1}
+/* 星座の線 */
+.thread{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:hidden;will-change:transform}
+.thread polyline{fill:none;stroke-linejoin:round}
+.thread .base{stroke:#8fa3d8;stroke-opacity:.17;stroke-width:1}
+.thread .lit{stroke:var(--peach);stroke-opacity:.8;stroke-width:1.4}
+.thread .s{fill:#5f6d99}
+.thread .s.on{fill:#ffe9df}
+.thread .n{fill:#5f6d99;transition:fill .4s}
+.thread .n.on{fill:#fff4ee}
+.thread .h{fill:var(--peach);opacity:0}
+.thread .n.on+.h{opacity:.2}
+@media (prefers-reduced-motion:no-preference){.thread .n.on+.h{animation:nodePop 1.1s cubic-bezier(.2,.7,.2,1)}}
+@keyframes nodePop{0%{opacity:.9;r:2px}100%{opacity:.2}}
+.prog{display:none}
+/* 欄 */
+section{padding-block:104px;border-top:0;background:none!important}
+.eyebrow{display:none}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.3;margin:0 0 14px;letter-spacing:.01em}
+.h2-note{display:block;margin:8px 0 0;font-size:14px}
+.lead{font-size:16px;margin-bottom:36px}
+@media (prefers-reduced-motion:no-preference){
+  .rv-on h2.rv{opacity:1;transform:none;-webkit-mask-image:linear-gradient(100deg,#000 42%,transparent 58%);mask-image:linear-gradient(100deg,#000 42%,transparent 58%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;transition:-webkit-mask-position 1.3s cubic-bezier(.3,.6,.2,1),mask-position 1.3s cubic-bezier(.3,.6,.2,1)}
+  .rv-on h2.rv.in{-webkit-mask-position:0 0;mask-position:0 0}
+}
+/* メニュー */
+nav.top ul{gap:18px}
+nav.top ul a,.more-btn,.more-menu a{font-size:14px}
+nav.top ul a{padding-block:8px}
+nav.top .wrap{padding-block:6px}
+.notice .wrap{font-size:15px}
+.notice .tag,.camp .tag,.rumor .tag{font-size:12px;letter-spacing:.04em}
+.notice .dl,.camp .dl{font-size:13.5px}
+/* 冒頭 */
+header.hero{padding-block:52px 40px}
+.avatar{width:76px;height:76px}
+.hero-grid{gap:18px}
+.hero h1{font-size:26px}
+.hero .meta{font-size:13px;margin-top:8px;letter-spacing:.06em}
+.motto{position:relative;width:fit-content;font-size:clamp(33px,8.5vw,100px);line-height:1.2;margin:clamp(44px,6vw,76px) 0 10px;letter-spacing:-.01em;text-wrap:nowrap;white-space:nowrap;color:#ffdccd;text-shadow:0 0 42px rgba(246,194,176,.38)}
+.motto .c{display:inline-block;white-space:pre}
+.motto svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.motto svg polyline{fill:none;stroke:var(--peach);stroke-width:1;stroke-opacity:.6}
+.motto svg circle{fill:#fff4ee}
+.motto-sub{font-size:clamp(15px,1.7vw,19px)}
+@media (prefers-reduced-motion:no-preference){
+  .motto .c{transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
+  .motto svg polyline{transition:stroke-dashoffset 1.9s .45s cubic-bezier(.4,.1,.2,1)}
+  .motto svg circle{transition:opacity .5s;transition-delay:calc(var(--i)*150ms + .45s)}
+  .mo-wait .motto .c{opacity:0;transform:translateY(.28em)}
+  .mo-wait .motto svg polyline{stroke-dashoffset:var(--L)}
+  .mo-wait .motto svg circle{opacity:0}
+}
+.anniv{font-size:15px;padding:7px 18px;margin-top:22px}.anniv b{font-size:20px}
+/* 写真：切らず、帯も出さず、元の縦横比のまま流す */
+.hero-photos{margin-top:44px}
+.show .stage{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;overflow:hidden}
+.show .track{gap:14px;align-items:center;padding-left:max(16px,calc(50vw - 524px));--h:clamp(380px,62vh,640px)}
+.show figure{flex:0 0 auto;height:var(--h);width:auto;aspect-ratio:var(--ar,.75);border:0;border-radius:6px}
+.show figure img{cursor:zoom-in}
+.show figcaption{padding:34px 14px 10px}
+.show figcaption span{font-size:12.5px;opacity:.95}
+.show .ctl{margin-top:18px}.show .ctl button{width:44px;height:44px}
+.ph-more{margin-top:14px;font-size:14px}.ph-more a{padding:9px 18px}
+/* 数字 */
+.counters{gap:0;margin-top:64px}
+.counter,.counter:hover{border:0;background:none;padding:4px 28px;border-left:1px solid var(--line);border-radius:0;transform:none!important;box-shadow:none!important}
+.counter:first-child{padding-left:0;border-left:0}
+.counter .k{font-size:14px}
+.counter .v{font-family:var(--f-disp);font-weight:500;font-size:clamp(40px,5.4vw,66px);line-height:1.25}
+.counter .v small{font-size:17px;font-family:var(--f-body)}
+.counter .s{font-size:13.5px}
+.counter:nth-child(2) .v{color:var(--peach)}
+.links{margin-top:36px}.pill{font-size:14px;padding:8px 18px}
+/* 予定 */
+.sched-offer{font-size:14px;margin-bottom:28px}.sched-offer a{padding:8px 18px}
+.rumor{border-style:solid;border-width:0 0 0 2px;border-radius:0;background:linear-gradient(90deg,rgba(246,194,176,.09),transparent 80%);padding:14px 20px;margin-bottom:12px}
+.rumor small{font-size:14.5px}
+.sched-sub{font-family:var(--f-disp);font-size:22px;letter-spacing:.02em;color:var(--star);margin:64px 0 0}
+.sched li{grid-template-columns:92px 1fr;gap:2px 20px;padding:18px 0;font-size:17px;line-height:1.7;align-items:start}
+.sched li.mon{display:block;border-top:0;padding:40px 0 10px;font-family:var(--f-disp);font-size:22px;color:var(--peach);line-height:1.3}
+.sched li.mon+li{border-top-color:color-mix(in srgb,var(--peach) 45%,transparent)}
+.sched .d{grid-row:1/3;font-family:var(--f-disp);font-size:36px;line-height:1.1;display:flex;align-items:baseline;gap:8px}
+.sched .d small{display:inline;margin:0;font-family:var(--f-body);font-size:13.5px}
+.sched .k{grid-column:2;grid-row:1;font-size:12.5px;line-height:1.7;padding:0 10px;border-radius:999px}
+.sched .b{grid-column:2;grid-row:2}
+.sched .b>a{color:var(--star);text-decoration-color:color-mix(in srgb,var(--nemo) 70%,transparent);text-underline-offset:4px;text-decoration-thickness:1px}
+.sched .b>a:hover{text-decoration-color:var(--peach)}
+.sched .w{font-size:15px}
+.sched .p,.sched .ap{font-size:14px;line-height:1.75}
+.sched .ap{font-family:var(--f-body);display:block}
+.sched .cc,.sched .soon,.sched .st{font-size:12px;padding-inline:8px}
+.sched li.past{opacity:.72}
+.sched li.past .d{font-size:26px}
+#sched-up li.next{position:relative;padding:30px 0 32px}
+#sched-up li.next::before{content:"";position:absolute;inset:-10px -48px;z-index:-1;background:radial-gradient(34% 50% at 22% 50%,rgba(246,194,176,.19),transparent)}
+#sched-up li.next .d{font-size:64px;color:var(--peach);line-height:1}
+#sched-up li.next .b{font-size:clamp(19px,2.3vw,26px);font-weight:700;line-height:1.55}
+#sched-up li.next .p{font-size:16px;font-weight:400;margin-top:4px}
+#sched-up li.next{grid-template-columns:132px 1fr}
+.sched-more summary{font-size:15px;padding:10px 20px}
+/* 応援 */
+.camp{padding:22px 24px;border-radius:8px}.camp b{font-size:20px}.camp p{font-size:15px}
+.sup-cols h3,.sup-yt h3,.sup-sns h3{font-size:22px!important;margin-bottom:14px!important}
+.sup-cols{gap:56px}.sup-yt,.sup-sns{margin-top:64px!important}
+.sup-list li{font-size:16px;padding:16px 0}
+.sup-list small{font-size:14px;line-height:1.75}.sup-list .price{font-size:14px;font-family:var(--f-body)}
+.sup-list .ic{width:52px;height:52px}
+.yt-list span.n{font-size:15px}.yt-list b,.yt-list small{font-size:13.5px}
+.sns-list a{font-size:14px!important}
+/* 動画・作品：枠を外して、絵を主役に */
+.song,.song:hover{border:0!important;padding:0;background:none;box-shadow:none!important;transform:none!important}
+.song h3{font-size:20px;line-height:1.45;margin-top:6px}.song p,.song .memo{font-size:14.5px}.song a{font-size:14px}
+.songs{gap:26px}
+@media (min-width:641px){#song-list{grid-auto-columns:calc((100% - 52px)/3)}}
+:is(.song,.radio) .yt img{opacity:1;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.song .yt:hover img{transform:scale(1.04)}}
+.top3{gap:44px 26px}
+.top3 li,.top3 li.first{border:0;padding:0;background:none}
+.top3 .jk{height:270px;margin:0 0 10px;border-radius:6px}
+.top3 li>*{font-size:14.5px}
+.top3 h3{font-size:19px!important;line-height:1.5}
+.tags li{padding:16px 18px;border-radius:8px}.tags a.h{font-size:18px}.tags a.h small{font-size:14px;margin-top:2px}.tags button{font-size:13px;padding:8px 12px}
+.tags{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+/* 星座：画面いっぱいに */
+#sky .sky-box{width:100vw;margin-left:calc(50% - 50vw);border:0;border-radius:0;background:radial-gradient(60% 90% at 50% 100%,rgba(60,96,190,.30),transparent 75%)}
+#sky .sky-box svg{max-width:1560px;margin-inline:auto}
+#sky-svg text{font-size:13px}
+#sky-svg .kara-line{stroke-opacity:.7;stroke-width:1.3}
+#sky-svg .star{stroke-opacity:.17;stroke-width:9}
+#sky-svg .star[fill="#f6c2b0"],#sky-svg .star[fill="#fff4ee"]{stroke:#f6c2b0}
+#sky-svg .star[fill="#7fa8ff"]{stroke:#7fa8ff}
+.sky-legend{font-size:14px;gap:8px 22px}
+.sky-nav{margin-top:20px}.sky-nav button{font-size:15px;min-height:44px;padding:8px 20px}.sky-nav .n{font-size:14px}
+.star-card{border-left:0;padding:0;margin-top:22px;min-height:104px}
+.star-card .d{font-size:16px}.star-card .t{font-family:var(--f-disp);font-size:clamp(20px,2.6vw,30px);line-height:1.45}.star-card .v{font-size:15px}
+/* 参戦歴 */
+.stats{display:flex;flex-wrap:wrap;gap:20px 52px;align-items:flex-end;margin-bottom:56px}
+.stat{border:0;padding:0}
+.stat .v{font-family:var(--f-disp);font-weight:500;font-size:46px;color:var(--star)}
+.stat:first-child .v{font-size:clamp(92px,13vw,168px);line-height:.95;color:var(--peach);text-shadow:0 0 50px rgba(246,194,176,.35)}
+.stat .k{font-size:14px}
+.split{gap:64px;margin-bottom:56px}.split h3{font-size:22px;margin-bottom:16px}
+.bar{font-size:15.5px;grid-template-columns:84px 1fr 40px}.bars{gap:14px}.bar .n{font-family:var(--f-disp);font-size:18px;color:var(--star)}
+.bar .fill{background:linear-gradient(90deg,#4f79dd,#a9c4ff)}
+table.cty{font-size:16px}table.cty th{font-size:14px}.split .note{font-size:13.5px}
+.chip{font-size:14.5px;padding:7px 16px}.result-n{font-size:14px}
+details.year summary{padding:18px 0}details.year summary .y{font-size:30px}details.year summary .c{font-size:14px}
+ol.events li{grid-template-columns:64px 84px 1fr;font-size:16px;padding:12px 0}
+ol.events .a{font-size:14px}ol.events .venue{font-size:14px}.mode{font-size:12px}
+/* いいね・ハイライト */
+#likes-svg text{font-size:13px}
+.hl{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.hl article{padding:22px 24px;border-radius:8px}.hl .who{font-size:14px}.hl .who span{font-size:13.5px}.hl a.go{font-size:14px}
+footer.site{padding-block:88px 96px;border:0}.foot-brand{font-size:28px}.foot-motto{font-size:19px}.foot-links{font-size:15px}.foot-note{font-size:13.5px}
+.of-rec,.of-key{font-size:16px}.of-acts,.of-key-sub{font-size:14.5px}.of-sub{font-size:22px;margin-top:44px}.of-note{font-size:14px}
+
+@media (max-width:900px){.sup-cols{gap:28px}}
+@media (max-width:640px){
+  body{font-size:15.5px;line-height:1.8}
+  .wrap{padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  section{padding-block:60px}
+  h2{font-size:27px;margin-bottom:10px}
+  .h2-note{font-size:13.5px}
+  .lead{font-size:15px;line-height:1.8;margin-bottom:22px}
+  nav.top ul{gap:15px}
+  header.hero{padding-block:26px 12px}
+  .avatar{width:60px;height:60px}.hero h1{font-size:22px}.hero .meta{font-size:12.5px}
+  .motto{font-size:min(9.1vw,60px);margin:46px 0 6px}.motto-sub{font-size:14.5px}
+  .anniv{font-size:14px;padding:6px 14px;margin-top:16px}
+  .hero-photos{margin-top:28px}
+  .show .track{gap:10px;padding-left:22px;--h:min(106vw,64vh)}
+  .show figure{flex-basis:auto;max-width:calc(100vw - 40px)}
+  .show figure.wide{height:auto;width:calc(100vw - 40px)}
+  .counters{grid-template-columns:1fr 1fr;gap:26px 0;margin-top:44px}
+  .counter{padding:0 18px}.counter:first-child{grid-column:1/-1;padding:0}.counter:nth-child(2){padding-left:0;border-left:0}
+  .counter .k{font-size:13.5px}.counter .v{font-size:44px}.counter:first-child .v{font-size:62px}.counter .v small{font-size:15px}.counter .s{font-size:13px}
+  .links{margin-top:28px}.pill{font-size:14px;padding:8px 16px}
+  .sched-offer{font-size:min(13.5px,3.3vw)}.sched-offer a{white-space:normal;letter-spacing:0;padding:8px 14px}
+  .rumor{padding:12px 14px}.rumor .t{font-size:17px}.rumor small{font-size:14px}
+  .sched li,#sched-up li.next{grid-template-columns:66px 1fr;gap:2px 12px;padding:16px 0;font-size:16px}
+  .sched .k{grid-column:2;grid-row:1}.sched .b{grid-column:2}
+  .sched .d{font-size:32px;flex-direction:column;gap:4px}
+  #sched-up li.next{padding:24px 0}#sched-up li.next .d{font-size:52px}#sched-up li.next .b{font-size:18.5px}#sched-up li.next .p{font-size:15px}
+  #sched-up li.next::before{inset:-8px -18px -8px -22px;background:radial-gradient(60% 50% at 34% 50%,rgba(246,194,176,.19),transparent)}
+  .sched li.past .d{font-size:25px}
+  .sup-tabs button{font-size:14.5px;padding:10px 8px}
+  .sup-list li{font-size:15.5px;grid-template-columns:66px 1fr}
+  .x-scroll{margin-inline:-22px -18px;padding-inline:22px 18px;scroll-padding-inline:22px;gap:16px}
+  .x-nav{font-size:13.5px}
+  .top3 .jk{height:240px}
+  .tags{grid-template-columns:1fr}
+  #sky .sky-box svg{min-width:920px}
+  #sky-svg text{font-size:15px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-bottom:40px}
+  .stat:first-child{grid-column:1/-1}.stat:first-child .v{font-size:112px}.stat .v{font-size:40px}
+  .stat .k{font-size:13.5px}
+  .split{margin-bottom:36px}
+  ol.events li{grid-template-columns:58px 1fr;gap:2px 10px}
+  .hl{grid-template-columns:1fr}
+  .likes-box svg{min-width:680px}
+  .music{left:max(14px,env(safe-area-inset-left,0px))}
+}
+.sched i.ym{display:none}#offer .sched i.ym{display:inline;font-style:normal}
+#offer .sched .d{font-size:17px;flex-wrap:wrap}#offer .sched li{grid-template-columns:120px 1fr}
+html{overflow-x:clip}
+.tg,.hl .who .md{font-size:12.5px!important}
+@media (max-width:640px){
+  .show .track{--h:min(94vw,62vh)}
+  .show figcaption{text-align:right}
+  .anniv{font-size:min(13.5px,3.35vw);padding:6px 12px;gap:5px;white-space:nowrap}.anniv b{font-size:18px}
+  .sched-offer{font-size:min(13px,2.95vw)}.sched-offer a{white-space:nowrap;padding:9px 11px}
+  .sched-more summary{font-size:min(14px,3.5vw);padding:10px 14px;white-space:nowrap}
+  .hl-more button{font-size:min(15px,3.7vw)!important;white-space:nowrap}
+  .sns-list a{font-size:min(13px,3.2vw)!important;padding-inline:9px!important;letter-spacing:-.02em}
+  #likes-svg text{font-size:17px}
+}
+.hl iframe{color-scheme:light}

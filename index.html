@@ -594,13 +594,14 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 .hl-more button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .hl-more button:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(246,194,176,.42)}
 @media (max-width:640px){footer.site{padding-bottom:96px}}
-.music-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sky) 85%,transparent);color:var(--star);font-size:13px;cursor:pointer}
-.music.on .music-btn{border-color:var(--peach);color:var(--peach)}
-@media (hover:hover){.music:not(.on) .music-btn:hover{border-color:color-mix(in srgb,var(--peach) 45%,var(--line))}}
+/* 投票ページのミュートボタンと同じ見た目：止まっている間は赤い×付き、流れると白 */
+.music-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,59,59,.6);border-radius:50%;background:rgba(0,0,0,.45);color:#ff3b3b;cursor:pointer}
+.music-btn svg{width:22px;height:22px}
+.music-btn .u,.music.on .music-btn .m{display:none}.music.on .music-btn .u{display:block}
+.music.on .music-btn{color:#fff;border-color:rgba(255,255,255,.35)}
 .music-btn:focus:not(:focus-visible){outline:none}
-.music-btn .note{font-size:15px}
-@media (prefers-reduced-motion:no-preference){.music.on .music-btn .note{animation:bob 1s ease-in-out infinite}}
-@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes inPulse{0%{box-shadow:0 0 0 0 rgba(248,214,200,.45)}100%{box-shadow:0 0 0 18px rgba(248,214,200,0)}}
+@media (prefers-reduced-motion:no-preference){.music:not(.on) .music-btn{animation:inPulse 2.2s ease-out infinite}}
 .music-panel{position:absolute;left:0;bottom:54px;width:300px;max-width:calc(100vw - 32px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1024;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .music-panel .mrow{display:flex;align-items:center;gap:10px;padding:4px 12px 12px}
 .music-panel .mpp{width:34px;height:34px;padding:0;flex:none;font-size:12px;color:var(--peach);border-color:var(--peach)}
@@ -631,13 +632,14 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 .sns-list a:hover{border-color:var(--peach)}
 .sns-list svg{width:14px;height:14px;flex:none}
 </style>
+<link rel="stylesheet" href="design.css?v=1">
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
 <script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
 <div class="prog" aria-hidden="true"></div>
 <div class="bg-stars" aria-hidden="true"><i></i><i></i></div>
 <div class="music" id="music">
-  <button type="button" class="music-btn" id="music-btn" aria-pressed="false" aria-label="KARA「Happy Hour」を再生" title="KARA「Happy Hour」"><span class="note" aria-hidden="true">♪</span></button>
+  <button type="button" class="music-btn" id="music-btn" aria-pressed="false" aria-label="KARA「Happy Hour」を再生" title="KARA「Happy Hour」"><svg class="m" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2z" fill="currentColor"/><path d="M11 5.5l4 5M15 5.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="u" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
 </div>
 <nav class="top" aria-label="ページ内">
   <div class="wrap">
@@ -1122,7 +1124,7 @@ let lang = "ja";
 let CT={ko:{},en:{}};
 const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
 const UI={
- ko:{wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
+ ko:{plan:"참전 예정",wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
   noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",pastMore:"이전 출연·이벤트 (최근 2개월)",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
   taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
   gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
@@ -1130,7 +1132,7 @@ const UI={
   all:"전체",other:"그 외",remote:"LV·스트리밍·상영·온라인",n:k=>`${k}건`,none:"이 조건에 맞는 공연이 없어요.",
   lkOpen:n=>`캡처 목록 보기 (${n}장)`,lkClose:"목록 닫기",lkFrom:"에게 받은 좋아요·답장",prev:"‹ 이전",nextB:"다음 ›",slide:"스와이프",openX:"X에서 열기 ↗",video:"동영상",
   ann:(t,n)=>`${t} ${n}주년`},
- en:{wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ofKara:n=>`${n} with KARA`,recruit:"Open",deadline:"Deadline: ",open:"Open now",apply:"Applications",left:n=>`${n} days left`,ended:" (closed)",
+ en:{plan:"Upcoming",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ofKara:n=>`${n} with KARA`,recruit:"Open",deadline:"Deadline: ",open:"Open now",apply:"Applications",left:n=>`${n} days left`,ended:" (closed)",
   noApply:"No applications open right now",next:"Next: ",noUp:"Nothing scheduled yet.",noPast:"No appearances in the last two months.",pastMore:"Earlier appearances & events (last 2 months)",asOf:d=>`Releases, events, TV appearances, and anniversaries for KARA and the members. As of ${d}.`,loadErr:"Couldn't load the schedule.",
   taxIn:" (tax incl.)",priceApp:"See the app for pricing",yt:"Watch on YouTube ↗",amazon:"View on Amazon ↗",more:"More recommendations coming",copy:"Copy",copied:"Copied",
   gap:"Six years of waiting to meet again",origT:"The day I saw KARA on TV and became a fan",origV:"The constellation starts here",
@@ -1492,7 +1494,10 @@ const TODAY=iso(today);
 const WD="日月火水木金土";
 /* 日付未定（月だけ決まっている）の予定：「2027.01 日付未定」と出す */
 function schedRowTbd(it,past){const tbd=lang==="ja"?"日付未定":lang==="ko"?"날짜 미정":"Date TBA";const h=schedRow(Object.assign({},it,{date_tbd:false,_tbd:true}),past);return h.replace(/<span class="d">[\s\S]*?<\/small><\/span>/,`<span class="d">${it.date.slice(0,4)}.${it.date.slice(5,7)}<small>${tbd}</small></span>`)}
-function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":u("wd")[k];return `${d.slice(0,4)}.${d.slice(5,7)}.${d.slice(8)}<small>${w}</small>`}
+function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":u("wd")[k];return `<i class="ym">${d.slice(0,4)}.${d.slice(5,7)}.</i>${d.slice(8)}<small>${w}</small>`}
+const MON=d=>{const y=+d.slice(0,4),m=+d.slice(5,7);return lang==="ja"?`${y}年${m}月`:lang==="ko"?`${y}년 ${m}월`:new Date(y,m-1,1).toLocaleDateString("en",{month:"long",year:"numeric"})};
+/* 月が変わるところに見出しを入れて並べる */
+function schedMonths(list,past){let m="";return list.map(i=>{const k=i.date.slice(0,7),h=k!==m?`<li class="mon">${MON(i.date)}</li>`:"";m=k;return h+schedRow(i,past)}).join("")}
 function kindCls(k){return k==="テレビ"?"tv":(k==="イベント"||k==="公演")?"big":""}
 function soonBadge(it,past){
   if(past||it.date_tbd||it._tbd||typeof TODAY==="undefined")return "";
@@ -1537,10 +1542,11 @@ function renderSchedule(data){
   const up=items.filter(i=>i.date>=TODAY);
   const recentFrom=iso(new Date(today.getTime()-60*DAY));
   const past=items.filter(i=>i.date<TODAY&&i.date>=recentFrom).reverse();
-  document.getElementById("sched-up").innerHTML=up.map(i=>schedRow(i,false)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"決まっている予定はまだありません。":u("noUp")}</span></li>`;
+  document.getElementById("sched-up").innerHTML=schedMonths(up,false)||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"決まっている予定はまだありません。":u("noUp")}</span></li>`;
+  {const nx=document.querySelector("#sched-up li:not(.mon):not(.cancel) .d");if(nx)nx.parentNode.classList.add("next")}
   {const ofu=document.getElementById("of-up");if(ofu){const jp=up.filter(i=>i.kind!=="記念日"&&i.country==="JP"&&!i.status);ofu.innerHTML=jp.map(i=>schedRow(i,false)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"決まっている予定はまだありません。":u("noUp")}</span></li>`}}
-  document.getElementById("sched-past").innerHTML=past.slice(0,5).map(i=>schedRow(i,true)).join("")||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"最近2か月の出演はありません。":u("noPast")}</span></li>`;
-  {const more=past.slice(5),box=document.getElementById("sched-more");box.hidden=!more.length;document.getElementById("sched-past-more").innerHTML=more.map(i=>schedRow(i,true)).join("");box.querySelector("summary").textContent=(J?"それ以前の出演・イベント（直近2ヶ月）":u("pastMore"))+(box.open?" ▲":" ▼");}
+  document.getElementById("sched-past").innerHTML=schedMonths(past.slice(0,5),true)||`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${J?"最近2か月の出演はありません。":u("noPast")}</span></li>`;
+  {const more=past.slice(5),box=document.getElementById("sched-more");box.hidden=!more.length;document.getElementById("sched-past-more").innerHTML=schedMonths(more,true);box.querySelector("summary").textContent=(J?"それ以前の出演・イベント（直近2ヶ月）":u("pastMore"))+(box.open?" ▲":" ▼");}
   if(data.updated){const ud=data.updated.replaceAll("-",".");document.getElementById("sched-lead").textContent=J?`KARAとメンバーの、発売・イベント・テレビ出演・記念日。${ud} 時点。`:u("asOf")(ud)}
   const open=items.filter(i=>!i.status&&i.apply&&i.apply.start<=TODAY&&TODAY<=i.apply.end).sort((a,b)=>a.apply.end<b.apply.end?-1:1);
   const nb=document.getElementById("notice-body");
@@ -1615,14 +1621,15 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   /* pin:true の写真（2022.06.11 KAMILIAデーの集合写真）は毎回いちばん最初に */
   ph.sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
   const box=document.getElementById("show"), n=ph.length;
-  const fig=(p,i,clone)=>`<figure${clone?' aria-hidden="true"':""}><img class="bg" src="${esc(p.src)}" alt="" aria-hidden="true" loading="${i<3?"eager":"lazy"}"><img src="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}"${i===0&&!clone?' fetchpriority="high"':""}>${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
+  const fig=(p,i,clone)=>`<figure${clone?' aria-hidden="true"':""}${p.ar>1?' class="wide"':""} style="--ar:${p.ar||.75}"><img src="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}"${i===0&&!clone?' fetchpriority="high"':""}>${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
   /* 末尾に先頭3枚の写しを付けて、最後から最初へ切れ目なくつなぐ */
-  box.innerHTML=`<div class="stage" id="stage"><div class="track" id="track">${ph.map((p,i)=>fig(p,i)).join("")}${n>1?ph.slice(0,3).map((p,i)=>fig(p,i,true)).join(""):""}</div></div>
+  box.innerHTML=`<div class="stage" id="stage"><div class="track" id="track">${ph.map((p,i)=>fig(p,i)).join("")}${n>1?Array.from({length:10},(_,i)=>fig(ph[i%n],i%n,true)).join(""):""}</div></div>
   <div class="ctl"><button type="button" id="sh-prev" aria-label="前の写真">‹</button><button type="button" id="sh-play" aria-label="一時停止">❚❚</button><button type="button" id="sh-next" aria-label="次の写真">›</button></div>`;
   const track=document.getElementById("track"), pb=document.getElementById("sh-play");
   let cur=0, timer=null;
-  const step=()=>{const f=track.children[0], g=parseFloat(getComputedStyle(track).columnGap)||0; return f.getBoundingClientRect().width+g};
-  const place=(anim=true)=>{track.style.transition=anim?"":"none";track.style.transform=`translateX(${-cur*step()}px)`;if(!anim){track.offsetWidth;track.style.transition=""}};
+  /* 縦横比の書いていない写真は、読み込んだ時に合わせる */
+  track.querySelectorAll("figure>img").forEach(im=>{const f=()=>{const a=im.naturalWidth/im.naturalHeight,g=im.parentNode;if(a&&Math.abs(a-g.style.getPropertyValue("--ar"))>.03){g.style.setProperty("--ar",a.toFixed(3));g.classList.toggle("wide",a>1);place(false)}};im.complete?f():im.addEventListener("load",f,{once:true})});
+  function place(anim=true){track.style.transition=anim?"":"none";track.style.transform=`translateX(${track.children[0].offsetLeft-track.children[cur].offsetLeft}px)`;if(!anim){track.offsetWidth;track.style.transition=""}}
   const go=k=>{
     if(cur>=n){cur-=n;k-=n;place(false)}
     if(k<0){cur=n;place(false);k=n-1}
@@ -2047,3 +2054,4 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
   }
 })();
 </script>
+<script src="design.js?v=1"></script>
