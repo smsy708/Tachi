@@ -1909,7 +1909,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
   };
   rAn();new MutationObserver(rAn).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  /* オープニング：3つのうち1つをランダムに（?op=1〜3 で指定、?op2d で前の2D演出） */
+  /* オープニング：8つのうち1つをランダムに（記念日は1〜3。?op=1〜8 で指定、?op2d で前の2D演出） */
   const op=document.getElementById("op");
   if(op){
     const w=op.querySelector(".w"), cv=op.querySelector("canvas");
@@ -1920,9 +1920,9 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     const SP=window.__SPD, spWord=SP&&(SP.find(x=>x.word)||{}).word;
     if(SP){w.textContent=spWord||"KARA";const sb=document.createElement("div");sb.className="sub";sb.innerHTML=SP.map(x=>x.sub).join("<br>");op.appendChild(sb)}
     /* 3Dの演出（opening.js）。使えない端末・読み込みが遅いときは、下の2Dの演出にする */
-    const MODES=[1,2,3], wm=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
+    const MODES=SP?[1,2,3]:[1,2,3,4,5,6,7,8], wm=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
     let mode=MODES.includes(wm)?wm:MODES[Math.floor(Math.random()*MODES.length)], photos=null;
-    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=3";e.onload=e.onerror=r;document.head.appendChild(e)});
+    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=4";e.onload=e.onerror=r;document.head.appendChild(e)});
     const pic=mode===2&&!old?fetch("opening-photos.jpg?v=1").then(r=>r.blob()).then(createImageBitmap).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
     const build=()=>{
       if(fin)return;
