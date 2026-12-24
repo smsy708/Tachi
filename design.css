@@ -365,3 +365,69 @@ html{overflow-x:clip}
   .sched .hd{gap:2px 5px;margin-bottom:1px}
   .sched .hd .w,#sched-up li.next .hd .w{font-size:14px;line-height:1.6}
 }
+
+/* ===== KARAを呼びたい方へ（2026-12-24） ===== */
+#offer .of-sub,#offer .of-cards li{scroll-margin-top:80px}
+.of-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.of-nav a{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;color:var(--star);text-decoration:none}
+.of-nav a:hover{border-color:var(--peach)}
+.of-nav .of-cta{background:var(--peach);border-color:var(--peach);color:var(--sky);font-weight:700}
+#offer .of-key{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0;border:0;background:none}
+.of-key .of-key-h,.of-key .of-key-sub{grid-column:1/-1;padding:0}
+#offer .of-key li:not(.of-key-h):not(.of-key-sub){border:1px solid var(--line);border-top:2px solid var(--peach);border-radius:8px;padding:14px 16px;font-weight:700;line-height:1.6;background:color-mix(in srgb,var(--sky-2) 60%,transparent)}
+#offer .of-key li::before{content:none!important}
+/* 時期｜内容 */
+.of-rows{list-style:none;margin:0;padding:0;display:block}
+.of-rows li{display:grid;grid-template-columns:150px 1fr;gap:2px 18px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline;font-size:16px;line-height:1.65}
+.of-rows .dt{color:var(--peach);font-size:14.5px;line-height:1.6}
+.of-rows .bd{min-width:0}
+.of-tv{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.of-tv li{grid-template-columns:118px 1fr}
+.of-tv .hd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.of-tv .w{color:var(--nemo)}
+.of-tv .stn{font-size:12px;line-height:1.6;border:1px solid var(--line);border-radius:999px;padding:0 9px;color:var(--mute)}
+.of-tv .t{display:block;font-weight:500}
+.of-tv small{display:block;color:var(--mute);font-size:14px}
+/* メンバー */
+.of-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:640px}
+.of-tabs button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;border-bottom:2px solid transparent;padding:8px 2px 10px;color:var(--mute);font:15px var(--f-body);cursor:pointer}
+.of-tabs img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.of-tabs button[aria-selected="true"]{color:var(--star);font-weight:700;border-bottom-color:var(--peach)}
+.of-tabs button[aria-selected="true"] img{border-color:var(--peach)}
+.of-m{border-top:1px solid var(--line);padding-top:18px;margin-top:-1px}
+.of-m[hidden]{display:none}
+.of-mh{display:flex;align-items:baseline;gap:4px;margin:0 0 12px}.of-m .n{font-size:20px}
+.of-mh .of-jump{margin-left:auto;font-size:14px}
+.of-gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 36px}
+.of-g h4{margin:0 0 6px;font-size:14px;color:var(--peach);font-weight:700}
+.of-g .of-acts{margin:0;gap:7px;color:var(--star)}
+/* 予定の日付 */
+#offer .sched .d{display:block}#offer .sched .d small{display:block;margin:0}
+/* 窓口 */
+.of-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#offer .of-cards li{display:grid;grid-template-columns:52px 1fr;gap:0 14px;align-content:center;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+#offer .of-cards li.kara{grid-column:1/-1;display:block;border-color:var(--peach);background:color-mix(in srgb,var(--peach) 9%,transparent)}
+.of-cards .ic{grid-row:1/3;align-self:center}
+.of-cards .w{font-size:15px}.of-cards .kara .w{display:block;color:var(--peach)}
+.of-cards small{margin-top:3px}
+#offer .of-org li{grid-template-columns:320px 1fr}
+.of-org .ln{display:block}
+@media (max-width:640px){
+  .of-nav{gap:6px;margin-bottom:18px}.of-nav a{font-size:12px;padding:5px 11px}
+  .of-nav .of-cta{flex:1 0 100%;text-align:center;font-size:14px;padding:9px 12px}
+  #offer .of-key{grid-template-columns:1fr 1fr;gap:7px}
+  #offer .of-key li:not(.of-key-h):not(.of-key-sub){padding:8px 11px;font-size:13px;line-height:1.5}
+  #offer .of-rows li{grid-template-columns:84px 1fr;gap:0 10px;padding:7px 0;font-size:14px;line-height:1.55}
+  .of-rows .dt{font-size:12px;line-height:1.8}
+  #offer .of-tv{display:block}
+  .of-tv .stn{font-size:10.5px;padding:0 7px}.of-tv .hd{gap:0 6px}.of-tv small{font-size:12px}
+  .of-tabs{gap:2px}.of-tabs button{font-size:12px;gap:4px;padding:4px 0 7px}.of-tabs img{width:46px;height:46px}
+  .of-m{padding-top:10px}.of-mh{margin-bottom:6px}.of-m .n{font-size:16px}.of-mh .of-jump{font-size:12px}
+  .of-gs{gap:12px}.of-g h4{font-size:12px;margin-bottom:3px}.of-g .of-acts{gap:4px;font-size:13px}
+  #offer .sched .d small{display:inline;margin-left:5px}
+  .of-cards{grid-template-columns:1fr;gap:7px}
+  #offer .of-cards li{grid-template-columns:40px 1fr;gap:0 11px;padding:9px 12px}.of-cards .ic{width:38px;height:38px}
+  .of-cards .w{font-size:13px}
+  #offer .of-org li{grid-template-columns:1fr}
+}
+:lang(en) #of-rec .bd::first-letter{text-transform:uppercase}
