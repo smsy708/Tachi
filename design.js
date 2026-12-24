@@ -4,18 +4,33 @@
   const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
   const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(20100830);
 
-  /* 冒頭の言葉：1文字ずつ現れ、上に星座がつながる */
+  /* 冒頭の言葉：文字そのものを星座にする。1文字＝100×100の枠で、線（折れ線）の角と端が星になる */
   const mo=document.querySelector(".motto");
   if(mo){
-    const tx=mo.textContent;mo.setAttribute("aria-label",tx);mo.textContent="";
-    [...tx].forEach((c,i)=>{const s=document.createElement("span");s.className="c";s.setAttribute("aria-hidden","true");s.style.setProperty("--i",i);s.textContent=c;mo.appendChild(s)});
-    const ups=[...tx].map(()=>rnd());let sv=null;
-    const draw=()=>{if(sv)sv.remove();const cs=[...mo.querySelectorAll(".c")].filter(c=>c.textContent.trim()),fs=parseFloat(getComputedStyle(mo).fontSize);
-      const P=cs.map((c,i)=>[c.offsetLeft+c.offsetWidth*(.3+.4*ups[i]),fs*(.10-.42*ups[(i*3+1)%ups.length])]);let L=0;P.forEach((p,i)=>{if(i)L+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])});
-      sv=mk("svg",{width:mo.offsetWidth,height:mo.offsetHeight,"aria-hidden":"true"},mo);const pl=mk("polyline",{points:P.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")},sv);pl.style.strokeDasharray=L;sv.style.setProperty("--L",L);
-      P.forEach((p,i)=>{const c=mk("circle",{cx:p[0],cy:p[1],r:(i===2||i===6?.034:.021)*fs},sv);c.style.setProperty("--i",i)})};
-    if(!reduce&&document.getElementById("op")&&!window.__opDone){H.classList.add("mo-wait");const go=()=>setTimeout(()=>H.classList.remove("mo-wait"),250);addEventListener("op-done",go,{once:true});setTimeout(go,9500)}
-    draw();document.fonts&&document.fonts.ready.then(draw);addEventListener("resize",draw);
+    const Z={
+      "추":["36,4 64,9","16,23 50,23 84,23","50,23 40,39 15,53","45,34 62,42 86,52","5,68 50,68 95,68","50,68 50,99"],
+      "억":["30,7 47,17 47,37 30,47 13,37 13,17 30,7","53,27 78,27","78,2 78,27 78,55","24,67 78,67 76,99"],
+      "들":["80,5 22,5 22,33 82,33","5,48 50,48 95,48","20,62 80,62 80,79 20,79 20,97 84,97"],
+      "은":["50,3 70,13 70,31 50,41 30,31 30,13 50,3","5,54 50,54 95,54","22,67 22,96 84,96"],
+      "별":["13,5 13,29 13,52 48,52 48,29 48,5","13,29 48,29","58,17 82,17","58,38 82,38","82,1 82,17 82,38 82,57","22,66 82,66 82,81 22,81 22,98 86,98"],
+      "자":["8,20 34,20 60,20","34,20 28,48 5,80","28,48 62,79","78,1 78,46 78,99","78,46 98,46"],
+      "리":["10,16 56,16 56,45 10,45 10,78 62,74","84,1 84,50 84,99"],
+      "처":["22,5 44,9","6,26 31,26 56,26","31,26 26,52 3,82","26,52 56,80","60,50 84,50","84,1 84,50 84,99"],
+      "럼":["10,6 52,6 52,28 10,28 10,51 56,49","60,28 82,28","82,1 82,28 82,57","22,67 82,67 82,97 22,97 22,67"]};
+    const tx=mo.textContent,ok=[...tx].every(c=>c===" "||Z[c]);
+    if(ok){
+      const sr=document.createElement("span");sr.className="vh";sr.textContent=tx;mo.textContent="";mo.appendChild(sr);mo.classList.add("cons");
+      const sv=mk("svg",{"aria-hidden":"true"},mo),g1=mk("g",{class:"gl"},sv),g2=mk("g",{class:"ln"},sv),g3=mk("g",{class:"st"},sv);let x=0,k=0;
+      [...tx].forEach(c=>{if(c===" "){x+=46;return}
+        const at={};const J=q=>at[q]||(at[q]=(([a,b])=>[+(x+a+(rnd()-.5)*4).toFixed(1),+(b+(rnd()-.5)*3.4).toFixed(1)])(q.split(",").map(Number)));
+        Z[c].forEach((l,n)=>{const d="M"+l.split(" ").map(q=>J(q).join(" ")).join("L");for(const g of[g1,g2]){const e=mk("path",{d,pathLength:1},g);e.style.setProperty("--d",(k*.13+n*.10).toFixed(2)+"s")}});
+        const qs=Object.values(at),big=Math.floor(rnd()*qs.length);
+        qs.forEach((q,n)=>{const b=n===big,e=mk("g",{class:b?"s b":"s",transform:`translate(${q[0]} ${q[1]})`},g3);e.style.setProperty("--d",(k*.13+n*.03).toFixed(2)+"s");e.style.setProperty("--t",(3.5+rnd()*3).toFixed(1)+"s");
+          if(b)mk("path",{d:"M0-11Q.7-.7 11 0Q.7.7 0 11Q-.7.7-11 0Q-.7-.7 0-11Z"},e);mk("circle",{r:b?4:(2.1+rnd()*1.1).toFixed(1)},e)});
+        x+=106;k++});
+      sv.setAttribute("viewBox",`-6 -10 ${x+4} 120`);
+      if(!reduce&&document.getElementById("op")&&!window.__opDone){H.classList.add("mo-wait");const go=()=>setTimeout(()=>H.classList.remove("mo-wait"),250);addEventListener("op-done",go,{once:true});setTimeout(go,9500)}
+    }
   }
 
   /* 空の色 */
