@@ -222,3 +222,92 @@ html{overflow-x:clip}
   #likes-svg text{font-size:17px}
 }
 .hl iframe{color-scheme:light}
+
+/* スマホ：1画面に入る情報を増やす（2026-12-24） */
+@media (max-width:640px){
+  body{font-size:14.5px;line-height:1.65}
+  section{padding-block:30px}
+  h2{font-size:22px;margin-bottom:6px}
+  .h2-note{font-size:12.5px;margin-top:3px}
+  .lead{font-size:13.5px;line-height:1.6;margin-bottom:12px}
+  .notice .wrap{font-size:14px;padding-block:7px;gap:3px}.notice .item{gap:2px 8px}
+  /* 冒頭 */
+  header.hero{padding-block:14px 4px}
+  .avatar{width:46px;height:46px}.hero-grid{gap:12px}.hero h1{font-size:19px}.hero .meta{margin-top:4px}
+  .motto{margin:30px 0 2px}.motto-sub{font-size:13.5px}.anniv{margin-top:10px;padding:4px 12px}
+  .hero-photos{margin-top:14px}
+  .show .track{gap:8px;--h:min(80vw,50vh)}
+  .show .ctl{margin-top:8px}.show .ctl button{width:38px;height:38px}
+  .hero-photos{position:relative}
+  .ph-more{margin-top:8px;font-size:13px}.ph-more a{padding:6px 14px}
+  .counters{grid-template-columns:1.25fr .8fr 1fr;gap:0;margin-top:20px}
+  .counter,.counter:first-child,.counter:nth-child(2){grid-column:auto;padding:0 0 0 11px;border-left:1px solid var(--line)}
+  .counter:first-child{padding-left:0;border-left:0}
+  .counter .k,.counter .s{font-size:12px;line-height:1.45}
+  .counter .v,.counter:first-child .v{font-size:32px;line-height:1.25}.counter .v small{font-size:13px;margin-left:2px}
+  .links{margin-top:16px}.pill{font-size:13px;padding:5px 13px}
+  /* 予定：種類の印を題名と同じ行に */
+  .sched-offer{margin-bottom:12px}.sched-offer a{padding:6px 11px}
+  .rumor{padding:8px 12px;margin-bottom:8px;gap:9px}.rumor .t{font-size:15.5px;text-wrap:wrap}.rumor small{font-size:12.5px;margin-top:2px;line-height:1.5}
+  .sched-sub{font-size:18px;margin-top:26px}
+  .sched li.mon{padding:16px 0 4px;font-size:16px}
+  .sched li:not(.mon),#sched-up li.next{display:block;position:relative;padding:9px 0 9px 54px;font-size:14.5px;line-height:1.6}
+  .sched li:not(.mon) .d,.sched li.past .d{position:absolute;left:0;top:10px;font-size:24px;gap:3px}
+  .sched .d small{font-size:12px}
+  .sched .k{display:inline-block;margin-right:5px;font-size:12px;line-height:1.55;padding:0 7px}
+  .sched .b{display:inline}
+  .sched .cc,.sched .soon,.sched .st{font-size:11.5px;padding-inline:6px;margin-right:4px}
+  .sched .w{font-size:13.5px;margin-right:4px}
+  .sched .p,.sched .ap{font-size:12.5px;line-height:1.55}
+  #sched-up li.next{padding:12px 0 13px 54px}#sched-up li.next .d{font-size:38px;top:12px}#sched-up li.next .b{font-size:16px;line-height:1.55}#sched-up li.next .p{font-size:13px;margin-top:2px}
+  #offer .sched li:not(.mon){padding-left:0}#offer .sched li:not(.mon) .d{position:static;display:block;font-size:14px}#offer .sched .d small{margin-left:5px}
+  .sched-more summary{margin-top:8px;padding:7px 14px}
+  /* 応援 */
+  .camp{padding:12px 14px;gap:2px}.camp b{font-size:16px}.camp p{font-size:13px;line-height:1.55}
+  .sup{margin-bottom:14px}.sup-tabs button{padding:7px 8px;font-size:13.5px}
+  .sup-cols h3,.sup-yt h3,.sup-sns h3{font-size:17px!important;margin-bottom:8px!important}
+  .sup-yt,.sup-sns{margin-top:24px!important}
+  .sup-list li{padding:9px 0;font-size:14.5px;grid-template-columns:54px 1fr;line-height:1.5}
+  .sup-list .ic{width:42px;height:42px}.sup-list .w{font-size:12px}
+  .sup-list small{font-size:12.5px;line-height:1.55}.sup-list .price{font-size:12.5px;margin-top:0}
+  .yt-list{grid-template-columns:1fr 1fr;gap:8px}.yt-list a{padding:8px;gap:8px}.yt-list .ic{width:36px;height:36px}
+  .yt-list b{font-size:12px}.yt-list span.n{font-size:13px;line-height:1.4}.yt-list small{font-size:12px;line-height:1.4;margin-top:0}
+  .sns-list{gap:8px}.sns-list li{padding:8px 9px;gap:5px}.sns-list .hd img{width:30px;height:30px}.sns-list .bt{gap:4px}.sns-list a{padding-block:3px!important}
+  /* 横に送る欄 */
+  .x-scroll{gap:12px}
+  #song-list{grid-auto-columns:60%}
+  .song{gap:3px}.song h3{font-size:15.5px;margin-top:2px}.song p,.song .memo{font-size:13px;line-height:1.55}.song a{font-size:13px}
+  :is(.song) .yt .play{transform:scale(.75)}
+  .x-nav{margin-top:6px;font-size:12.5px}
+  #top3{grid-auto-columns:72%}.top3 .jk{height:168px;margin-bottom:4px}.top3 li{gap:5px}.top3 li>*{font-size:13px;line-height:1.6}.top3 h3{font-size:16px!important}
+  .tags{gap:7px}.tags li{padding:8px 12px}.tags a.h{font-size:15.5px;line-height:1.45}.tags a.h small{font-size:12.5px;margin-top:0}.tags button{padding:5px 10px;font-size:12.5px}
+  /* 星座 */
+  #sky .sky-box svg{min-width:720px}#sky-svg text{font-size:18px}
+  .sky-legend{font-size:12.5px;gap:2px 14px;margin-top:4px;line-height:1.6}
+  .sky-nav{margin-top:8px}.sky-nav button{font-size:13.5px;min-height:38px;padding:5px 14px}
+  .star-card{margin-top:10px;min-height:76px}.star-card .d{font-size:13.5px}.star-card .t{font-size:17px;line-height:1.4}.star-card .v{font-size:13px}
+  /* 参戦歴 */
+  .stats{grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-bottom:20px}
+  .stat:first-child{grid-column:auto}.stat .v{font-size:32px;line-height:1.1}.stat:first-child .v{font-size:46px;line-height:.9}
+  .stat .k{font-size:12px;line-height:1.4}
+  .split{margin-bottom:16px}.split h3{font-size:17px;margin-bottom:8px}
+  .bar{font-size:13.5px;grid-template-columns:62px 1fr 28px}.bars{gap:5px}.bar .n{font-size:15px}
+  table.cty{font-size:14px}table.cty th{font-size:12.5px}table.cty th,table.cty td{padding:5px 4px}.split .note{font-size:12.5px;line-height:1.55}
+  .filters{gap:7px;margin-bottom:10px}.chip{font-size:13px;padding:4px 11px}.result-n{font-size:12.5px}
+  details.year summary{padding:8px 0}details.year summary .y{font-size:21px}details.year summary .c{font-size:12.5px}
+  ol.events{margin-bottom:8px}
+  ol.events li{grid-template-columns:44px 54px 1fr;gap:0 6px;padding:6px 0;font-size:14px;line-height:1.55}
+  ol.events .a{grid-column:auto;font-size:12.5px;line-height:1.75}ol.events .body{grid-column:auto}ol.events .venue{font-size:12.5px}ol.events .d{font-size:13px;line-height:1.7}
+  /* ハイライト：横に送る */
+  .hl{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;max-width:none;margin-inline:-22px -18px;padding-inline:22px 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hl::-webkit-scrollbar{display:none}.hl>*{scroll-snap-align:start}.hl>.empty{grid-column:1/-1}
+  .hl article{padding:14px 15px}
+  .likes-box{margin-block:6px 8px}
+  footer.site{padding-block:28px 76px}.foot-in{gap:5px}.foot-brand{font-size:21px}.foot-motto{font-size:15px}.foot-links{font-size:13.5px}.foot-note{font-size:12.5px}
+  .of-rec,.of-key{font-size:14px}.of-acts,.of-key-sub{font-size:13px}.of-sub{font-size:17px;margin-top:24px}.of-note{font-size:12.5px}
+  .sched li:not(.mon){min-height:58px}#offer .sched li:not(.mon){min-height:0}
+  :lang(en) ol.events li{grid-template-columns:42px 74px 1fr}
+  .stats{align-items:start}
+  /* 写真の操作とInstagramへのリンクを1行に */
+  .show .ctl{justify-content:flex-start;gap:5px}.show .ctl button{width:36px;height:36px}.ph-more{position:absolute;right:0;bottom:3px;margin:0}.ph-more a{font-size:min(12.5px,3.2vw);padding:5px 7px;letter-spacing:-.02em;white-space:nowrap}
+}
