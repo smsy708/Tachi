@@ -43,12 +43,12 @@ header.hero{padding-block:52px 40px}
 .hero-grid{gap:18px}
 .hero h1{font-size:26px}
 .hero .meta{font-size:13px;margin-top:8px;letter-spacing:.06em}
-.motto{position:relative;width:fit-content;font-size:clamp(33px,8.5vw,100px);line-height:1.2;margin:clamp(44px,6vw,76px) 0 10px;letter-spacing:-.01em;text-wrap:nowrap;white-space:nowrap;color:#ffdccd;text-shadow:0 0 42px rgba(246,194,176,.38)}
+.motto{position:relative;width:fit-content;font-size:clamp(33px,8.5vw,100px);line-height:1.2;margin:clamp(30px,3.6vw,48px) 0 10px;letter-spacing:-.01em;text-wrap:nowrap;white-space:nowrap;color:#ffdccd;text-shadow:0 0 42px rgba(246,194,176,.38)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .motto.cons{width:min(82%,680px);line-height:0;text-shadow:none}
 .motto svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
 .motto svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.motto .ln path{stroke-width:2.2}
+.motto .ln path{stroke-width:1.9;stroke-opacity:.62}
 .motto .st circle{fill:#fff8f3}
 .motto .st .b path{fill:#fff4ee;stroke:none;opacity:.9}
 .motto-sub{font-size:clamp(15px,1.7vw,19px)}
@@ -320,7 +320,7 @@ html{overflow-x:clip}
   .notice .tag,.camp .tag,.rumor .tag{font-size:11px}.notice .dl,.camp .dl{font-size:12px}
   nav.top ul a,.more-btn,.more-menu a{font-size:13px}
   .hero .meta{font-size:12px}
-  .motto{margin-top:14px}.motto.cons{width:min(84%,272px)}.motto .ln path{stroke-width:3.3}.motto .st circle{transform:scale(1.45)}
+  .motto{margin-top:14px}.motto.cons{width:min(84%,272px)}.motto .ln path{stroke-width:2.9}.motto .st circle{transform:scale(1.45)}
   .anniv{font-size:13px}.anniv b{font-size:16px}
   .show figcaption span{font-size:11px}.ph-more a{font-size:min(12px,3.2vw)}
   .counter .k,.counter .s{font-size:10px;line-height:1.4}
