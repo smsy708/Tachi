@@ -15,6 +15,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#06080f">
+<link rel="preload" as="script" href="opening.js?v=4" fetchpriority="high">
+<script>/* 初めての人：思い出の星座の写真を先に読む */try{if(!localStorage.getItem("opSeen"))window.__opPic=fetch("opening-photos.webp?v=1",{priority:"high"}).then(r=>r.blob()).catch(()=>null)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gowun+Batang:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
@@ -1909,7 +1911,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
   };
   rAn();new MutationObserver(rAn).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  /* オープニング：8つのうち1つをランダムに（記念日は1〜3。?op=1〜8 で指定、?op2d で前の2D演出） */
+  /* オープニング：8つのうち1つを流す（記念日は1〜3。?op=1〜8 で指定、?op2d で前の2D演出） */
   const op=document.getElementById("op");
   if(op){
     const w=op.querySelector(".w"), cv=op.querySelector("canvas");
@@ -1921,9 +1923,12 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     if(SP){w.textContent=spWord||"KARA";const sb=document.createElement("div");sb.className="sub";sb.innerHTML=SP.map(x=>x.sub).join("<br>");op.appendChild(sb)}
     /* 3Dの演出（opening.js）。使えない端末・読み込みが遅いときは、下の2Dの演出にする */
     const MODES=SP?[1,2,3]:[1,2,3,4,5,6,7,8], wm=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
-    let mode=MODES.includes(wm)?wm:MODES[Math.floor(Math.random()*MODES.length)], photos=null;
+    /* 初めての人には必ず「2 思い出の星座」。2回目からは 2 が3割、残りを同じ割合で */
+    let first=false;try{first=!localStorage.getItem("opSeen")}catch(e){}
+    const rest=MODES.filter(m=>m!==2);
+    let mode=MODES.includes(wm)?wm:first||Math.random()<(SP?.5:.3)?2:rest[Math.floor(Math.random()*rest.length)], photos=null;
     const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=4";e.onload=e.onerror=r;document.head.appendChild(e)});
-    const pic=mode===2&&!old?fetch("opening-photos.jpg?v=1").then(r=>r.blob()).then(createImageBitmap).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
+    const pic=mode===2&&!old?(window.__opPic||fetch("opening-photos.webp?v=1").then(r=>r.blob())).then(b=>createImageBitmap(b)).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
     const build=()=>{
       if(fin)return;
       const WORD=w.textContent;
@@ -1932,7 +1937,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
         if(mode===2&&!photos)mode=1;
         op.classList.add("fx");
         try{fx=OpFx.start({op,w,cv,mode,word:WORD,bday:!!SP,photos,onLit:()=>{op.classList.add("wl");setTimeout(show0,SP?1900:700)},done,isDone:()=>fin})||null}catch(e){fx=null}
-        if(fx)return;
+        if(fx){if(mode===2)try{localStorage.setItem("opSeen","1")}catch(e){}return}
         op.classList.remove("fx");
         if(!cv.getContext("2d")){done();return}
       }
@@ -2017,7 +2022,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     };
     const f=document.fonts&&document.fonts.load?document.fonts.load(`700 80px ${getComputedStyle(w).fontFamily}`):Promise.resolve();
     const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
-    Promise.all([wait(f,700),wait(js,1200),wait(pic,1500)]).then(build,build);
+    Promise.all([wait(f,700),wait(js,first?3000:1200),wait(pic,first?4500:1500)]).then(build,build);
   }
 
   /* スクロールの進み具合・星空がゆっくり流れる */
