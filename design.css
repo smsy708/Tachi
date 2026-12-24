@@ -431,3 +431,11 @@ html{overflow-x:clip}
   #offer .of-org li{grid-template-columns:1fr}
 }
 :lang(en) #of-rec .bd::first-letter{text-transform:uppercase}
+
+/* 写真のスライドショー：いまの1枚を中央に、左右は少し暗く（2026-12-24） */
+#show .track{padding-left:0}
+#show .track figure{background:#05070f}
+#show .track figure>*{opacity:.45;transition:opacity .8s}
+#show .track figure.cur>*{opacity:1}
+#show .track.nt figure>*{transition:none}
+@media (prefers-reduced-motion:reduce){#show .track figure>*{transition:none}}

@@ -632,7 +632,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 .sns-list a:hover{border-color:var(--peach)}
 .sns-list svg{width:14px;height:14px;flex:none}
 </style>
-<link rel="stylesheet" href="design.css?v=5">
+<link rel="stylesheet" href="design.css?v=6">
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
 <script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
@@ -1609,21 +1609,23 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   /* pin:true の写真（2022.06.11 KAMILIAデーの集合写真）は毎回いちばん最初に */
   ph.sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
   const box=document.getElementById("show"), n=ph.length;
-  const fig=(p,i,clone)=>`<figure${clone?' aria-hidden="true"':""}${p.ar>1?' class="wide"':""} style="--ar:${p.ar||.75}"><img src="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}"${i===0&&!clone?' fetchpriority="high"':""}>${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
-  /* 末尾に先頭3枚の写しを付けて、最後から最初へ切れ目なくつなぐ */
-  box.innerHTML=`<div class="stage" id="stage"><div class="track" id="track">${ph.map((p,i)=>fig(p,i)).join("")}${n>1?Array.from({length:10},(_,i)=>fig(ph[i%n],i%n,true)).join(""):""}</div></div>
+  const fig=(p,i,clone)=>`<figure data-k="${i}"${clone?' aria-hidden="true"':""}${p.ar>1?' class="wide"':""} style="--ar:${p.ar||.75}"><img src="${esc(p.src)}" alt="${clone?"":esc(p.caption||"")}" loading="${i<3?"eager":"lazy"}"${i===0&&!clone?' fetchpriority="high"':""}>${p.caption||p.date?`<figcaption>${p.date?`<span>${esc(p.date.replaceAll("-","."))}</span>`:""}${esc(p.caption||"")}</figcaption>`:""}</figure>`;
+  /* 前後に写しを付けて、切れ目なくつなぐ。いまの1枚はいつも画面の中央に置く */
+  const LEAD=n>1?6:0;
+  box.innerHTML=`<div class="stage" id="stage"><div class="track" id="track">${Array.from({length:LEAD},(_,i)=>{const k=(((i-LEAD)%n)+n)%n;return fig(ph[k],k,true)}).join("")}${ph.map((p,i)=>fig(p,i)).join("")}${n>1?Array.from({length:10},(_,i)=>fig(ph[i%n],i%n,true)).join(""):""}</div></div>
   <div class="ctl"><button type="button" id="sh-prev" aria-label="前の写真">‹</button><button type="button" id="sh-play" aria-label="一時停止">❚❚</button><button type="button" id="sh-next" aria-label="次の写真">›</button></div>`;
   const track=document.getElementById("track"), pb=document.getElementById("sh-play");
   let cur=0, timer=null;
   /* 縦横比の書いていない写真は、読み込んだ時に合わせる */
   track.querySelectorAll("figure>img").forEach(im=>{const f=()=>{const a=im.naturalWidth/im.naturalHeight,g=im.parentNode;if(a&&Math.abs(a-g.style.getPropertyValue("--ar"))>.03){g.style.setProperty("--ar",a.toFixed(3));g.classList.toggle("wide",a>1);place(false)}};im.complete?f():im.addEventListener("load",f,{once:true})});
-  function place(anim=true){track.style.transition=anim?"":"none";track.style.transform=`translateX(${track.children[0].offsetLeft-track.children[cur].offsetLeft}px)`;if(!anim){track.offsetWidth;track.style.transition=""}}
+  function place(anim=true){track.style.transition=anim?"":"none";const f=track.children[cur+LEAD];track.classList.toggle("nt",!anim);[...track.children].forEach(x=>x.classList.toggle("cur",x===f));track.style.transform=`translateX(${track.parentNode.clientWidth/2-(f.offsetLeft-track.children[0].offsetLeft+f.offsetWidth/2)}px)`;if(!anim){track.offsetWidth;track.style.transition="";track.classList.remove("nt")}}
+  place(false);
   const go=k=>{
     if(cur>=n){cur-=n;k-=n;place(false)}
     if(k<0){cur=n;place(false);k=n-1}
     cur=k;place();
   };
-  track.addEventListener("transitionend",()=>{if(cur>=n){cur-=n;place(false)}});
+  track.addEventListener("transitionend",e=>{if(e.target===track&&cur>=n){cur-=n;place(false)}});
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const play=()=>{stop();timer=setInterval(()=>go(cur+1),3500);pb.textContent="❚❚";pb.setAttribute("aria-label","一時停止")};
   const stop=()=>{clearInterval(timer);timer=null;pb.textContent="▶";pb.setAttribute("aria-label","再生")};
@@ -2032,7 +2034,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     const close=()=>{box.hidden=true;document.documentElement.style.overflow="";if(resume){const pb=document.getElementById("sh-play");pb&&pb.click()}resume=false;back&&back.focus&&back.focus()};
     show.addEventListener("click",e=>{const f=e.target.closest("figure");if(!f||!e.target.matches("img"))return;
       list=[...show.querySelectorAll("figure:not([aria-hidden])")];let i=list.indexOf(f);
-      if(i<0){const all=[...show.querySelectorAll("figure")];i=(all.indexOf(f))%list.length}
+      if(i<0)i=+f.dataset.k||0;
       const pb=document.getElementById("sh-play");resume=!!(pb&&pb.textContent==="❚❚");if(resume)pb.click();
       back=document.activeElement;sh(i);box.hidden=false;document.documentElement.style.overflow="hidden";box.querySelector("#plb-close").focus()});
     box.querySelector("#plb-close").onclick=close;box.querySelector("#plb-prev").onclick=()=>sh(at-1);box.querySelector("#plb-next").onclick=()=>sh(at+1);
