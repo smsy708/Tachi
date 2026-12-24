@@ -1909,7 +1909,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     /* 3Dの演出（opening.js）。使えない端末・読み込みが遅いときは、下の2Dの演出にする */
     const MODES=[1,2,3], wm=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
     let mode=MODES.includes(wm)?wm:MODES[Math.floor(Math.random()*MODES.length)], photos=null;
-    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=1";e.onload=e.onerror=r;document.head.appendChild(e)});
+    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=2";e.onload=e.onerror=r;document.head.appendChild(e)});
     const pic=mode===2&&!old?fetch("opening-photos.jpg?v=1").then(r=>r.blob()).then(createImageBitmap).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
     const build=()=>{
       if(fin)return;
