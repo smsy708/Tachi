@@ -632,7 +632,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 .sns-list a:hover{border-color:var(--peach)}
 .sns-list svg{width:14px;height:14px;flex:none}
 </style>
-<link rel="stylesheet" href="design.css?v=7">
+<link rel="stylesheet" href="design.css?v=8">
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
 <script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
@@ -1620,16 +1620,29 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   /* 縦横比の書いていない写真は、読み込んだ時に合わせる */
   track.querySelectorAll("figure>img").forEach(im=>{const f=()=>{const a=im.naturalWidth/im.naturalHeight,g=im.parentNode;if(a&&Math.abs(a-g.style.getPropertyValue("--ar"))>.03){g.style.setProperty("--ar",a.toFixed(3));g.classList.toggle("wide",a>1);place(false)}};im.complete?f():im.addEventListener("load",f,{once:true})});
   function place(anim=true){track.style.transition=anim?"":"none";const f=track.children[cur+LEAD];track.classList.toggle("nt",!anim);[...track.children].forEach(x=>x.classList.toggle("cur",x===f));track.style.transform=`translateX(${track.parentNode.clientWidth/2-(f.offsetLeft-track.children[0].offsetLeft+f.offsetWidth/2)}px)`;if(!anim){track.offsetWidth;track.style.transition="";track.classList.remove("nt")}}
+  /* 前後の写真を先に読み込み、すぐ描ける状態にしておく（画面に入ってから読むと遅れて出るため） */
+  const byK=Array.from({length:n},()=>[]);[...track.children].forEach(f=>byK[f.dataset.k].push(f.querySelector("img")));
+  let ahead=false;
+  /* 近い写真から順に（いまの1枚 → 両隣 → その先） */
+  let turn=0;
+  const near=async()=>{if(!ahead)return;const me=++turn,c=cur;for(const g of[[0],[1,-1],[2,-2],[3,4],[5,-3,6]]){if(me!==turn)return;
+    await Promise.all(g.flatMap(d=>byK[(((c+d)%n)+n)%n]).map(im=>{im.loading="eager";im.decoding="sync";return im.decode?im.decode().catch(()=>{}):0}))}};
+  const ready=k=>{const im=track.children[k+LEAD].querySelector("img");return im.complete};
+  const warmUp=()=>{ahead=true;near()};
+  document.readyState==="complete"?warmUp():addEventListener("load",warmUp,{once:true});
   place(false);
   const go=k=>{
     if(cur>=n){cur-=n;k-=n;place(false)}
     if(k<0){cur=n;place(false);k=n-1}
-    cur=k;place();
+    cur=k;place();near();
   };
   track.addEventListener("transitionend",e=>{if(e.target===track&&cur>=n){cur-=n;place(false)}});
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const play=()=>{stop();timer=setInterval(()=>go(cur+1),3500);pb.textContent="❚❚";pb.setAttribute("aria-label","一時停止")};
-  const stop=()=>{clearInterval(timer);timer=null;pb.textContent="▶";pb.setAttribute("aria-label","再生")};
+  /* 次の写真がまだ読めていなければ、読めるまで（最大4秒）いまの1枚のまま待つ */
+  let held=0;
+  const tick=()=>{if(held<16&&!(ready(cur+1)&&ready(cur+2))){held++;timer=setTimeout(tick,250);return}held=0;go(cur+1);timer=setTimeout(tick,3500)};
+  const play=()=>{stop();held=0;timer=setTimeout(tick,3500);pb.textContent="❚❚";pb.setAttribute("aria-label","一時停止")};
+  const stop=()=>{clearTimeout(timer);timer=null;pb.textContent="▶";pb.setAttribute("aria-label","再生")};
   const user=k=>{go(k);if(timer)play()};
   document.getElementById("sh-prev").onclick=()=>user(cur-1);
   document.getElementById("sh-next").onclick=()=>user(cur+1);
@@ -1638,7 +1651,7 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   st.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
   st.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)user(cur+(dx<0?1:-1));sx=null});
   addEventListener("resize",()=>place(false));
-  document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearInterval(timer);timer="paused"}else if(timer==="paused")play()});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearTimeout(timer);timer="paused"}else if(timer==="paused")play()});
   /* オープニングの間は1枚目のまま待ち、終わってから少し見せて動かし始める */
   if(n>1&&!reduce){
     const start=()=>{stop();setTimeout(play,1500)};
