@@ -463,3 +463,8 @@ h2{margin-bottom:20px}
   .br .ln{stroke-width:1.6}.br .gl{stroke-width:6}
   h2 .h2-note{margin-top:7px}h2{margin-bottom:10px}
 }
+/* 冒頭の星座と、その下の言葉・記念日を中央に */
+.motto.cons{margin-left:auto;margin-right:auto}
+.motto-sub{text-align:center}
+header.hero .anniv:not([hidden]){display:flex;justify-content:center}
+header.hero .anniv,header.hero .sp-day{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;text-align:center}
