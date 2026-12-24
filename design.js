@@ -42,7 +42,7 @@
         last=pts.map(q=>[x+q[0],q[1]]);
         const F=FAR[k];if(F){const o=pts.reduce((a,b)=>Math.hypot(a[0]-F[0],a[1]-F[1])<Math.hypot(b[0]-F[0],b[1]-F[1])?a:b);seg([x+o[0],o[1]],[x+F[0],F[1]],k*.12+.5);at[F.join(",")]="*"}
         Object.entries(at).forEach(([q,m],n)=>{const[a,b]=q.split(",").map(Number),e=mk("g",{class:m==="!"?"s b":"s",transform:`translate(${(x+a).toFixed(1)} ${b.toFixed(1)})`},g3);e.style.setProperty("--d",(k*.12+n*.03).toFixed(2)+"s");e.style.setProperty("--t",(4+rnd()*3).toFixed(1)+"s");
-          if(m==="!")mk("path",{d:"M0-19Q.5-.5 13 0Q.5.5 0 19Q-.5.5-13 0Q-.5-.5 0-19Z"},e);mk("circle",{r:m==="!"?3:(1.7+rnd()*rnd()*2.6).toFixed(1)},e)});
+          if(m==="!")mk("path",{d:"M0-11Q.4-.4 8 0Q.4.4 0 11Q-.4.4-8 0Q-.4-.4 0-11Z"},e);mk("circle",{r:m==="!"?2.1:(1.05+rnd()*rnd()*1).toFixed(2),opacity:m==="!"?.95:(.5+(n*37+k*17)%40/100).toFixed(2)},e)});
         x+=104;k++});
       const lg=mk("linearGradient",{id:"mog",gradientUnits:"userSpaceOnUse",x1:0,x2:x,y1:0,y2:0},df);[[0,"#f6b7a2"],[.5,"#ffe9df"],[1,"#b9c8ff"]].forEach(q=>mk("stop",{offset:q[0],"stop-color":q[1]},lg));
       sv.setAttribute("viewBox",`-12 -52 ${x+22} 208`);
