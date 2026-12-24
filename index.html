@@ -632,7 +632,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 .sns-list a:hover{border-color:var(--peach)}
 .sns-list svg{width:14px;height:14px;flex:none}
 </style>
-<link rel="stylesheet" href="design.css?v=3">
+<link rel="stylesheet" href="design.css?v=4">
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
 <script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
@@ -1512,7 +1512,7 @@ function schedRow(it,past){
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
   const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
-  return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span><span class="b">${soonBadge(it,past)}${it.country?`<span class="cc ${it.country==="KR"?"kr":"jp"}">${esc(tr(it.country==="KR"?"韓国":"日本"))}</span>`:""}<span class="w">${esc(tr(it.who||""))}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
+  return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="b"><span class="hd"><span class="w">${esc(tr(it.who||""))}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span>${soonBadge(it,past)}${it.country?`<span class="cc ${it.country==="KR"?"kr":"jp"}">${esc(tr(it.country==="KR"?"韓国":"日本"))}</span>`:""}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
 const ANNIV_DAYS=30;

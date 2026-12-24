@@ -353,3 +353,15 @@ html{overflow-x:clip}
   .of-acts,.of-key-sub{font-size:12.5px}.of-sub{font-size:16px}
   :lang(ko) #sched-up li:not(.mon),:lang(ko) #sched-up li.next,:lang(ko) .sched li:not(.mon){padding-left:58px}:lang(ko) #offer .sched li:not(.mon){padding-left:0}
 }
+
+/* 予定：1行目に「誰の予定か」と印、内容は次の行から（2026-12-24） */
+.sched .b{grid-row:1/3;display:block}
+.sched .hd{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;margin-bottom:3px}
+.sched .hd>*{margin:0!important}
+.sched .hd .w{font-size:17px;line-height:1.6;margin-right:3px!important}
+#sched-up li.next .hd .w{font-size:20px}
+@media (max-width:640px){
+  .sched .b{display:block}
+  .sched .hd{gap:2px 5px;margin-bottom:1px}
+  .sched .hd .w,#sched-up li.next .hd .w{font-size:14px;line-height:1.6}
+}
