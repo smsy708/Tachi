@@ -1117,7 +1117,7 @@ let CT={ko:{},en:{}};
 const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
 const UI={
  ko:{plan:"참전 예정",wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",fixed:"개최 확정",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
-  ntT:"알림",ntN:n=>`알림 ${n}건`,ntNear:"가까운 마감",ntOpen:"열기",close:"닫기",
+  ntT:"알림",ntN:n=>`알림 ${n}건`,ntNear:"기한: ",ntOpen:"열기",close:"닫기",
   noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",pastMore:"이전 출연·이벤트 (최근 2개월)",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
   taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
   gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
@@ -1126,7 +1126,7 @@ const UI={
   lkOpen:n=>`캡처 목록 보기 (${n}장)`,lkClose:"목록 닫기",lkFrom:"에게 받은 좋아요·답장",prev:"‹ 이전",nextB:"다음 ›",slide:"스와이프",openX:"X에서 열기 ↗",video:"동영상",
   ann:(t,n)=>`${t} ${n}주년`},
  en:{plan:"Upcoming",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ofKara:n=>`${n} with KARA`,recruit:"Open",deadline:"Deadline: ",open:"Open now",fixed:"Confirmed",apply:"Applications",left:n=>`${n} days left`,ended:" (closed)",
-  ntT:"Notices",ntN:n=>`${n} notice${n>1?"s":""}`,ntNear:"Next deadline",ntOpen:"Open",close:"Close",
+  ntT:"Notices",ntN:n=>`${n} notice${n>1?"s":""}`,ntNear:"Deadline: ",ntOpen:"Open",close:"Close",
   noApply:"No applications open right now",next:"Next: ",noUp:"Nothing scheduled yet.",noPast:"No appearances in the last two months.",pastMore:"Earlier appearances & events (last 2 months)",asOf:d=>`Releases, events, TV appearances, and anniversaries for KARA and the members. As of ${d}.`,loadErr:"Couldn't load the schedule.",
   taxIn:" (tax incl.)",priceApp:"See the app for pricing",yt:"Watch on YouTube ↗",amazon:"View on Amazon ↗",more:"More recommendations coming",copy:"Copy",copied:"Copied",
   gap:"Six years of waiting to meet again",origT:"The day I saw KARA on TV and became a fan",origV:"The constellation starts here",
@@ -1574,7 +1574,7 @@ function renderSchedule(data){
     document.getElementById("ntp-list").innerHTML=rows.map(x=>x.h).join("");
     document.getElementById("ntp-t").textContent=J?"お知らせ":u("ntT");
     document.getElementById("ntp-x").setAttribute("aria-label",J?"閉じる":u("close"));
-    nb.innerHTML=`<button type="button" class="nt-btn" aria-haspopup="dialog"><span class="tag">${J?`お知らせ ${rows.length}件`:u("ntN")(rows.length)}</span>${near?`<span class="nr">${J?"近い締め切り":u("ntNear")} <b>${near}</b></span>`:""}<span class="nm">${esc(rows[0].n)}</span><span class="op">${J?"開く":u("ntOpen")}</span></button>`;
+    nb.innerHTML=`<button type="button" class="nt-btn" aria-haspopup="dialog"><span class="tag">${J?`お知らせ ${rows.length}件`:u("ntN")(rows.length)}</span>${near?`<span class="nr">${J?"期日：":u("ntNear")}<b>${near}</b></span>`:""}<span class="nm">${esc(rows[0].n)}</span><span class="op">${J?"開く":u("ntOpen")}</span></button>`;
     ntReady();
   }else{
     const next=up.find(i=>!i.status);
