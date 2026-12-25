@@ -1526,9 +1526,10 @@ function annivItems(list){
 }
 const annivNear=i=>i.kind!=="記念日"||Math.round((new Date(i.date+"T00:00:00")-today)/DAY)<=ANNIV_DAYS;
 let SCHED=null;
-/* お知らせのポップアップ：演出が終わったら1回だけ自動で開く。そのあとは帯を押すと開く（#offer で来た人には自動で出さない） */
+/* お知らせのポップアップ：演出が終わったら自動で開く（1日1回。最後に出した日を ntDay に残す）。そのあとは帯を押すと開く（#offer で来た人には自動で出さない） */
 const ntp=document.getElementById("ntp");let ntAuto=location.hash!=="#offer";
-function ntOpen(){if(ntp.open)return;const H=document.documentElement;H.style.setProperty("--sbw",innerWidth-H.clientWidth+"px");ntp.classList.remove("out");ntp.showModal?ntp.showModal():ntp.setAttribute("open","");H.classList.add("ntp-on");document.getElementById("ntp-t").focus({preventScroll:true});document.getElementById("ntp-list").scrollTop=0}
+try{if(localStorage.getItem("ntDay")===TODAY)ntAuto=false}catch(e){}
+function ntOpen(){if(ntp.open)return;const H=document.documentElement;H.style.setProperty("--sbw",innerWidth-H.clientWidth+"px");ntp.classList.remove("out");ntp.showModal?ntp.showModal():ntp.setAttribute("open","");H.classList.add("ntp-on");try{localStorage.setItem("ntDay",TODAY)}catch(e){}document.getElementById("ntp-t").focus({preventScroll:true});document.getElementById("ntp-list").scrollTop=0}
 function ntClosed(){document.documentElement.classList.remove("ntp-on")}
 function ntClose(){if(!ntp.open||ntp.classList.contains("out"))return;ntp.classList.add("out");setTimeout(()=>{ntp.close?ntp.close():(ntp.removeAttribute("open"),ntClosed());ntp.classList.remove("out")},matchMedia("(prefers-reduced-motion: reduce)").matches?0:200)}
 ntp.addEventListener("close",ntClosed);
