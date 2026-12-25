@@ -504,3 +504,10 @@ html.ntp-on body{padding-right:var(--sbw,0)}
 @keyframes ntp-in{from{opacity:0;transform:translateY(-14px) scale(.98)}}
 @keyframes ntp-bg{from{opacity:0}}
 .ntp h2:focus,.ntp h2:focus-visible{outline:none!important;box-shadow:none!important}
+/* 帯：いちばん締め切りが近いイベントの名前。スマホは2行目に置く */
+.nt-btn .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){
+  .nt-btn{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:8px 0;line-height:1.5}
+  .nt-btn .nm{grid-column:1/3;grid-row:2}
+  .nt-btn .op{grid-column:3;grid-row:1/3}
+}
