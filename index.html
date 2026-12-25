@@ -1562,8 +1562,8 @@ function renderSchedule(data){
   const nb=document.getElementById("notice-body");
   const ntA=(url,t)=>url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(tr(t))}<i aria-hidden="true"> ↗</i></a>`:`<span class="t">${esc(tr(t))}</span>`;
   const ntRow=(tag,dl,who,url,t,date)=>`<li><p class="h"><span class="tag">${tag}</span>${dl?`<span class="dl">${dl}</span>`:""}</p>${who?`<b>${esc(tr(who))}</b>`:""}${ntA(url,t)}${date?`<small>${date.replaceAll("-",".")}</small>`:""}</li>`;
-  const ntN=i=>(i.who?tr(i.who)+" ":"")+tr(i.title);
-  const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",n:tr(c.title),h:ntRow(J?"募集中":u("recruit"),c.end?(J?"募集の締め切り：":u("deadline"))+c.end.replaceAll("-","."):"","",c.url,c.title,"")}));
+  const ntN=i=>(i.who?tr(i.who)+" ":"")+tr(i.short||i.title);
+  const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow(J?"募集中":u("recruit"),c.end?(J?"募集の締め切り：":u("deadline"))+c.end.replaceAll("-","."):"","",c.url,c.title,"")}));
   /* 上の帯は1行だけ。中身はポップアップ（#ntp）に、締め切りが近い順で並べる。締め切りのないものは最後 */
   if(open.length||CAMPAIGNS.length||pins.length){
     rows.push(...open.map(i=>{const left=Math.ceil((new Date(i.apply.end+"T23:59:59")-new Date())/DAY);
