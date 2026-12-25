@@ -1117,7 +1117,7 @@ let CT={ko:{},en:{}};
 const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
 const UI={
  ko:{plan:"참전 예정",wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",fixed:"개최 확정",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
-  ntT:"알림",ntN:n=>`알림 ${n}건`,ntNear:"기한: ",ntOpen:"열기",close:"닫기",
+  ntT:"알림",ntN:n=>`알림 ${n}건`,ntNear:"마감: ",ntOpen:"열기",close:"닫기",
   noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",pastMore:"이전 출연·이벤트 (최근 2개월)",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
   taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
   gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
@@ -1574,7 +1574,7 @@ function renderSchedule(data){
     document.getElementById("ntp-list").innerHTML=rows.map(x=>x.h).join("");
     document.getElementById("ntp-t").textContent=J?"お知らせ":u("ntT");
     document.getElementById("ntp-x").setAttribute("aria-label",J?"閉じる":u("close"));
-    nb.innerHTML=`<button type="button" class="nt-btn" aria-haspopup="dialog"><span class="tag">${J?`お知らせ ${rows.length}件`:u("ntN")(rows.length)}</span>${near?`<span class="nr">${J?"期日：":u("ntNear")}<b>${near}</b></span>`:""}<span class="nm">${esc(rows[0].n)}</span><span class="op">${J?"開く":u("ntOpen")}</span></button>`;
+    nb.innerHTML=`<button type="button" class="nt-btn" aria-haspopup="dialog"><span class="tag">${J?`お知らせ ${rows.length}件`:u("ntN")(rows.length)}</span>${near?`<span class="nr">${J?"締め切り：":u("ntNear")}<b>${near}</b></span>`:""}<span class="nm">${esc(rows[0].n)}</span><span class="op">${J?"開く":u("ntOpen")}</span></button>`;
     ntReady();
   }else{
     const next=up.find(i=>!i.status);
@@ -1954,10 +1954,11 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     if(SP){w.textContent=spWord||"KARA";const sb=document.createElement("div");sb.className="sub";sb.innerHTML=SP.map(x=>x.sub).join("<br>");op.appendChild(sb)}
     /* 3Dの演出（opening.js）。使えない端末・読み込みが遅いときは、下の2Dの演出にする */
     const MODES=SP?[1,2,3]:[1,2,3,4,5,6,7,8], wm=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
-    /* 初めての人には必ず「2 思い出の星座」。2回目からは 2 が3割、残りを同じ割合で */
+    /* 初めての人には必ず「2 思い出の星座」。2回目からは前回と同じものを外して選ぶ（全体では 2 が約3割、残りは同じ割合） */
+    let last=0;try{last=+localStorage.getItem("opLast")||0}catch(e){}
     let first=false;try{first=!localStorage.getItem("opSeen")}catch(e){}
-    const rest=MODES.filter(m=>m!==2);
-    let mode=MODES.includes(wm)?wm:first||Math.random()<(SP?.5:.3)?2:rest[Math.floor(Math.random()*rest.length)], photos=null;
+    const rest=MODES.filter(m=>m!==2&&m!==last);
+    let mode=MODES.includes(wm)?wm:first||last!==2&&Math.random()<(SP?.6:.43)?2:rest[Math.floor(Math.random()*rest.length)], photos=null;
     const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=4";e.onload=e.onerror=r;document.head.appendChild(e)});
     const pic=mode===2&&!old?(window.__opPic||fetch("opening-photos.webp?v=1").then(r=>r.blob())).then(b=>createImageBitmap(b)).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
     const build=()=>{
@@ -1965,10 +1966,10 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
       const WORD=w.textContent;
       { let fz=parseFloat(getComputedStyle(w).fontSize); while(w.scrollWidth>innerWidth*.9&&fz>24){fz-=4;w.style.fontSize=fz+"px"} }
       if(window.OpFx&&OpFx.supported()){
-        if(mode===2&&!photos)mode=1;
+        if(mode===2&&!photos)mode=last===1?3:1;
         op.classList.add("fx");
         try{fx=OpFx.start({op,w,cv,mode,word:WORD,bday:!!SP,photos,onLit:()=>{op.classList.add("wl");setTimeout(show0,SP?1900:700)},done,isDone:()=>fin})||null}catch(e){fx=null}
-        if(fx){if(mode===2)try{localStorage.setItem("opSeen","1")}catch(e){}return}
+        if(fx){try{localStorage.setItem("opLast",mode);if(mode===2)localStorage.setItem("opSeen","1")}catch(e){}return}
         op.classList.remove("fx");
         if(!cv.getContext("2d")){done();return}
       }
@@ -2045,7 +2046,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
         const cols=["#f6c2b0","#9ec9ff","#c7b3ff","#a8e6cf","#ffb3c8","#ffe29a"].map(sprite);
         const C=Array.from({length:W<600?60:100},(_,i)=>({x:rnd(0,W),y:rnd(-H*.6,-10),v:rnd(40,110),sw:rnd(.5,1.6),ph:rnd(0,6.283),img:cols[i%6],s:rnd(.4,.9)}));
         confetti=t=>{const u=t-(LIT-.4);if(u<0)return;FM=1;C.forEach(c=>{const y=c.y+c.v*u,x=c.x+Math.sin(u*c.sw+c.ph)*24;dot(c.img,x,y%(H+40),c.s,Math.min(1,u/.6))})};
-      }else{const POOL=[0,1,2,3,4,6];/* 6「光の輪が広がる」は使わない */P[POOL.includes(want-1)?want-1:POOL[Math.floor(Math.random()*POOL.length)]]()}
+      }else{const POOL=[0,1,2,3,4,6];/* 6「光の輪が広がる」は使わない */let l2=-1;try{l2=+(localStorage.getItem("opLast2d")??-1)}catch(e){}const PL=POOL.filter(x=>x!==l2),k2=POOL.includes(want-1)?want-1:PL[Math.floor(Math.random()*PL.length)];try{localStorage.setItem("opLast2d",k2)}catch(e){}P[k2]()}
       const t0=performance.now();let lit=false;
       const loop=now=>{const t=(now-t0)/1000;g.globalAlpha=1;g.clearRect(0,0,W,H);FM=SP&&t>LIT?Math.max(0,1-(t-LIT)/1.2):1;draw(t);if(confetti)confetti(t);
         if(!lit&&t>=LIT){lit=true;onLit()}if(t>=END)done();if(!fin)raf=requestAnimationFrame(loop)};
