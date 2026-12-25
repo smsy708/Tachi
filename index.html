@@ -634,7 +634,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 .sns-list a:hover{border-color:var(--peach)}
 .sns-list svg{width:14px;height:14px;flex:none}
 </style>
-<link rel="stylesheet" href="design.css?v=14">
+<link rel="stylesheet" href="design.css?v=15">
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
 <script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
@@ -679,6 +679,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 </nav>
 
 <aside class="notice" id="notice" aria-label="申し込み受付中のイベント"><div class="wrap" id="notice-body"><div class="item"><span class="tag quiet">INFO</span><span>予定を読み込んでいます</span></div></div></aside>
+<dialog class="ntp" id="ntp" aria-labelledby="ntp-t"><div class="in"><div class="hd"><h2 id="ntp-t" tabindex="-1">お知らせ</h2><button type="button" class="x" id="ntp-x" aria-label="閉じる">✕</button></div><ul id="ntp-list"></ul></div></dialog>
 
 <div class="meteors" aria-hidden="true"><span class="meteor"></span><span class="meteor m2"></span><span class="meteor m3"></span></div>
 <header class="hero" id="top">
@@ -1116,6 +1117,7 @@ let CT={ko:{},en:{}};
 const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
 const UI={
  ko:{plan:"참전 예정",wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",fixed:"개최 확정",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
+  ntT:"알림",ntN:n=>`알림 ${n}건`,ntNear:"가까운 마감",ntOpen:"열기",close:"닫기",
   noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",pastMore:"이전 출연·이벤트 (최근 2개월)",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
   taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
   gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
@@ -1124,6 +1126,7 @@ const UI={
   lkOpen:n=>`캡처 목록 보기 (${n}장)`,lkClose:"목록 닫기",lkFrom:"에게 받은 좋아요·답장",prev:"‹ 이전",nextB:"다음 ›",slide:"스와이프",openX:"X에서 열기 ↗",video:"동영상",
   ann:(t,n)=>`${t} ${n}주년`},
  en:{plan:"Upcoming",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ofKara:n=>`${n} with KARA`,recruit:"Open",deadline:"Deadline: ",open:"Open now",fixed:"Confirmed",apply:"Applications",left:n=>`${n} days left`,ended:" (closed)",
+  ntT:"Notices",ntN:n=>`${n} notice${n>1?"s":""}`,ntNear:"Next deadline",ntOpen:"Open",close:"Close",
   noApply:"No applications open right now",next:"Next: ",noUp:"Nothing scheduled yet.",noPast:"No appearances in the last two months.",pastMore:"Earlier appearances & events (last 2 months)",asOf:d=>`Releases, events, TV appearances, and anniversaries for KARA and the members. As of ${d}.`,loadErr:"Couldn't load the schedule.",
   taxIn:" (tax incl.)",priceApp:"See the app for pricing",yt:"Watch on YouTube ↗",amazon:"View on Amazon ↗",more:"More recommendations coming",copy:"Copy",copied:"Copied",
   gap:"Six years of waiting to meet again",origT:"The day I saw KARA on TV and became a fan",origV:"The constellation starts here",
@@ -1523,6 +1526,19 @@ function annivItems(list){
 }
 const annivNear=i=>i.kind!=="記念日"||Math.round((new Date(i.date+"T00:00:00")-today)/DAY)<=ANNIV_DAYS;
 let SCHED=null;
+/* お知らせのポップアップ：演出が終わったら1回だけ自動で開く。そのあとは帯を押すと開く（#offer で来た人には自動で出さない） */
+const ntp=document.getElementById("ntp");let ntAuto=location.hash!=="#offer";
+function ntOpen(){if(ntp.open)return;const H=document.documentElement;H.style.setProperty("--sbw",innerWidth-H.clientWidth+"px");ntp.classList.remove("out");ntp.showModal?ntp.showModal():ntp.setAttribute("open","");H.classList.add("ntp-on");document.getElementById("ntp-t").focus({preventScroll:true});document.getElementById("ntp-list").scrollTop=0}
+function ntClosed(){document.documentElement.classList.remove("ntp-on")}
+function ntClose(){if(!ntp.open||ntp.classList.contains("out"))return;ntp.classList.add("out");setTimeout(()=>{ntp.close?ntp.close():(ntp.removeAttribute("open"),ntClosed());ntp.classList.remove("out")},matchMedia("(prefers-reduced-motion: reduce)").matches?0:200)}
+ntp.addEventListener("close",ntClosed);
+ntp.addEventListener("click",e=>{if(e.target===ntp||e.target.closest("#ntp-x"))ntClose()});
+document.getElementById("notice-body").addEventListener("click",e=>{if(e.target.closest(".nt-btn")){ntAuto=false;ntOpen()}});
+function ntReady(){
+  if(!ntAuto)return;ntAuto=false;
+  const go=()=>setTimeout(()=>{if(!document.querySelector(".lb:not([hidden])"))ntOpen()},1100);
+  if(document.getElementById("op")&&!window.__opDone)addEventListener("op-done",go,{once:true});else if(performance.now()<15000)go();
+}
 document.getElementById("sched-more").addEventListener("toggle",e=>{const sm=e.target.querySelector("summary");sm.textContent=sm.textContent.replace(/ [▲▼]$/,e.target.open?" ▲":" ▼")});
 RR.push(()=>{if(SCHED)renderSchedule(SCHED)});
 function renderSchedule(data){
@@ -1543,14 +1559,21 @@ function renderSchedule(data){
   /* 詳細待ちでも上に出したい予定（pin）。受付が始まったら「受付中」に替わり、終わった予定は消える */
   const pins=up.filter(i=>i.pin&&!i.status&&!open.includes(i)&&!(i.apply&&i.apply.end<TODAY));
   const nb=document.getElementById("notice-body");
-  const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",h:`<div class="item"><span class="tag">${J?"募集中":u("recruit")}</span><span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(tr(c.title))}</a>`:esc(tr(c.title))}</span>${c.end?`<span class="dl">${J?"募集の締め切り：":u("deadline")}${c.end.replaceAll("-",".")}</span>`:""}</div>`}));
+  const ntA=(url,t)=>url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(tr(t))}<i aria-hidden="true"> ↗</i></a>`:`<span class="t">${esc(tr(t))}</span>`;
+  const ntRow=(tag,dl,who,url,t,date)=>`<li><p class="h"><span class="tag">${tag}</span>${dl?`<span class="dl">${dl}</span>`:""}</p>${who?`<b>${esc(tr(who))}</b>`:""}${ntA(url,t)}${date?`<small>${date.replaceAll("-",".")}</small>`:""}</li>`;
+  const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",h:ntRow(J?"募集中":u("recruit"),c.end?(J?"募集の締め切り：":u("deadline"))+c.end.replaceAll("-","."):"","",c.url,c.title,"")}));
+  /* 上の帯は1行だけ。中身はポップアップ（#ntp）に、締め切りが近い順で並べる。締め切りのないものは最後 */
   if(open.length||CAMPAIGNS.length||pins.length){
-    const evT=i=>`<b>${esc(tr(i.who||""))}</b> ${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(tr(i.title))}</a>`:esc(tr(i.title))}（${i.date.replaceAll("-",".")}）`;
-    /* 締め切りが近い順。締め切りのないものは最後 */
     rows.push(...open.map(i=>{const left=Math.ceil((new Date(i.apply.end+"T23:59:59")-new Date())/DAY);
-      return{end:i.apply.end,h:`<div class="item"><span class="tag">${J?"受付中":u("open")}</span><span>${evT(i)}</span><span class="dl">${esc(i.apply.label?tr(i.apply.label):(J?"申し込み":u("apply")))} 〜${i.apply.end.slice(5).replace("-","/")}・${J?`あと${left}日`:u("left")(left)}</span></div>`}}),
-      ...pins.map(i=>({end:"9999"+i.date,h:`<div class="item"><span class="tag">${J?"開催決定":u("fixed")}</span><span>${evT(i)}</span><span class="dl">${esc(tr(i.pin))}</span></div>`})));
-    nb.innerHTML=rows.sort((a,b)=>a.end<b.end?-1:a.end>b.end?1:0).map(x=>x.h).join("");
+      return{end:i.apply.end,h:ntRow(J?"受付中":u("open"),`${esc(i.apply.label?tr(i.apply.label):(J?"申し込み":u("apply")))} 〜${i.apply.end.slice(5).replace("-","/")}・${J?`あと${left}日`:u("left")(left)}`,i.who,i.url,i.title,i.date)}}),
+      ...pins.map(i=>({end:"9999"+i.date,h:ntRow(J?"開催決定":u("fixed"),esc(tr(i.pin)),i.who,i.url,i.title,i.date)})));
+    rows.sort((a,b)=>a.end<b.end?-1:a.end>b.end?1:0);
+    const near=rows[0].end<"9998"?rows[0].end.slice(5).split("-").map(Number).join("/"):"";
+    document.getElementById("ntp-list").innerHTML=rows.map(x=>x.h).join("");
+    document.getElementById("ntp-t").textContent=J?"お知らせ":u("ntT");
+    document.getElementById("ntp-x").setAttribute("aria-label",J?"閉じる":u("close"));
+    nb.innerHTML=`<button type="button" class="nt-btn" aria-haspopup="dialog"><span class="tag">${J?`お知らせ ${rows.length}件`:u("ntN")(rows.length)}</span>${near?`<span class="nr">${J?"近い締め切り":u("ntNear")} <b>${near}</b></span>`:""}<span class="op">${J?"開く":u("ntOpen")}</span></button>`;
+    ntReady();
   }else{
     const next=up.find(i=>!i.status);
     nb.innerHTML=`<div class="item"><span class="tag quiet">INFO</span><span>${J?"いま受付中の申し込みはありません":u("noApply")}${next?`${J?"。次の予定：":". "+u("next")}<b>${next.date.slice(5).replace("-","/")}</b> ${esc(tr(next.who||""))} ${esc(tr(next.title))}`:""}</span></div>`;
