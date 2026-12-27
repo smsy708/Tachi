@@ -1903,9 +1903,10 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
 const warm=()=>{if(au.preload!=="auto"&&au.paused&&!au.currentTime){au.preload="auto";au.load()}};
 ["pointerenter","pointerdown","touchstart","focus"].forEach(e=>mb.addEventListener(e,warm,{passive:true,once:true}));
 addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!au.currentTime){au.preload="metadata";au.load()}},1500));
-  /* ほかのタブやアプリに移ったら止め、戻ってきたら続きから流す */
-  let resumeBgm=false;
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){resumeBgm=!au.paused;au.pause()}else if(resumeBgm){resumeBgm=false;au.play().catch(()=>{})}});
+  /* ほかのタブやアプリに移っても、画面を消しても流し続ける。ロック画面などに曲名と再生・停止を出す。ページを閉じたら止める */
+  if("mediaSession" in navigator&&window.MediaMetadata)au.addEventListener("play",()=>{const ms=navigator.mediaSession;try{
+    ms.metadata=new MediaMetadata({title:"Happy Hour",artist:"KARA",artwork:[{src:new URL("apple-touch-icon.png",location.href).href,sizes:"180x180",type:"image/png"}]});
+    ms.setActionHandler("play",()=>au.play().catch(()=>{}));ms.setActionHandler("pause",()=>au.pause())}catch(e){}});
   addEventListener("pagehide",()=>{au.pause()});
 
   /* 20周年カウントダウン（2007.3.29デビュー） */
