@@ -181,6 +181,18 @@
       "country": "JP"
     },
     {
+      "kind": "イベント",
+      "date": "2027-02-11",
+      "time": "14:00開演／18:00開演",
+      "who": "スンヨン",
+      "title": "ファンミーティング「2027 Han Seung Yeon Fanmeeting in Japan ~RE:PLAY」",
+      "short": "ファンミーティング",
+      "place": "日経ホール（東京）",
+      "url": "https://x.com/fanSY_JP/status/2137383055774167055",
+      "pin": "チケットの案内はリンク先から",
+      "country": "JP"
+    },
+    {
       "kind": "発売",
       "date": "2027-03-10",
       "who": "ジヨン",
@@ -196,9 +208,13 @@
       "who": "ニコル",
       "title": "ファンミーティング「NICOLE FANMEETING 2027 - Dear my Statice」",
       "short": "ファンミーティング",
-      "place": "明治安田ホール丸の内（東京）・チケットの詳細は後日発表",
-      "url": "https://x.com/nicole_jp_mg/status/2136295898032324884",
-      "pin": "チケットの詳細は後日発表",
+      "place": "明治安田ホール丸の内（東京）・指定席 13,800円",
+      "url": "https://nicole-official.jp/infomation/202612/1426/",
+      "apply": {
+        "start": "2026-12-28",
+        "end": "2027-01-11",
+        "label": "FC1次先行（抽選・FC会員限定・12/28 18:00から）"
+      },
       "country": "JP"
     },
     {
