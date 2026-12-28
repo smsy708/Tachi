@@ -1546,6 +1546,8 @@ document.getElementById("sched-more").addEventListener("toggle",e=>{const sm=e.t
 RR.push(()=>{if(SCHED)renderSchedule(SCHED)});
 function renderSchedule(data){
   SCHED=data;const J=lang==="ja";
+  /* 受付が何回かに分かれる予定（applies）：終わっていない最初の受付を apply にする。全部終わったら最後の受付 */
+  for(const i of data.items||[])if(i.applies&&i.applies.length)i.apply=i.applies.find(p=>TODAY<=p.end)||i.applies[i.applies.length-1];
   /* 噂情報：公式発表の前の話。日付が決まっていないので一覧とは別に出す */
   document.getElementById("sched-rumor").innerHTML=(data.rumors||[]).map(r=>`<p class="rumor"><span class="tag">${J?"噂":lang==="ko"?"소문":"RUMOR"}</span><span><span class="t">${esc(tr(r.text))}</span>${r.note?`<small>${esc(tr(r.note))}</small>`:""}</span></p>`).join("");
   const items=(data.items||[]).filter(annivNear).concat(annivItems(data.anniversaries)).sort((a,b)=>a.date<b.date?-1:1);
