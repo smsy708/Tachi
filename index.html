@@ -1476,7 +1476,7 @@ function renderLikesLead(){
 
 /* ===== 予定（schedule.json） ===== */
 /* ===== ハッシュタグ（hashtags.json） ===== */
-fetch("hashtags.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+fetch("hashtags.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const ul=document.getElementById("tag-list");
   const CP=()=>lang==="ja"?"コピー":u("copy");
   const rTags=()=>ul.innerHTML=(d.tags||[]).map(t=>{const tag=String(t.tag).replace(/^#/,"");
@@ -1607,15 +1607,15 @@ function renderSupport(d){
   const yt=d.youtube||[];document.getElementById("sup-yt-box").hidden=!yt.length;
   document.getElementById("sup-yt").innerHTML=yt.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}<span><b>${esc(tr(x.who))}</b><span class="n">${esc(x.name)} ↗</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></a></li>`).join("");
 }
-const supP=fetch("support.json").then(r=>r.ok?r.json():Promise.reject()).then(renderSupport).catch(()=>{document.getElementById("support").hidden=true});
+const supP=fetch("support.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(renderSupport).catch(()=>{document.getElementById("support").hidden=true});
 supP.finally(()=>
-fetch("schedule.json").then(r=>r.ok?r.json():Promise.reject()).then(renderSchedule).catch(()=>{
+fetch("schedule.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(renderSchedule).catch(()=>{
   document.getElementById("notice").hidden=true;
   document.getElementById("sched-up").innerHTML=`<li><span class="b" style="grid-column:1/-1;color:var(--mute)">${lang==="ja"?"予定を読み込めませんでした。":u("loadErr")}</span></li>`;
 }));
 
 /* ===== おすすめ（picks.json） ===== */
-fetch("picks.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+fetch("picks.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const go=(h,s)=>h?`<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${s?(lang==="ja"?`${esc(s)}で見る ↗`:lang==="ko"?`${esc(s)}에서 보기 ↗`:`Watch on ${esc(s)} ↗`):(lang==="ja"?"Amazonで見る ↗":u("amazon"))}</a>`:"";
   const dvd=d.dvd||[];
   const rPicks=()=>document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.img?`<div class="jk"><img src="${esc(x.img)}" alt="${esc(tr(x.title))}" loading="lazy"></div>`:""}${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(tr(x.title))}</b>${x.comment?`<p>${esc(tr(x.comment))}</p>`:""}${go(x.url,x.site)}</li>`).join("")
@@ -1624,7 +1624,7 @@ fetch("picks.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
 }).catch(()=>{document.getElementById("picks").hidden=true});
 
 /* ===== Xのハイライト（highlights.json）：新しい順。公開サイトではXの公式埋め込みに置き換わり、写真・動画もその場で見られる ===== */
-fetch("highlights.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+fetch("highlights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const posts=(d.posts||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.url>a.url?1:-1));
   if(!posts.length) return;
   const box=document.getElementById("hl-list");
@@ -1642,7 +1642,7 @@ fetch("highlights.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
 }).catch(()=>{});
 
 /* ===== 写真のスライドショー（photos.json）：ランダムな順番で、パソコンは3枚、スマホは1枚ずつ横に流れる ===== */
-fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+fetch("photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const ph=(d.photos||[]).slice(); if(!ph.length) return;
   /* 開くたびに順番をランダムに並べ替える */
   for(let i=ph.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ph[i],ph[j]]=[ph[j],ph[i]]}
@@ -1728,7 +1728,7 @@ fetch("photos.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
   sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.body.appendChild(sc)})();
 /* 中身の訳を読み込んで、日本語以外なら描き直す */
-fetch("i18n.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{CT={ko:d.ko||{},en:d.en||{}};if(lang!=="ja")RR.forEach(f=>{try{f()}catch(e){}})}).catch(()=>{});
+fetch("i18n.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{CT={ko:d.ko||{},en:d.en||{}};if(lang!=="ja")RR.forEach(f=>{try{f()}catch(e){}})}).catch(()=>{});
 /* 初期言語 */
 /* 選んだ言語がなければ、ブラウザの言語に合わせる（日本語・韓国語以外は英語） */
 const navLang=()=>{for(const x of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])){const l=String(x).toLowerCase().slice(0,2);if(l==="ja"||l==="ko"||l==="en")return l}return "en"};
