@@ -2,7 +2,8 @@
   "_使い方": "campaigns は応援企画（協賛募集など）。start と end（YYYY-MM-DD）を入れると、その期間はページの一番上にも出る。clubs はファンクラブ、chats はプライベートチャット。どれも1件ずつ足す。url は入会ページ。 price は料金（税込）。 clubs・chats の icon は名前の横に丸く出す画像（icons/ 内、正方形）。 youtube はメンバーのYouTubeチャンネル（name はチャンネル名、note はひとこと）。",
   "campaigns": [
     {
-      "title": "KARA 20周年 お祝い広告企画（KAMILIA有志）",
+      "who": "KAMILIA",
+   "title": "KARA 20周年 お祝い広告企画（KAMILIA有志）",
       "short": "KARA 20周年 お祝い広告企画",
       "url": "https://kara20th.com/",
       "start": "2026-11-01",

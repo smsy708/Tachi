@@ -636,7 +636,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 .sns-list a:hover{border-color:var(--peach)}
 .sns-list svg{width:14px;height:14px;flex:none}
 </style>
-<link rel="stylesheet" href="design.css?v=17">
+<link rel="stylesheet" href="design.css?v=18">
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
 <script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
@@ -681,7 +681,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 </nav>
 
 <aside class="notice" id="notice" aria-label="申し込み受付中のイベント"><div class="wrap" id="notice-body"><div class="item"><span class="tag quiet">INFO</span><span>予定を読み込んでいます</span></div></div></aside>
-<dialog class="ntp" id="ntp" aria-labelledby="ntp-t"><div class="in"><div class="hd"><h2 id="ntp-t" tabindex="-1">お知らせ</h2><button type="button" class="x" id="ntp-x" aria-label="閉じる">✕</button></div><ul id="ntp-list"></ul></div></dialog>
+<dialog class="ntp" id="ntp" aria-labelledby="ntp-t"><div class="in"><div class="hd"><h2 id="ntp-t" tabindex="-1">お知らせ</h2><button type="button" class="x" id="ntp-x" aria-label="閉じる">✕</button></div><ul id="ntp-list"></ul><button type="button" id="ntp-more" hidden></button></div></dialog>
 
 <div class="meteors" aria-hidden="true"><span class="meteor"></span><span class="meteor m2"></span><span class="meteor m3"></span></div>
 <header class="hero" id="top">
@@ -1531,7 +1531,17 @@ let SCHED=null;
 /* お知らせのポップアップ：演出が終わったら自動で開く（1日1回。最後に出した日を ntDay に残す）。そのあとは帯を押すと開く（#offer で来た人には自動で出さない） */
 const ntp=document.getElementById("ntp");let ntAuto=location.hash!=="#offer";
 try{if(localStorage.getItem("ntDay")===TODAY)ntAuto=false}catch(e){}
-function ntOpen(){if(ntp.open)return;const H=document.documentElement;H.style.setProperty("--sbw",innerWidth-H.clientWidth+"px");ntp.classList.remove("out");ntp.showModal?ntp.showModal():ntp.setAttribute("open","");H.classList.add("ntp-on");try{localStorage.setItem("ntDay",TODAY)}catch(e){}document.getElementById("ntp-t").focus({preventScroll:true});document.getElementById("ntp-list").scrollTop=0}
+function ntOpen(){if(ntp.open)return;const H=document.documentElement;H.style.setProperty("--sbw",innerWidth-H.clientWidth+"px");ntp.classList.remove("out");ntp.showModal?ntp.showModal():ntp.setAttribute("open","");H.classList.add("ntp-on");try{localStorage.setItem("ntDay",TODAY)}catch(e){}document.getElementById("ntp-t").focus({preventScroll:true});document.getElementById("ntp-list").scrollTop=0;ntMore()}
+/* 下に隠れているお知らせがあるときは、件数と名前を下端に出す。押すと下へ動く */
+function ntMore(){
+  const ul=document.getElementById("ntp-list"),b=document.getElementById("ntp-more"),end=ul.scrollTop+ul.clientHeight;
+  const hid=ul.scrollHeight-end<16?[]:[...ul.children].filter(l=>l.offsetTop-ul.offsetTop+l.offsetHeight>end-40);
+  b.hidden=!hid.length;if(!hid.length)return;
+  const n=hid.length,w=[...new Set(hid.map(l=>l.dataset.w))].join(lang==="en"?", ":"・");
+  b.innerHTML=`<span><i aria-hidden="true">↓</i>${lang==="ja"?`下にあと${n}件`:lang==="ko"?`아래에 ${n}건 더`:`${n} more below`}<b>${esc(w)}</b></span>`;
+}
+document.getElementById("ntp-list").addEventListener("scroll",ntMore,{passive:true});addEventListener("resize",()=>{if(ntp.open)ntMore()});
+document.getElementById("ntp-more").addEventListener("click",()=>{const ul=document.getElementById("ntp-list");ul.scrollBy({top:ul.clientHeight*.75,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 function ntClosed(){document.documentElement.classList.remove("ntp-on")}
 function ntClose(){if(!ntp.open||ntp.classList.contains("out"))return;ntp.classList.add("out");setTimeout(()=>{ntp.close?ntp.close():(ntp.removeAttribute("open"),ntClosed());ntp.classList.remove("out")},matchMedia("(prefers-reduced-motion: reduce)").matches?0:200)}
 ntp.addEventListener("close",ntClosed);
@@ -1567,20 +1577,20 @@ function renderSchedule(data){
   /* お知らせ1件＝カード1枚。種類ごとに色を変え（受付中 op／募集中 rc／開催決定 fx）、顔・名前・残り日数を大きく出す */
   const ntD=d=>{const w=J?"日月火水木金土":u("wd"),k=w[new Date(d+"T00:00:00").getDay()],m=d.slice(5).split("-").map(Number).join("/");return J?`${m}（${k}）`:lang==="ko"?`${m}(${k})`:`${m} (${k})`};
   const ntF=who=>{const L=String(who).split("・").map(n=>[n,((SUP&&SUP.sns||[]).find(x=>x.who===n)||{}).x]);
-    return `<span class="fc${L.length>1?" two":""}">${L.slice(0,2).map(([n,x])=>x?`<img src="icons/x/${encodeURIComponent(x.replace(/^_+/,""))}.jpg" alt="" width="48" height="48">`:`<em aria-hidden="true">${esc(tr(n))}</em>`).join("")}</span>`};
+    return `<span class="fc${L.length>1?" two":""}">${L.slice(0,2).map(([n,x])=>x||n==="KARA"?`<img src="icons/${n==="KARA"?"kara":"x/"+encodeURIComponent(x.replace(/^_+/,""))}.jpg" alt="" width="48" height="48">`:`<em aria-hidden="true">${n==="KAMILIA"?"KAMI<br>LIA":esc(tr(n))}</em>`).join("")}</span>`};
   const ntLeft=end=>end===TODAY?`<b class="td">${J?"今日まで":u("ntToday")}</b>`:(J?`あと${Math.ceil((new Date(end+"T23:59:59")-new Date())/DAY)}日`:u("left")(Math.ceil((new Date(end+"T23:59:59")-new Date())/DAY))).replace(/\d+/,"<b>$&</b>");
-  const ntRow=o=>`<li class="${o.k}">${ntF(o.who)}<p class="nw"><span class="tag">${o.tag}</span><strong>${esc(tr(o.who))}</strong></p><p class="big">${o.big}</p><p class="ti">${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(tr(o.t))}<i aria-hidden="true">&nbsp;↗</i></a>`:esc(tr(o.t))}</p><p class="mt">${o.m.filter(Boolean).map(([l,v])=>`<span>${l?`<i>${l}</i>`:""}${v}</span>`).join("")}</p></li>`;
+  const ntRow=o=>`<li class="${o.k}" data-w="${esc(tr(o.who))}">${ntF(o.who)}<p class="nw"><span class="tag">${o.tag}</span><strong>${esc(tr(o.who))}</strong></p><p class="big">${o.big}</p><p class="ti">${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(tr(o.t))}<i aria-hidden="true">&nbsp;↗</i></a>`:esc(tr(o.t))}</p><p class="mt">${o.m.filter(Boolean).map(([l,v])=>`<span>${l?`<i>${l}</i>`:""}${v}</span>`).join("")}</p></li>`;
   const DL=J?"締め切り":u("ntDl"),EV=J?"開催":u("ntEv");
   const ntN=i=>(i.who?tr(i.who)+" ":"")+tr(i.short||i.title);
-  const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow({k:"rc",tag:J?"募集中":u("recruit"),who:c.who||"KARA",big:c.end?ntLeft(c.end):"",url:c.url,t:c.title,m:[c.end&&[DL,ntD(c.end)]]})}));
+  const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow({k:"rc",tag:J?"募集中":u("recruit"),who:c.who||"KAMILIA",big:c.end?ntLeft(c.end):"",url:c.url,t:c.title,m:[c.end&&[DL,ntD(c.end)]]})}));
   /* 上の帯は1行だけ。中身はポップアップ（#ntp）に、締め切りが近い順で並べる。締め切りのないものは最後 */
   if(open.length||CAMPAIGNS.length||pins.length){
     rows.push(...open.map(i=>({end:i.apply.noEnd?"9999"+i.date:i.apply.end,n:ntN(i),h:ntRow({k:"op",tag:J?"受付中":u("open"),who:i.who||"KARA",big:i.apply.noEnd?`<b>${i.date.slice(5).split("-").map(Number).join("/")}</b>`:ntLeft(i.apply.end),url:i.url,t:i.title,m:[i.apply.noEnd?["",esc(tr(i.apply.label||""))]:[DL,ntD(i.apply.end)+(i.apply.label?" "+esc(tr(i.apply.label)):"")],[EV,ntD(i.date)]]})})),
       ...pins.map(i=>({end:"9999"+i.date,n:ntN(i),h:ntRow({k:"fx",tag:J?"開催決定":u("fixed"),who:i.who||"KARA",big:`<b>${i.date.slice(5).split("-").map(Number).join("/")}</b>`,url:i.url,t:i.title,m:[[EV,ntD(i.date)],["",esc(tr(i.pin))]]})})));
     rows.sort((a,b)=>a.end<b.end?-1:a.end>b.end?1:0);
     const near=rows[0].end<"9998"?rows[0].end.slice(5).split("-").map(Number).join("/"):"";
-    document.getElementById("ntp-list").innerHTML=rows.map(x=>x.h).join("");
-    document.getElementById("ntp-t").textContent=J?"お知らせ":u("ntT");
+    document.getElementById("ntp-list").innerHTML=rows.map(x=>x.h).join("");if(ntp.open)ntMore();
+    document.getElementById("ntp-t").textContent=J?`お知らせ ${rows.length}件`:u("ntN")(rows.length);
     document.getElementById("ntp-x").setAttribute("aria-label",J?"閉じる":u("close"));
     nb.innerHTML=`<button type="button" class="nt-btn" aria-haspopup="dialog"><span class="tag">${J?`お知らせ ${rows.length}件`:u("ntN")(rows.length)}</span>${near?`<span class="nr">${J?"締め切り：":u("ntNear")}<b>${near}</b></span>`:""}<span class="nm">${esc(rows[0].n)}</span><span class="op">${J?"開く":u("ntOpen")}</span></button>`;
     ntReady();
