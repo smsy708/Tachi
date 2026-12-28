@@ -1507,7 +1507,7 @@ function schedRow(it,past){
   const T=it._ann?(lang==="ja"?it.title:it._ann.n?u("ann")(tr(it._ann.t),it._ann.n):tr(it._ann.t)):tr(it.title);
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
-  const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
+  const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.noEnd?"":it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
   return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="b"><span class="hd"><span class="w">${esc(tr(it.who||""))}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span>${soonBadge(it,past)}${it.country?`<span class="cc ${it.country==="KR"?"kr":"jp"}">${esc(tr(it.country==="KR"?"韓国":"日本"))}</span>`:""}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
@@ -1546,8 +1546,8 @@ document.getElementById("sched-more").addEventListener("toggle",e=>{const sm=e.t
 RR.push(()=>{if(SCHED)renderSchedule(SCHED)});
 function renderSchedule(data){
   SCHED=data;const J=lang==="ja";
-  /* 受付が何回かに分かれる予定（applies）：終わっていない最初の受付を apply にする。全部終わったら最後の受付 */
-  for(const i of data.items||[])if(i.applies&&i.applies.length)i.apply=i.applies.find(p=>TODAY<=p.end)||i.applies[i.applies.length-1];
+  /* 受付が何回かに分かれる予定（applies）：終わっていない最初の受付を apply にする。全部終わったら最後の受付。end がない受付は開催日まで（締め切りは出さない）。pin は始まる前に出す一言 */
+  for(const i of data.items||[])if(i.applies&&i.applies.length){const L=i.applies.map(p=>p.end?p:{...p,end:i.date,noEnd:true});i.apply=L.find(p=>TODAY<=p.end)||L[L.length-1];if(i.apply.pin)i.pin=i.apply.pin}
   /* 噂情報：公式発表の前の話。日付が決まっていないので一覧とは別に出す */
   document.getElementById("sched-rumor").innerHTML=(data.rumors||[]).map(r=>`<p class="rumor"><span class="tag">${J?"噂":lang==="ko"?"소문":"RUMOR"}</span><span><span class="t">${esc(tr(r.text))}</span>${r.note?`<small>${esc(tr(r.note))}</small>`:""}</span></p>`).join("");
   const items=(data.items||[]).filter(annivNear).concat(annivItems(data.anniversaries)).sort((a,b)=>a.date<b.date?-1:1);
@@ -1575,7 +1575,7 @@ function renderSchedule(data){
   const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow({k:"rc",tag:J?"募集中":u("recruit"),who:c.who||"KARA",big:c.end?ntLeft(c.end):"",url:c.url,t:c.title,m:[c.end&&[DL,ntD(c.end)]]})}));
   /* 上の帯は1行だけ。中身はポップアップ（#ntp）に、締め切りが近い順で並べる。締め切りのないものは最後 */
   if(open.length||CAMPAIGNS.length||pins.length){
-    rows.push(...open.map(i=>({end:i.apply.end,n:ntN(i),h:ntRow({k:"op",tag:J?"受付中":u("open"),who:i.who||"KARA",big:ntLeft(i.apply.end),url:i.url,t:i.title,m:[[DL,ntD(i.apply.end)+(i.apply.label?" "+esc(tr(i.apply.label)):"")],[EV,ntD(i.date)]]})})),
+    rows.push(...open.map(i=>({end:i.apply.noEnd?"9999"+i.date:i.apply.end,n:ntN(i),h:ntRow({k:"op",tag:J?"受付中":u("open"),who:i.who||"KARA",big:i.apply.noEnd?`<b>${i.date.slice(5).split("-").map(Number).join("/")}</b>`:ntLeft(i.apply.end),url:i.url,t:i.title,m:[i.apply.noEnd?["",esc(tr(i.apply.label||""))]:[DL,ntD(i.apply.end)+(i.apply.label?" "+esc(tr(i.apply.label)):"")],[EV,ntD(i.date)]]})})),
       ...pins.map(i=>({end:"9999"+i.date,n:ntN(i),h:ntRow({k:"fx",tag:J?"開催決定":u("fixed"),who:i.who||"KARA",big:`<b>${i.date.slice(5).split("-").map(Number).join("/")}</b>`,url:i.url,t:i.title,m:[[EV,ntD(i.date)],["",esc(tr(i.pin))]]})})));
     rows.sort((a,b)=>a.end<b.end?-1:a.end>b.end?1:0);
     const near=rows[0].end<"9998"?rows[0].end.slice(5).split("-").map(Number).join("/"):"";
