@@ -1,4 +1,4 @@
-/* 開く時の演出（WebGL2・その場で描く3D）。1 銀河ワープ／2 思い出の星座／3 オーロラと光の海／4 ペンライトの海／5 20年の星図盤／6 水面に映る名前／7 光の糸／8 花びらの夜
+/* 開く時の演出（WebGL2・その場で描く3D）。1 銀河ワープ／2 思い出の星座／3 オーロラと光の海／4 ペンライトの海／5 20年の星図盤／6 水面に映る名前／7 光の糸／8 花びらの夜／9 花火の夜／10 ランタンの夜空／11 雨上がりの窓／12 文字の向こうの光
    使い方：OpFx.start({op, w, cv, mode, word, bday, onLit, done}) → 動かせない端末では false を返す（前の2D演出に切り替わる）
    写真は opening-photos.jpg（10列×4段・3:4の切り抜き40枚） */
 window.OpFx=(()=>{
@@ -163,6 +163,71 @@ const FBF=HEAD+`in vec2 v;out vec4 o;uniform int mode;
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 u=(v-.5)*V/min(V.x,V.y);vec3 c=mix(vec3(.004,.006,.016),vec3(.012,.018,.046),v.y);float n=0.,am=.5;vec2 z=u*1.5+t*.04+2.*ns(u*1.1+3.);for(int i=0;i<5;i++){n+=am*ns(z);z=mat2(1.6,1.2,-1.2,1.6)*z+3.1;am*=.5;}vec3 k=mode==5?vec3(.10,.14,.42):mode==7?vec3(.20,.09,.20):vec3(.30,.12,.16);c+=k*smoothstep(.30,.95,n)*sm(0.,2.,t)*.55;c+=(mode==5?vec3(.55,.34,.34):vec3(1.,.45,.36))*exp(-dot(u*vec2(.75,1.3),u*vec2(.75,1.3))*5.)*.16*sm(1.8,3.6,t);o=vec4(c,1.);}`;
+/* 9 花火の夜 */
+const HNV=CAPV+`vec3 shc(float i,out float tb,out float rb){float a=fract(sin(i*12.9898+4.1)*43758.5),b=fract(sin(i*78.233+1.7)*43758.5),c=fract(sin(i*39.42+8.3)*43758.5);tb=.55+i*.27+.10*a;rb=min(V.x,V.y)*(.34+.20*b);if(i<.5)rb=min(V.x,V.y)*.56;
+ float sd=mod(i,2.)<.5?-1.:1.;return i<.5?vec3(0.,V.y*.17,-D*.10):vec3(sd*V.x*(.12+.24*a),V.y*(.03+.29*c),-D*(.05+.45*b));}
+vec3 P(float x,out float age,out float up,out float b){float tb,rb;vec3 c=shc(T.z,tb,rb);age=x-tb;float h=s.y*2.-1.,k=sqrt(1.-h*h),a=s.x*6.2832;vec3 d=vec3(cos(a)*k,h,sin(a)*k);float g=max(age,0.);
+ vec3 p=c+d*rb*(1.-exp(-2.7*g))*(.86+.16*s.z);p.y-=V.y*.050*g*g;up=clamp((age+.62)/.62,0.,1.);if(age<0.)p=vec3(c.x+sin(up*9.+T.z)*2.,mix(-V.y*.60,c.y,1.-pow(1.-up,2.2)),c.z);
+ b=0.;if(T.w>.5){b=eio((x-1.75-.75*s.w)/1.25);p=mix(p,vec3(T.xy,0.)+vec3(sin(x*1.7+s.x*40.),cos(x*1.4+s.y*40.),0.)*.6,b)+vec3(cos(s.x*20.+b*4.),sin(s.y*20.+b*4.),0.)*sin(b*PI)*V.y*.05;}return p;}
+void main(){float g,u,b,g2,u2,b2;vec3 p=P(t,g,u,b),q0=P(t-(g<0.?.09:.045),g2,u2,b2);if(g>=0.&&g2<0.)q0=p;vec4 A=prj(p,C,R),B=prj(q0,C,R);bool lead=fract(s.w*91.7)<.012;
+ if(A.w<D*.1||B.w<D*.1||(g<0.&&(!lead||u<=0.))){gl_Position=vec4(2.,2.,2.,1.);return;}
+ float per=clamp(D/A.w,.3,2.);cap(sc(B),sc(A),(g<0.?1.1:mix(.62+.75*s.w*s.w,.72,b))*per);
+ float i=mod(T.z,4.);vec3 k=i<.5?vec3(1.,.60,.46):i<1.5?vec3(.48,.64,1.):i<2.5?vec3(1.,.80,.52):vec3(1.,.50,.66);k=mix(k,vec3(1.,.93,.86),max(exp(-max(g,0.)*4.5),.12));k=mix(k,vec3(1.,.80,.72),b);
+ float tw=.55+.45*sin(t*(9.+8.*s.z)+s.x*70.);float f=g<0.?.9*u:exp(-g*(T.w>.5?.75:1.45))*mix(1.,tw,sm(.5,1.4,g))*1.05;float I=mix(f,.42+.14*tw,b);
+ col=vec4(k*I*(1.+1.6*exp(-max(g,0.)*9.)*step(0.,g))*(T.w>.5?1.-.6*sm(lit,lit+.8,t):1.)/(1.+len*.035),1.);}`;
+const HNB=HEAD+`in vec2 v;out vec4 o;void main(){vec2 p=(v-.5)*V;vec3 c=mix(vec3(.016,.016,.045),vec3(.004,.006,.018),smoothstep(0.,.8,v.y));
+ for(int i=0;i<8;i++){float f=float(i),a=fract(sin(f*12.9898+4.1)*43758.5),b=fract(sin(f*78.233+1.7)*43758.5),h=fract(sin(f*39.42+8.3)*43758.5),tb=.55+f*.27+.10*a,g=t-tb;if(g<0.)continue;float sd=mod(f,2.)<.5?-1.:1.;vec2 q=i==0?vec2(0.,V.y*.17):vec2(sd*V.x*(.12+.24*a),V.y*(.03+.29*h));float d=length(p-q)/min(V.x,V.y);float m=mod(f,4.);vec3 k=m<.5?vec3(1.,.55,.42):m<1.5?vec3(.40,.55,1.):m<2.5?vec3(1.,.72,.45):vec3(1.,.42,.58);
+  c+=k*exp(-g*2.1)*sm(0.,.06,g)*(exp(-d*4.2)*.16+.030*smoothstep(.55,0.,v.y));}
+ c+=vec3(1.,.50,.40)*exp(-dot(p,p)/(V.x*V.x*.09))*.10*sm(2.4,3.6,t);
+ float X=p.x/min(V.x,V.y)*9.,ix=floor(X),hh=fract(sin(ix*91.7)*4375.5);float sk=.035+.045*hh+.012*step(.5,fract(sin(ix*17.3)*917.1));if(v.y<sk){vec2 w=vec2(fract(X)*5.,v.y*V.y/7.);vec2 iw=floor(w),fw=fract(w);float on=step(.74,fract(sin(dot(iw+ix*7.,vec2(12.98,78.2)))*43758.5))*step(.25,fw.x)*step(fw.x,.75)*step(.3,fw.y)*step(fw.y,.75);c=c*.22+vec3(1.,.74,.52)*on*.30*sm(0.,.8,t);}o=vec4(c,1.);}`;
+/* 10 ランタンの夜空 */
+const LTV=HEAD+`layout(location=0) in vec2 q;layout(location=1) in vec4 s;layout(location=2) in vec4 T;out vec2 e;out float al,fl,sf;
+void main(){float z=mix(D*.42,-D*3.4,pow(T.x,.62)),w=D-z,sc=w/D;vec3 p;p.x=(s.x-.5)*V.x*1.25*sc+sin(t*(.5+.4*s.z)+s.w*30.)*V.x*.02;float sp=V.y*(.13+.07*s.z);p.y=-V.y*.62*sc-V.y*.06+(s.y*1.15*sc)*V.y+sp*(t-2.1);p.z=z;
+ float S=min(V.x,V.y)*(.050+.018*s.w)*(V.x>V.y?.85:1.12),r=.10*sin(t*(1.1+.5*s.x)+s.y*20.);vec2 k=q*vec2(1.15,1.35)*S;k=mat2(cos(r),sin(r),-sin(r),cos(r))*k;gl_Position=prj(p+vec3(k,0.),C,R);e=q*vec2(1.15,1.35);float per=D/w;
+ fl=.90+.10*sin(t*(7.+4.*s.z)+s.w*50.);sf=.03+.10*smoothstep(1.25,1.7,per)+.05*smoothstep(.5,.25,per);vec4 c0=prj(p,C,R);vec2 n=c0.xy/c0.w;float mid=exp(-pow(n.y*V.y/(V.y*.17),2.))*smoothstep(.75,.45,abs(n.x));
+ al=sm(.05+.5*T.x,.9+.6*T.x,t)*mix(.42,1.,smoothstep(.22,.9,per))*(1.-.90*mid*sm(1.7,3.1,t))*(1.-.30*sm(3.4,4.4,t));if(w<D*.3)gl_Position=vec4(2.,2.,2.,1.);}`;
+const LTF=`#version 300 es
+precision highp float;in vec2 e;in float al,fl,sf;out vec4 o;void main(){float y=e.y;float hw=mix(.50,.74,smoothstep(-.95,.35,y));hw*=1.-.30*smoothstep(.55,.98,y);vec2 d=vec2(abs(e.x)-hw,abs(y)-.92);float ds=max(d.x,d.y)+.10*smoothstep(-.14,0.,d.x)*smoothstep(-.14,0.,d.y);float m=1.-smoothstep(-sf,sf,ds);
+ float x=e.x/hw;float g=exp(-pow((y+.62)*1.05,2.))*(1.-.35*x*x);vec3 c=mix(vec3(.62,.17,.09),vec3(1.,.56,.27),clamp(g*1.25,0.,1.));c=mix(c,vec3(1.,.86,.62),exp(-dot(vec2(e.x*2.1,y+.70),vec2(e.x*2.1,y+.70))*5.5));c*=.86+.14*smoothstep(.0,.14,abs(fract(x*1.5+.5)-.5));
+ float ha=exp(-max(ds,0.)*5.5)*(1.-smoothstep(.0,.22,ds))*.10;o=vec4((c*m*.86+vec3(1.,.50,.26)*ha)*fl,m)*al;}`;
+const LDV=CAPV+`vec3 P(float x){float z0=-D*(.4+2.6*s.z),w=(D-z0)/D;vec3 a=vec3((s.x-.5)*V.x*1.3*w,(-.60+s.y*.75)*V.y*w+V.y*.15*x,z0);a.x+=sin(x*.9+s.w*30.)*8.;float b=eio((x-1.45-.95*s.w)/1.5);vec3 g=vec3(T.xy+vec2(sin(x*1.5+s.x*40.),cos(x*1.2+s.y*40.))*.6,0.);return mix(a,g,b)+vec3(sin(s.x*25.+b*4.)*.6,.6,0.)*sin(b*PI)*V.y*.07;}
+void main(){vec4 A=prj(P(t),C,R),B=prj(P(t-.03),C,R);float b=eio((t-1.45-.95*s.w)/1.5);cap(sc(B),sc(A),mix(.65+.5*s.y,.74,b));float tw=.7+.3*sin(t*(3.+3.*s.z)+s.x*60.);vec3 c=mix(vec3(1.,.52,.26),vec3(1.,.80,.66),b*.85+.15*s.y);col=vec4(c*mix(.30*sm(.2,1.4,t),.52,b)*tw*(1.-.6*sm(lit,lit+.8,t)),1.);}`;
+const LTB=HEAD+`in vec2 v;out vec4 o;float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hs(vec2(i,3.)),hs(vec2(i+1.,3.)),f);}
+void main(){float x=(v.x-.5)*V.x/min(V.x,V.y),y=v.y;vec3 c=mix(vec3(.105,.045,.075),vec3(.022,.024,.075),smoothstep(.02,.42,y));c=mix(c,vec3(.005,.007,.026),smoothstep(.30,1.,y));c+=vec3(1.,.42,.22)*exp(-pow((y-.10)*7.,2.))*.12*sm(0.,1.6,t);c+=vec3(1.,.50,.34)*exp(-(x*x*3.+pow((y-.5)*V.y/min(V.x,V.y),2.)*9.))*.10*sm(2.,3.5,t);
+ float h1=.120+.075*n1(x*2.3+4.)+.022*n1(x*8.),h2=.055+.060*n1(x*3.1+19.)+.014*n1(x*13.);c=mix(c,vec3(.030,.020,.045),smoothstep(.004,-.004,y-h1));c=mix(c,vec3(.010,.008,.020),smoothstep(.003,-.003,y-h2));o=vec4(c,1.);}`;
+/* 11 雨上がりの窓：くもったガラスを指でなぞる */
+const WNF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D mk;uniform vec2 ts;uniform float fs;
+float h1(float n){return fract(sin(n*127.1)*43758.5453);}float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float M(vec2 p,float l){vec2 a=vec2(p.x/ts.x+.5,.5-p.y/ts.y);vec2 e=step(vec2(0.),a)*step(a,vec2(1.));return textureLod(mk,clamp(a,0.,1.),l).a*e.x*e.y;}
+vec3 city(vec2 p,float sf){vec3 c=mix(vec3(.050,.032,.062),vec3(.010,.014,.042),smoothstep(-.35,.45,p.y));float mn=min(V.x,V.y)/V.y;for(int k=0;k<3;k++){float fk=float(k),g=mn*(.30-.075*fk);vec2 q=p/g+vec2(fk*7.3+t*.035*(1.+fk*.5),fk*3.1),i0=floor(q);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 i=i0+vec2(float(x),float(y));float h=hs(i+fk*11.);if(h<.42)continue;vec2 o_=vec2(hs(i+3.1),hs(i+7.7));float d=length(q-i-.15-.7*o_),r=.24+.20*hs(i+5.3);float yy=(i.y+.5-fk*3.1)*g;float a=smoothstep(.44,-.10,yy)*(.55+.45*sin(t*(.6+h)+h*70.));float m=smoothstep(r+sf,r-sf,d)*(.72+.28*smoothstep(r*.5,r,d));float w=hs(i+9.9);c+=(w<.42?vec3(1.,.55,.36):w<.62?vec3(1.,.78,.52):w<.80?vec3(.42,.58,1.):vec3(1.,.40,.50))*m*a*.40;}}return c;}
+void main(){vec2 p=(v-.5)*V*(1.-.3*ex*ex);float px=1./V.y;vec2 u=p*px;float in_=sm(0.,.9,t);
+ float hd=(t-1.05)/2.15;hd=hd*1.10;vec2 a=vec2(p.x/ts.x+.5,.5-p.y/ts.y);float wob=.030*sin(a.y*7.+floor(a.x*4.)*2.);float rv=sm(-.005,.045,hd-a.x-wob);float m=M(p,1.)*rv;
+ float cl_=0.,rim=0.;vec2 nr=vec2(0.);
+ /* 文字の下から垂れるしずく */
+ for(int i=0;i<9;i++){float f=float(i),x0=(h1(f+3.)-.5)*ts.x*.86;float st=1.35+2.15*(x0/ts.x+.5)+.25*h1(f+8.);float g=max(0.,t-st);if(g<=0.)continue;float L=fs*(.25+1.1*h1(f+5.))*(1.-exp(-g*(.55+.5*h1(f+9.))));float y0=-fs*.26;if(M(vec2(x0,-fs*.22),2.)<.25)continue;float X=x0+sin((p.y-y0)*.05+f)*1.4;float wd=max(1.7,fs*.020);float dx=abs(p.x-X);float tr=smoothstep(wd,wd*.4,dx)*step(p.y,y0+4.)*step(y0-L,p.y);vec2 dq=vec2(p.x-X,(p.y-(y0-L))*.80);float hdp=smoothstep(wd*2.2,wd*1.5,length(dq));cl_=max(cl_,max(tr*.95,hdp));nr+=dq/(wd*2.2)*hdp;rim=max(rim,hdp*smoothstep(.4,1.,(dq.y-dq.x*.6)/(wd*2.))); }
+ /* ガラスの水滴 */
+ for(int k=0;k<2;k++){float g=k==0?46.:21.;vec2 q=p/g+float(k)*31.,i=floor(q);float h=hs(i+2.);if(h>(k==0?.80:.70)){vec2 f=fract(q)-.5-(vec2(hs(i+1.3),hs(i+4.4))-.5)*.5;f.y*=.86;float r=.10+.15*hs(i+6.6),d=length(f);float dm=smoothstep(r,r-.05,d)*(1.-m);cl_=max(cl_,dm);nr+=f/r*dm;rim=max(rim,dm*smoothstep(.35,.95,(f.y-f.x*.6)/r));}}
+ float clr=clamp(max(m,cl_),0.,1.);
+ vec3 fogc=city(u,.26)*.74+vec3(.040,.044,.072)*(.70+.60*ns(p/120.))+vec3(.012)*ns(p/2.3);
+ vec3 sh=city(u-nr*.16+vec2(0.,.0),.035)*1.35;vec3 c=mix(fogc,sh,clr);c+=vec3(1.,.90,.84)*rim*.42+vec3(1.,.70,.56)*cl_*(1.-m)*.05;
+ float ed=clamp(M(p+vec2(0.,1.6),1.)-M(p-vec2(0.,1.6),1.),-1.,1.)*rv;c+=vec3(1.,.88,.80)*max(ed,0.)*.30-vec3(.05)*max(-ed,0.);
+ float gw=sm(1.6,3.7,t);c+=vec3(1.,.76,.65)*m*(.34+.66*gw)*(1.-.75*sm(lit,lit+.8,t));c+=vec3(1.,.80,.70)*M(p,1.)*exp(-pow((hd-a.x-wob-.02)*24.,2.))*.9*step(.01,hd)*step(hd,1.12);
+ c*=1.-.22*exp(-pow(p.y/(fs*1.1),2.))*(1.-m)*gw;o=vec4(c*in_,1.);}`;
+/* 12 文字の向こうの光：光が後ろを横切り、虹色の筋がこぼれる */
+const RYF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D mk,ol;uniform vec2 ts;uniform float fs;
+float hs(vec2 p){p=fract(p*vec2(443.9,441.4));p+=dot(p,p.yx+19.2);return fract((p.x+p.y)*p.x);}
+float M(vec2 p,float l){vec2 a=vec2(p.x/ts.x+.5,.5-p.y/ts.y);vec2 e=step(vec2(0.),a)*step(a,vec2(1.));return textureLod(mk,clamp(a,0.,1.),l).a*e.x*e.y;}
+void main(){vec2 p=(v-.5)*V*(1.-.3*ex*ex);float mn=min(V.x,V.y);float k=sm(.25,3.35,t);vec2 L=vec2(mix(-.62,.0,k)*V.x*(1.+.0*t),V.y*(.16*sin(k*PI)+.012*sin(t*1.1)));L.x+=ts.x*.10*sin(max(0.,t-2.6)*.8)*sm(2.6,3.6,t);
+ vec3 c=mix(vec3(.010,.010,.024),vec3(.004,.005,.015),v.y);float r=length(p-L)/mn;float on=sm(.10,1.1,t);
+ float edge=sm(.7,1.9,t);vec3 ray=vec3(0.);float j=hs(v*917.+fract(t));const int N=22;for(int i=0;i<N;i++){float f=(float(i)+j)/float(N);float w=pow(1.-f,1.4);vec3 d=vec3(.80,.72,.64)*f;ray+=w*vec3(M(L+(p-L)*(1.-d.r),1.5),M(L+(p-L)*(1.-d.g),1.5),M(L+(p-L)*(1.-d.b),1.5));}
+ ray/=float(N)*.42;float fall=exp(-r*.55);vec2 dl=normalize(p-L+1e-3);float an=atan(dl.y,dl.x);float st=.78+.22*sin(an*23.+t*.6)*sin(an*41.-t*.45);
+ c+=ray*fall*st*edge*vec3(1.,.74,.90)*1.55*(1.-.55*sm(3.2,4.3,t));
+ float m=M(p,0.);vec2 g=vec2(M(p+vec2(1.2,0.),1.)-M(p-vec2(1.2,0.),1.),M(p+vec2(0.,1.2),1.)-M(p-vec2(0.,1.2),1.));float fc=max(0.,dot(-g,normalize(L-p+1e-3)));
+ float core=exp(-r*r*2600.)*1.2+exp(-r*19.)*.36+exp(-r*4.2)*.12;core+=exp(-abs(p.y-L.y)/mn*150.)*exp(-abs(p.x-L.x)/mn*3.6)*.32;float dm=1.-.80*sm(2.7,3.7,t);c+=vec3(1.,.80,.70)*core*on*dm*(1.-m*.75);
+ float lt=exp(-abs(p.x-L.x)/(ts.x*.30));vec3 rb=.5+.5*cos(6.2832*(p.x/ts.x*.9+p.y/ts.y*.5-t*.12+vec3(0.,.33,.67)));vec3 body=mix(vec3(1.,.80,.71),rb,.34*(1.-sm(3.,3.8,t)));
+ c+=(body*m*(.10+.55*lt+.75*sm(2.5,3.6,t))+mix(vec3(1.,.86,.78),rb,.5)*fc*1.1*lt)*on*edge*(1.-.72*sm(lit,lit+.8,t));
+ o=vec4(c,1.);}`;
 /* 各演出の組み立て。k は start() の中の道具一式 */
 const SCN={
  4:k=>{const p=k.mkp(PLV,CAPF),b=k.mkp(FV,PLB),w=k.mkp(FV,WDF),n=k.small?2600:5200,a=new Float32Array(n*4),T=new Float32Array(n*4);for(let i=0;i<n;i++){for(let j=0;j<4;j++)a[i*4+j]=k.rnd();a[i*4+1]=Math.pow(a[i*4+1],.8);T.set([k.rnd(),0,0,k.rnd()<.36?1:0],i*4)}const v=k.vao(a,T);
@@ -187,7 +252,13 @@ const SCN={
  7:k=>{const p=k.mkp(THV,THF),st=k.stars(),n1=k.small?74:112,n2=k.small?22:40,sg=k.small?90:130,a=[],T=[];for(let i=0;i<n1+n2;i++){const b=i>=n1?1:0,w=b?(i-n1+.5)/n2*2-1:(i+.5)/n1*2-1,r=k.rnd();for(let j=0;j<sg;j++){a.push(w,b,r,0);T.push(j/sg,0,0,0)}}const v=k.vao(new Float32Array(a),new Float32Array(T));
   return{bg:k.mkp(FV,FBF),draw(t){k.add();st(t,.8);k.use(p);k.bt(0,k.mk());const g=k.g;g.uniform1i(p.u.mk,0);g.uniform1f(p.u.sg,sg);g.uniform2f(p.u.ts,k.tw,k.th);g.bindVertexArray(v);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,(n1+n2)*sg)}}},
  8:k=>{const p=k.mkp(HPV,HPF),st=k.stars(),n=k.small?680:1050,m=k.small?90:160,a=new Float32Array(n*4),T=new Float32Array(n*4);for(let i=0;i<n;i++){for(let j=0;j<4;j++)a[i*4+j]=k.rnd();const q=k.at();T.set([q[0],q[1],0,i>=m?Math.max(1.6,k.fs*.036):0],i*4)}const v=k.vao(a,T);
-  return{bg:k.mkp(FV,FBF),draw(t){const g=k.g;k.add();st(t,.8);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);k.inst(p,v,n)}}}
+  return{bg:k.mkp(FV,FBF),draw(t){const g=k.g;k.add();st(t,.8);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);k.inst(p,v,n)}}},
+ 9:k=>{const p=k.mkp(HNV,CAPF),st=k.stars(),n=k.small?5200:9500,a=new Float32Array(n*4),T=new Float32Array(n*4);for(let i=0;i<n;i++){for(let j=0;j<4;j++)a[i*4+j]=k.rnd();const q=k.at(),on=k.rnd()<.40;T.set([q[0],q[1],on?k.rnd()*5|0:k.rnd()*8|0,on?1:0],i*4)}const v=k.vao(a,T);
+  return{bg:k.mkp(FV,HNB),draw(t){k.add();st(t,.55);k.inst(p,v,n)}}},
+ 10:k=>{const p=k.mkp(LTV,LTF),d=k.mkp(LDV,CAPF),st=k.stars(),n=k.small?95:150,m=k.small?2100:3600,A=new Float32Array(n*4),B=new Float32Array(n*4);for(let i=0;i<n;i++){for(let j=0;j<4;j++)A[i*4+j]=k.rnd();B[i*4]=1-(i+.5)/n}/* 奥から順に描く */const v=k.vao(A,B),a=new Float32Array(m*4),T=new Float32Array(m*4);for(let i=0;i<m;i++){for(let j=0;j<4;j++)a[i*4+j]=k.rnd();const q=k.at();T.set([q[0],q[1],0,1],i*4)}const u=k.vao(a,T);
+  return{bg:k.mkp(FV,LTB),draw(t){const g=k.g;k.add();st(t,.55);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);k.inst(p,v,n);k.add();k.inst(d,u,m)}}},
+ 11:k=>{const p=k.mkp(FV,WNF);return{bg:null,draw(){k.g.disable(k.g.BLEND);k.word(p)}}},
+ 12:k=>{const p=k.mkp(FV,RYF);return{bg:null,draw(){k.g.disable(k.g.BLEND);k.word(p)}}}
 };
 const sio=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)};
 /* カメラ：最後は必ず正面（文字がHTMLの文字とぴったり重なる） */
@@ -197,6 +268,8 @@ function cam(m,t,D,V,ex){let r,c=[0,0,0];
  else if(m===4){const k=1-eio((t-.6)/2.7);r=RX(-.035*k);c[1]=-V[1]*.05*k;c[2]=D*.10*k}
  else if(m===7){const k=1-eio((t-1.8)/1.6);r=mul(RX(.10*k),RY(.16*k*Math.sin(t*.6+.6)))}
  else if(m===8){const k=1-eio((t-1.8)/1.6);r=RY(.10*k*Math.sin(t*.7));c[2]=-D*.06*sm(.4,2.8,t)*k}
+ else if(m===9){const k=1-eio((t-1.8)/1.6);r=RX(-.03*k);c[1]=-V[1]*.03*k;c[2]=D*.07*k}
+ else if(m===10){const k=1-eio((t-1.6)/1.8);r=mul(RX(-.05*k),RY(.05*k*Math.sin(t*.6)));c[1]=-V[1]*.05*k}
  else if(m>3)r=RX(0);
  else{const k=1-eio((t-1.7)/1.7);r=mul(RX(.06*k),RY(.08*k*Math.sin(t*.9+.5)));c[1]=-V[1]*.20*k;c[2]=-D*.9*Math.max(0,1-t/3.2)*k*.35}
  c[2]-=0;c[2]+=-D*(ex>0?ex*ex*.30:0);return{r,c}}

@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#06080f">
-<link rel="preload" as="script" href="opening.js?v=5" fetchpriority="high">
+<link rel="preload" as="script" href="opening.js?v=6" fetchpriority="high">
 <script>/* 初めての人：思い出の星座の写真を先に読む */try{if(!localStorage.getItem("opSeen"))window.__opPic=fetch("opening-photos.webp?v=1",{priority:"high"}).then(r=>r.blob()).catch(()=>null)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1969,7 +1969,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
   };
   rAn();new MutationObserver(rAn).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  /* オープニング：8つのうち1つを流す（記念日は1〜3。?op=1〜8 で指定、?op2d で前の2D演出） */
+  /* オープニング：12のうち1つを流す（記念日は1〜3。?op=1〜12 で指定、?op2d で前の2D演出） */
   const op=document.getElementById("op");
   if(op){
     const w=op.querySelector(".w"), cv=op.querySelector("canvas");
@@ -1980,13 +1980,13 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     const SP=window.__SPD, spWord=SP&&(SP.find(x=>x.word)||{}).word;
     if(SP){w.textContent=spWord||"KARA";const sb=document.createElement("div");sb.className="sub";sb.innerHTML=SP.map(x=>x.sub).join("<br>");op.appendChild(sb)}
     /* 3Dの演出（opening.js）。使えない端末・読み込みが遅いときは、下の2Dの演出にする */
-    const MODES=SP?[1,2,3]:[1,2,3,4,5,6,7,8], wm=parseInt((location.search.match(/[?&]op=(\d)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
+    const MODES=SP?[1,2,3]:[1,2,3,4,5,6,7,8,9,10,11,12], wm=parseInt((location.search.match(/[?&]op=(\d+)/)||[])[1],10), old=/[?&]op2d/.test(location.search);
     /* 初めての人には必ず「2 思い出の星座」。2回目からは前回と同じものを外して選ぶ（全体では 2 が約3割、残りは同じ割合） */
     let last=0;try{last=+localStorage.getItem("opLast")||0}catch(e){}
     let first=false;try{first=!localStorage.getItem("opSeen")}catch(e){}
     const rest=MODES.filter(m=>m!==2&&m!==last);
     let mode=MODES.includes(wm)?wm:first||last!==2&&Math.random()<(SP?.6:.43)?2:rest[Math.floor(Math.random()*rest.length)], photos=null;
-    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=5";e.onload=e.onerror=r;document.head.appendChild(e)});
+    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=6";e.onload=e.onerror=r;document.head.appendChild(e)});
     const pic=mode===2&&!old?(window.__opPic||fetch("opening-photos.webp?v=1").then(r=>r.blob())).then(b=>createImageBitmap(b)).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
     const build=()=>{
       if(fin)return;
