@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#06080f">
-<link rel="preload" as="script" href="opening.js?v=4" fetchpriority="high">
+<link rel="preload" as="script" href="opening.js?v=5" fetchpriority="high">
 <script>/* 初めての人：思い出の星座の写真を先に読む */try{if(!localStorage.getItem("opSeen"))window.__opPic=fetch("opening-photos.webp?v=1",{priority:"high"}).then(r=>r.blob()).catch(()=>null)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -580,7 +580,12 @@ nav.top .more{margin-left:0}
 #op.cf canvas{opacity:0}
 /* 演出の間は裏のページを描かない（重くなるため） */
 html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!important}
-#op.fx{transition:opacity .6s ease .28s}
+#op.fx{transition:opacity .62s ease .12s}
+#op.fx .w{transition:opacity .8s ease;will-change:transform}
+/* そろった文字の上を光が一度通る */
+#op.fx .w::after{content:attr(data-w);position:absolute;inset:0;white-space:nowrap;text-shadow:none;color:transparent;background:linear-gradient(105deg,transparent 38%,#ffb49a 50%,transparent 62%) 130% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+#op.fx.wl .w::after{animation:opsw 1.15s cubic-bezier(.4,.1,.5,1) both}
+@keyframes opsw{from{background-position:130% 0}to{background-position:-30% 0}}
 #op.fx .sub{text-shadow:0 0 12px #06080f,0 0 4px #06080f}
 .spark{position:fixed;z-index:60;pointer-events:none;color:var(--peach);font-size:11px;line-height:1;margin:-6px 0 0 -5px;animation:spk .7s ease-out forwards}
 @keyframes spk{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4) rotate(90deg)}}
@@ -1981,7 +1986,7 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     let first=false;try{first=!localStorage.getItem("opSeen")}catch(e){}
     const rest=MODES.filter(m=>m!==2&&m!==last);
     let mode=MODES.includes(wm)?wm:first||last!==2&&Math.random()<(SP?.6:.43)?2:rest[Math.floor(Math.random()*rest.length)], photos=null;
-    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=4";e.onload=e.onerror=r;document.head.appendChild(e)});
+    const js=old?Promise.resolve():new Promise(r=>{const e=document.createElement("script");e.src="opening.js?v=5";e.onload=e.onerror=r;document.head.appendChild(e)});
     const pic=mode===2&&!old?(window.__opPic||fetch("opening-photos.webp?v=1").then(r=>r.blob())).then(b=>createImageBitmap(b)).then(b=>{photos=b}).catch(()=>{}):Promise.resolve();
     const build=()=>{
       if(fin)return;
@@ -1989,8 +1994,8 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
       { let fz=parseFloat(getComputedStyle(w).fontSize); while(w.scrollWidth>innerWidth*.9&&fz>24){fz-=4;w.style.fontSize=fz+"px"} }
       if(window.OpFx&&OpFx.supported()){
         if(mode===2&&!photos)mode=last===1?3:1;
-        op.classList.add("fx");
-        try{fx=OpFx.start({op,w,cv,mode,word:WORD,bday:!!SP,photos,onLit:()=>{op.classList.add("wl");setTimeout(show0,SP?1900:700)},done,isDone:()=>fin})||null}catch(e){fx=null}
+        op.classList.add("fx");w.dataset.w=WORD;
+        try{fx=OpFx.start({op,w,cv,mode,word:WORD,bday:!!SP,photos,onLit:()=>{op.classList.add("wl");setTimeout(show0,SP?1700:350)},done,isDone:()=>fin})||null}catch(e){fx=null}
         if(fx){try{localStorage.setItem("opLast",mode);if(mode===2)localStorage.setItem("opSeen","1")}catch(e){}return}
         op.classList.remove("fx");
         if(!cv.getContext("2d")){done();return}

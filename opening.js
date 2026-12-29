@@ -207,7 +207,7 @@ function start(o){
  const mkp=(vs,fs)=>{const p=g.createProgram();for(const[k,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h));g.attachShader(p,h)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));const u={},n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=g.getActiveUniform(p,i);u[a.name]=g.getUniformLocation(p,a.name)}return{p,u}};
  let A;try{A={bl:mkp(FV,BLF),co:mkp(FV,COF)};if(mode<4){A.p=mkp(PVS,PFS);A.bg=mkp(FV,BGF)}if(mode===2){A.c=mkp(CVS,CFS);A.l=mkp(LVS,LFS)}}catch(e){console.warn(e);return false}
  const W=innerWidth,H=innerHeight,small=Math.min(W,H)<600,dpr0=Math.min(small?2:1.5,devicePixelRatio||1)*(o.scale||1),dpr=o.manual?dpr0:Math.min(dpr0,Math.sqrt((small?1.1e6:1.7e6)/(W*H)));let BW,BH;
- const D=Math.max(W,H)*.85,V=[W,H],LIT=mode===3?3.75:3.75,END=o.bday?6.6:5.0;
+ const D=Math.max(W,H)*.85,V=[W,H],LIT=mode===3?3.75:3.75,END=o.bday?6.3:4.5;
  /* 文字の形（HTMLの文字と同じ位置・同じ書体） */
  const cs=getComputedStyle(w),fs=parseFloat(cs.fontSize),font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`,Q=2,tc=document.createElement("canvas"),x=tc.getContext("2d",{willReadFrequently:true});x.font=font;
  const tw=Math.ceil(x.measureText(o.word).width)+20,th=Math.ceil(fs*1.5);tc.width=tw*Q;tc.height=th*Q;x.scale(Q,Q);x.font=font;x.textAlign="center";x.textBaseline="alphabetic";const mt=x.measureText(o.word),asc=mt.fontBoundingBoxAscent??fs*.88,desc=mt.fontBoundingBoxDescent??fs*.12;x.fillStyle="#fff";x.fillText(o.word,tw/2,th/2+(asc-desc)/2);
@@ -237,7 +237,7 @@ function start(o){
    word(p){k.use(p);bt(0,mt_);bt(1,ot);g.uniform1i(p.u.mk,0);if(p.u.ol)g.uniform1i(p.u.ol,1);if(p.u.fs)g.uniform1f(p.u.fs,fs);g.uniform2f(p.u.ts,tw,th);g.bindVertexArray(vF);g.drawArrays(g.TRIANGLE_STRIP,0,4)},
    stars(){const p=mkp(STV,CAPF),n=small?260:520,a=new Float32Array(n*4);for(let i=0;i<n*4;i++)a[i]=rnd();const v=vao(a,new Float32Array(n*4));return(t,s)=>{k.use(p);g.uniform1f(p.u.sa,s*sm(0,1.2,t));g.bindVertexArray(v);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,n)}}};
   try{sn=SCN[mode](k)}catch(e){console.warn(e);return false}}
- function render(t,ex=0,exp=0){const c=cam(mode,t,D,V,ex),cp=cam(mode,t-.016,D,V,exp);
+ function render(t,ex=0,exp=0,pf=ex){const c=cam(mode,t,D,V,ex),cp=cam(mode,t-.016,D,V,exp);
   cur=[t,c,cp,ex];if(sn){if(sn.bg){to(nb);com(sn.bg,...cur);fsq()}}else{to(nb);com(A.bg,t,c,cp,ex);fsq()}to(sc);g.useProgram(A.bl.p);bt(0,nb.t);g.uniform1i(A.bl.u.s,0);g.uniform2f(A.bl.u.d,0,0);g.uniform1f(A.bl.u.th,0);fsq();
   if(sn){g.disable(g.DEPTH_TEST);g.depthMask(false);sn.draw(t);g.depthMask(true)}else{
   g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
@@ -246,7 +246,7 @@ function start(o){
   if(mode===2&&t>2.5){com(A.l,t,c,cp,ex);g.bindVertexArray(vL);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,nL)}}
   g.useProgram(A.bl.p);g.uniform1i(A.bl.u.s,0);let pv=sc.t;bl.forEach(([a,b],i)=>{to(a);bt(0,pv);g.uniform2f(A.bl.u.d,1/a.w,0);g.uniform1f(A.bl.u.th,i?0:.35);fsq();to(b);bt(0,a.t);g.uniform2f(A.bl.u.d,0,1/a.h);g.uniform1f(A.bl.u.th,0);fsq();pv=b.t});
   to(null);g.useProgram(A.co.p);[sc.t,...bl.map(x=>x[1].t)].forEach((x,i)=>bt(i,x));["s","b0","b1","b2"].forEach((n,i)=>g.uniform1i(A.co.u[n],i));
-  const tf=mode===1?1.55:mode===2?.42:-9,d=t-tf,l=t-LIT;let fl=d>=0&&tf>0?(mode===1?.0:.0)*Math.exp(-d*5):0;if(l>=0)fl+=.02*Math.exp(-l*5);g.uniform1f(A.co.u.fl,fl);g.uniform1f(A.co.u.t,t);g.uniform1f(A.co.u.ca,.004+(mode===1?.006*sm(.3,1.5,t)*(1-sm(1.6,2.2,t)):0)+.006*ex);g.uniform1f(A.co.u.zb,(mode===1?.0*sm(.5,1.5,t)*(1-sm(1.55,1.9,t)):0)+.04*ex);fsq();g.activeTexture(g.TEXTURE0)}
+  const tf=mode===1?1.55:mode===2?.42:-9,d=t-tf,l=t-LIT;let fl=d>=0&&tf>0?(mode===1?.0:.0)*Math.exp(-d*5):0;if(l>=0)fl+=.02*Math.exp(-l*5);g.uniform1f(A.co.u.fl,fl);g.uniform1f(A.co.u.t,t);g.uniform1f(A.co.u.ca,.004+(mode===1?.006*sm(.3,1.5,t)*(1-sm(1.6,2.2,t)):0)+.006*pf);g.uniform1f(A.co.u.zb,(mode===1?.0*sm(.5,1.5,t)*(1-sm(1.55,1.9,t)):0)+.04*pf);fsq();g.activeTexture(g.TEXTURE0)}
  const api={render,LIT,END,stop(){api.dead=true;const e=g.getExtension("WEBGL_lose_context");setTimeout(()=>e&&e.loseContext(),50)}};
  if(o.manual)return api;
  /* 先に一度描いて準備を済ませる。重い端末では画素と粒を減らす。止まった分は飛ばさず続きから */
@@ -256,6 +256,7 @@ function start(o){
  const loop=now=>{if(api.dead)return;const dt=last?now-last:0;last=now;n++;el+=Math.min(dt,n<20?34:70);
   if(n>4&&el<3000&&dt>24&&dt<400){if(++slow>5&&lv<3){lv++;slow=0;size([1,.75,.55,.45][lv]);cnt=Math.round(N*[1,.8,.6,.4][lv])}}else if(slow>0)slow-=.5;
   const t=el/1000;if(!lit&&t>=LIT){lit=true;o.onLit()}if(!exT&&(t>=END||o.isDone())){exT=now;o.done()}
-  const ex=exT?cl((now-exT)/900):0;render(t,ex,pe);pe=ex;if(ex>0){w.style.transition="none";w.style.transform=`scale(${1/Math.max(.08,1-.30*ex*ex)})`;w.style.opacity=Math.max(0,1-ex*1.9)}if(ex<1)requestAnimationFrame(loop);else api.stop()};
+  /* 文字がそろう少し前からゆっくり近づき続け、止まらずにそのまま退場へつなぐ */
+  const ex=exT?cl((now-exT)/900):0,h=Math.max(0,t-LIT+.35),Z=.30*ex*ex+.07*h*h/(h+.5),z=Math.sqrt(Z/.30);render(t,z,pe,ex);pe=z;w.style.transform=`scale(${1/Math.max(.08,1-Z)})`;if(ex>0){w.style.transition="none";w.style.opacity=Math.max(0,1-ex*1.9)}if(ex<1)requestAnimationFrame(loop);else api.stop()};
  requestAnimationFrame(loop);return api}
 return{start,supported}})();
