@@ -158,7 +158,14 @@ ol.events .venue{display:block;color:var(--mute);font-size:12px}
 /* songs */
 .songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 /* My Favorites：PCでも横1列に並べ、一定時間ごとに1枚ずつ横に送る（スマホは .x-scroll の設定） */
-@media (min-width:641px){#song-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#song-list::-webkit-scrollbar{display:none}#song-list>*{scroll-snap-align:start;min-width:0}}
+@media (min-width:641px){:is(#song-list,#yt-new){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 52px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}:is(#song-list,#yt-new)::-webkit-scrollbar{display:none}:is(#song-list,#yt-new)>*{scroll-snap-align:start;min-width:0}}
+/* メンバーの新しい動画 */
+.yt-new{margin-bottom:26px}.yt-new-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.yt-new-h h4,.yt-ch{margin:0;font-size:15px;font-weight:700;color:var(--mute)}.yt-ch{margin-bottom:12px}
+#yt-new .song h5{margin:2px 0 0;font-size:15px;line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#yt-new .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}#yt-new .who img{width:26px;height:26px;border-radius:50%;object-fit:cover}#yt-new .who b{color:var(--nemo)}
+.yt-ar{display:flex;gap:8px}.yt-ar button{font:inherit;font-size:20px;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.yt-ar button:hover:not(:disabled){border-color:var(--peach);color:var(--peach)}.yt-ar button:disabled{opacity:.3;cursor:default}
+@media (max-width:640px){.yt-ar{display:none}.yt-new{margin-bottom:16px}.yt-new-h{margin-bottom:8px}.yt-new-h h4,.yt-ch{font-size:13.5px}.yt-ch{margin-bottom:8px}#yt-new .song h5{font-size:14px}}
 .song{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .song h3{font-family:var(--f-disp);margin:0;font-size:18px}
 .song p{margin:0;color:var(--mute);font-size:13px}
@@ -744,7 +751,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
       <div class="sup-chat"><h3 data-i="sup_chat">プライベートチャット</h3><ul class="sup-list" id="sup-chats"></ul></div>
       <div class="sup-fc"><h3 data-i="sup_fc">ファンクラブ</h3><ul class="sup-list" id="sup-clubs"></ul></div>
     </div>
-    <div class="sup-yt" id="sup-yt-box" hidden><h3 data-i="sup_yt">メンバーのYouTube</h3><ul class="yt-list" id="sup-yt"></ul></div>
+    <div class="sup-yt" id="sup-yt-box" hidden><h3 data-i="sup_yt">メンバーのYouTube</h3><div class="yt-new" id="yt-new-box" hidden><div class="yt-new-h"><h4 data-i="yt_new">最新の動画</h4><span class="yt-ar"><button type="button" id="yt-prev" aria-label="前の動画">‹</button><button type="button" id="yt-next" aria-label="次の動画">›</button></span></div><div class="songs x-scroll" id="yt-new"></div></div><h4 class="yt-ch" data-i="yt_ch">チャンネル</h4><ul class="yt-list" id="sup-yt"></ul></div>
     <div class="sup-sns" id="sup-sns-box" hidden><h3 data-i="sup_sns">メンバーのInstagram・X</h3><ul class="sns-list" id="sup-sns"></ul></div>
   </div>
 </section>
@@ -1078,7 +1085,7 @@ const KO = {
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
   nav_sky:"별자리",nav_hist:"참전 기록",nav_songs:"My Favorites",nav_likes:"좋아요·답장",nav_essay:"KARA와 나",nav_intro:"KARA 입문",nav_col:"컬렉션",
   motto_sub:"추억들은 별자리처럼",
-  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 작품",picks_h:"특히 추천하고 싶은 작품",picks_lead:"몇 번이고 다시 본 DVD와 프로그램. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
+  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 작품",picks_h:"특히 추천하고 싶은 작품",picks_lead:"몇 번이고 다시 본 DVD와 프로그램. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",yt_new:"최신 영상",yt_ch:"채널",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
   sky_h:"추억의 별자리",sky_prev:"← 이전 별",sky_next:"다음 별 →",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
   lg1:"KARA (그룹)",lg2:"멤버 솔로",lg3:"그 외 (IU·소녀시대 등)",lg4:"큰 별=현장 / 작은 별=라이브뷰잉·스트리밍",
   hist_h:"공연·이벤트 참전 기록",hist_lead:"현장도, 라이브뷰잉도, 스트리밍도. 숫자는 목록에서 자동으로 세고 있어요.",
@@ -1105,7 +1112,7 @@ const EN = {
   ph_more:"See more photos on Instagram",
   c1:"Since 2010.08.30",days:" days",c1s:"Since the day I saw KARA on TV and became a fan",c2:"Until the 20th anniversary",c3:"Concerts & events attended",times:"",
   sched_h:"KARA's Upcoming Schedule",sched_note:"*Not a complete list — selected highlights only",sched_recent:"Recent appearances & events",
-  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",sup_yt:"Members' YouTube",sup_sns:"Members' Instagram & X",
+  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",yt_new:"Latest Videos",yt_ch:"Channels",sup_yt:"Members' YouTube",sup_sns:"Members' Instagram & X",
   songs_h:"My Favorites",
   tags_h:"Hashtags to Check on X",tags_lead:"Tap to open posts with that hashtag on X.",
   sky_h:"Constellation of Memories",sky_prev:"← Previous",sky_next:"Next →",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
@@ -1129,7 +1136,7 @@ const UI={
  ko:{plan:"참전 예정",wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",fixed:"개최 확정",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
   ntT:"알림",ntDl:"마감",ntEv:"개최",ntToday:"오늘까지",ntN:n=>`알림 ${n}건`,ntNear:"마감: ",ntOpen:"열기",close:"닫기",
   noApply:"지금 접수 중인 신청은 없어요",next:"다음 일정: ",noUp:"정해진 일정이 아직 없어요.",noPast:"최근 2개월간 출연이 없어요.",pastMore:"이전 출연·이벤트 (최근 2개월)",asOf:d=>`KARA와 멤버들의 발매·이벤트·TV 출연·기념일. ${d} 기준.`,loadErr:"일정을 불러오지 못했어요.",
-  taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
+  taxIn:"(세금 포함)",priceApp:"요금은 앱에서 확인",yt:"YouTube에서 보기 ↗",ytPrev:"이전 영상",ytNext:"다음 영상",amazon:"Amazon에서 보기 ↗",more:"추천 작품은 차례로 추가할 예정이에요",copy:"복사",copied:"복사했어요",
   gap:"다시 만날 날을 기다린 6년",origT:"TV에서 KARA를 보고 팬이 된 날",origV:"여기서 별자리가 시작돼요",
   st:["참전 횟수","KARA (그룹)","현장","라이브뷰잉·스트리밍·상영","가 본 공연장","현장으로 간 나라·지역"],cty:["개최지","현장","LV·스트리밍","합계"],
   all:"전체",other:"그 외",remote:"LV·스트리밍·상영·온라인",n:k=>`${k}건`,none:"이 조건에 맞는 공연이 없어요.",
@@ -1138,7 +1145,7 @@ const UI={
  en:{plan:"Upcoming",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ofKara:n=>`${n} with KARA`,recruit:"Open",deadline:"Deadline: ",open:"Open now",fixed:"Confirmed",apply:"Applications",left:n=>`${n} days left`,ended:" (closed)",
   ntT:"Notices",ntDl:"Deadline",ntEv:"Event",ntToday:"Last day",ntN:n=>`${n} notice${n>1?"s":""}`,ntNear:"Deadline: ",ntOpen:"Open",close:"Close",
   noApply:"No applications open right now",next:"Next: ",noUp:"Nothing scheduled yet.",noPast:"No appearances in the last two months.",pastMore:"Earlier appearances & events (last 2 months)",asOf:d=>`Releases, events, TV appearances, and anniversaries for KARA and the members. As of ${d}.`,loadErr:"Couldn't load the schedule.",
-  taxIn:" (tax incl.)",priceApp:"See the app for pricing",yt:"Watch on YouTube ↗",amazon:"View on Amazon ↗",more:"More recommendations coming",copy:"Copy",copied:"Copied",
+  taxIn:" (tax incl.)",priceApp:"See the app for pricing",yt:"Watch on YouTube ↗",ytPrev:"Previous video",ytNext:"Next video",amazon:"View on Amazon ↗",more:"More recommendations coming",copy:"Copy",copied:"Copied",
   gap:"Six years of waiting to meet again",origT:"The day I saw KARA on TV and became a fan",origV:"The constellation starts here",
   st:["Shows attended","KARA (group)","In person","Live viewing, stream, screening","Venues visited","Countries / regions visited"],cty:["Location","In person","LV / stream","Total"],
   all:"All",other:"Other",remote:"LV, stream, screening, online",n:k=>`${k}`,none:"No shows match these filters.",
@@ -1627,7 +1634,21 @@ function renderSupport(d){
   const yt=d.youtube||[];document.getElementById("sup-yt-box").hidden=!yt.length;
   document.getElementById("sup-yt").innerHTML=yt.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}<span><b>${esc(tr(x.who))}</b><span class="n">${esc(x.name)} ↗</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></a></li>`).join("");
 }
+/* ===== メンバーの新しい動画（youtube.json。GitHub の自動処理が数時間ごとに書き換える） ===== */
+let YTN=null;
+function renderYtNew(){
+  if(!YTN||!SUP)return;const J=lang==="ja",box=document.getElementById("yt-new"),ic={};(SUP.youtube||[]).forEach(c=>ic[c.who]=c.icon);
+  document.getElementById("yt-new-box").hidden=!YTN.length;
+  const d=x=>new Date(x).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"}).replaceAll("-",".");
+  box.innerHTML=YTN.map(x=>{const id=encodeURIComponent(x.id);return `<article class="song"><button type="button" class="yt" data-v="${id}" aria-label="${esc(tr(x.who))} ${esc(x.title)} ▶"><img src="https://i.ytimg.com/vi/${id}/hq720.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}" onerror="this.remove()"><span class="play" aria-hidden="true"></span></button><div class="who">${ic[x.who]?`<img src="${esc(ic[x.who])}" alt="" loading="lazy">`:""}<b>${esc(tr(x.who))}</b><span>${d(x.at)}</span></div><h5 lang="ko">${esc(x.title)}</h5><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${J?"YouTubeで見る ↗":u("yt")}</a></article>`}).join("");
+  document.getElementById("yt-prev").setAttribute("aria-label",J?"前の動画":u("ytPrev"));document.getElementById("yt-next").setAttribute("aria-label",J?"次の動画":u("ytNext"));
+}
+RR.push(renderYtNew);
+(()=>{const box=document.getElementById("yt-new"),p=document.getElementById("yt-prev"),n=document.getElementById("yt-next");
+  const up=()=>{p.disabled=box.scrollLeft<4;n.disabled=box.scrollLeft+box.clientWidth>=box.scrollWidth-4},go=k=>{const c=box.firstElementChild;if(c)box.scrollBy({left:k*(c.getBoundingClientRect().width+parseFloat(getComputedStyle(box).columnGap||0)),behavior:"smooth"})};
+  p.onclick=()=>go(-1);n.onclick=()=>go(1);box.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);new MutationObserver(up).observe(box,{childList:true});up()})();
 const supP=fetch("support.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(renderSupport).catch(()=>{document.getElementById("support").hidden=true});
+fetch("youtube.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(async d=>{await supP;YTN=d.items||[];renderYtNew()}).catch(()=>{});
 supP.finally(()=>
 fetch("schedule.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(renderSchedule).catch(()=>{
   document.getElementById("notice").hidden=true;

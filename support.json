@@ -100,6 +100,7 @@
       "who": "ギュリ",
       "name": "나는규리여",
       "url": "https://www.youtube.com/@gyulgyul521",
+      "feed": "UCvNCiNrw1mzxDirOhisfUPg",
       "icon": "icons/yt-gyuri.jpg",
       "note": "ギュリの個人チャンネル"
     },
@@ -107,6 +108,7 @@
       "who": "スンヨン",
       "name": "CODE 한승연",
       "url": "https://www.youtube.com/@code3520",
+      "feed": "UCFjTUKj2cAGYrg24rqqF4sQ",
       "icon": "icons/yt-seungyeon.jpg",
       "note": "スンヨンのいろいろな日常"
     },
@@ -114,6 +116,7 @@
       "who": "ニコル",
       "name": "니콜 Cole Time",
       "url": "https://www.youtube.com/@ColeTime",
+      "feed": "UCNEG2XxjRXLQBBRMI7RUzzg",
       "icon": "icons/yt-nicole.jpg",
       "note": "ニコルの個人チャンネル"
     },
@@ -121,6 +124,7 @@
       "who": "ジヨン",
       "name": "내 이름은 강지영",
       "url": "https://www.youtube.com/@내이름은강지영",
+      "feed": "UCP-iv4OvKpq0fY2kLZv7jag",
       "icon": "icons/yt-jiyoung.jpg",
       "note": "日常の1秒・1分を残すチャンネル"
     },
@@ -128,6 +132,7 @@
       "who": "ヨンジ",
       "name": "허자매",
       "url": "https://www.youtube.com/@hursisters",
+      "feed": "UCvSrqmIei-qHVKTTn_aSRGQ",
       "icon": "icons/yt-youngji.jpg",
       "note": "お姉さんのソンヨンさんとの姉妹チャンネル"
     }
