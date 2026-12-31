@@ -166,6 +166,9 @@ ol.events .venue{display:block;color:var(--mute);font-size:12px}
 .cheer-go a::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .cheer-go .em{font-size:1.5em;line-height:1}
 @media (max-width:640px){.cheer-go a{gap:8px;padding:8px 14px;font-size:min(16px,3.7vw);white-space:nowrap}}
+.ch-find{margin:0 0 30px}
+.ch-find a{display:inline-flex;align-items:center;min-height:50px;box-sizing:border-box;padding:6px 28px;border-radius:999px;background:var(--peach);color:var(--sky);font:700 16px/1.3 var(--f-body);text-decoration:none;box-shadow:0 6px 26px rgba(246,194,176,.28);transition:transform .2s,box-shadow .2s}
+.ch-find a:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(246,194,176,.42)}
 .ch-tl{max-width:680px;display:grid;gap:22px}
 .ch-tl .song{gap:10px}.ch-tl .song h3{font-size:20px}.ch-tl .song h3 small{font:400 13px var(--f-body);color:var(--mute);margin-left:10px}
 .ch-tl .song :is(.yt,iframe.yt){margin:0}.ch-tl .song>a:last-child{font-size:13px}
@@ -873,6 +876,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
     <p class="eyebrow">Fan Chants</p>
     <h2 data-i="ch_h">公式応援（掛け声）</h2>
     <p class="lead" data-i="ch_lead">公式応援の練習用の動画です。掛け声がよく聞こえる動画を集めています。応援法を調べて横に置いて練習してみてください。</p>
+    <p class="ch-find"><a id="ch-find" href="https://www.google.com/search?q=KARA%20%E5%85%AC%E5%BC%8F%E5%BF%9C%E6%8F%B4" target="_blank" rel="noopener">KARA 公式応援 🔍</a></p>
     <div class="ch-tl" id="ch-list"></div>
   </div>
 </section>
@@ -1660,6 +1664,8 @@ function renderSupport(d){
   const yt=d.youtube||[];document.getElementById("sup-yt-box").hidden=!yt.length;
   document.getElementById("sup-yt").innerHTML=yt.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}<span><b>${esc(tr(x.who))}</b><span class="n">${esc(x.name)} ↗</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></a></li>`).join("");
   const ch=d.cheer||[];document.getElementById("cheer-box").hidden=!ch.length;
+  /* 応援法の検索：言葉は表示の言語に合わせる */
+  const fq=J?"KARA 公式応援":lang==="ko"?"KARA 응원법":"KARA fan chant guide",fa=document.getElementById("ch-find");fa.textContent=fq+" 🔍";fa.href="https://www.google.com/search?q="+encodeURIComponent(fq);
   document.getElementById("ch-list").innerHTML=ch.map(x=>{const id=encodeURIComponent(x.id),url=`https://www.youtube.com/watch?v=${id}`,t=tr(x.title),sub=x.sub?tr(x.sub):"",em=x.embed!==false,at=`class="yt" aria-label="${esc(t)} ▶"`,im=`<img src="https://i.ytimg.com/vi/${id}/hq720.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}else this.remove()"><span class="play" aria-hidden="true"></span>`;return `<article class="song"><h3>${esc(t)}${sub&&sub!==t?`<small>${esc(sub)}</small>`:""}</h3>${em?`<button type="button" ${at} data-v="${id}">${im}</button>`:`<a ${at} href="${url}" target="_blank" rel="noopener">${im}</a>`}<a href="${url}" target="_blank" rel="noopener">${J?"YouTubeで見る ↗":u("yt")}</a></article>`}).join("");
 }
 /* ===== メンバーの新しい動画（youtube.json。GitHub の自動処理が数時間ごとに書き換える） ===== */
