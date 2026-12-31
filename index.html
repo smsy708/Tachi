@@ -833,7 +833,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
     <p class="eyebrow">From KARA</p>
     <h2 data-i="likes_h">KARAからのいいねと返信</h2>
     <div class="likes-box"><svg id="likes-svg" viewBox="0 0 1000 250" role="img" aria-label="メンバーごとのいいね・返信の時期"></svg></div>
-    <button type="button" class="chip" id="lk-toggle" aria-expanded="false" aria-controls="lk-grid">スクショを一覧で見る（40枚）</button>
+    <button type="button" class="chip" id="lk-toggle" aria-expanded="false" aria-controls="lk-grid">スクショを一覧で見る（41枚）</button>
     <ul class="lk-grid" id="lk-grid" hidden></ul>
     <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="スクショ">
       <div class="bar2"><span id="lb-cap"></span><button type="button" id="lb-close" aria-label="閉じる">✕</button></div>
@@ -1431,8 +1431,8 @@ document.addEventListener("click",ev=>{
   b.replaceWith(f);
 });
 /* ===== いいね・返信 ===== */
-const LIKES=`ギュリ 20260825,ニコル 20260817,ギュリ 20260809,スンヨン 20260622,ギュリ 20260527,スンヨン 20260402,ニコル 20260220,スンヨン 20260206,スンヨン 20260110,スンヨン 20260102,ジヨン 20251231,ヨンジ 20251221,ギュリ 20251217,ギュリ 20251217,ギュリ 20251213,ギュリ 20251207,ニコル 20251126,スンヨン 20251114,スンヨン 20251109,ジヨン 20251101,ギュリ 20250912,ギュリ 20250902,ニコル 20250730,スンヨン 20250727,ギュリ 20250522,ギュリ 20250217,ギュリ 20250212,ジヨン 20250118,ギュリ 20241228,ジヨン 20241226,ジヨン 20240908,ヨンジ 20240822,ギュリ 20240822,ギュリ 20240429,ギュリ 20240308,ジヨン 20240118,ヨンジ 20231111,ヨンジ 20231107,ニコル 20230505,ギュリ 20230429`
-  .split(",").map((s,i)=>{const [m,d]=s.split(" ");return {m,d:`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`,img:`likes/like-${String(i+1).padStart(2,"0")}.jpg`,i}});
+const LIKES=`ニコル 20261231 41,ギュリ 20260825,ニコル 20260817,ギュリ 20260809,スンヨン 20260622,ギュリ 20260527,スンヨン 20260402,ニコル 20260220,スンヨン 20260206,スンヨン 20260110,スンヨン 20260102,ジヨン 20251231,ヨンジ 20251221,ギュリ 20251217,ギュリ 20251217,ギュリ 20251213,ギュリ 20251207,ニコル 20251126,スンヨン 20251114,スンヨン 20251109,ジヨン 20251101,ギュリ 20250912,ギュリ 20250902,ニコル 20250730,スンヨン 20250727,ギュリ 20250522,ギュリ 20250217,ギュリ 20250212,ジヨン 20250118,ギュリ 20241228,ジヨン 20241226,ジヨン 20240908,ヨンジ 20240822,ギュリ 20240822,ギュリ 20240429,ギュリ 20240308,ジヨン 20240118,ヨンジ 20231111,ヨンジ 20231107,ニコル 20230505,ギュリ 20230429`
+  .split(",").map((s,i,A)=>{const [m,d,no]=s.split(" "),n=no||A.slice(0,i+1).filter(x=>x.split(" ").length<3).length;return {m,d:`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`,img:`likes/like-${String(n).padStart(2,"0")}.jpg`,i}});
 /* ライトボックス */
 let lbAt=0, lbBack=null;
 const lb=document.getElementById("lb");
