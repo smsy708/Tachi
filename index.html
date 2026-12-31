@@ -160,7 +160,12 @@ ol.events .venue{display:block;color:var(--mute);font-size:12px}
 /* My Favorites：PCでも横1列に並べ、一定時間ごとに1枚ずつ横に送る（スマホは .x-scroll の設定） */
 @media (min-width:641px){:is(#song-list,#yt-new){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 52px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}:is(#song-list,#yt-new)::-webkit-scrollbar{display:none}:is(#song-list,#yt-new)>*{scroll-snap-align:start;min-width:0}}
 /* 公式応援（掛け声）のページ：動画を縦に並べる */
-.cheer-go{margin:28px 0 0!important}
+.cheer-go{margin:32px 0 0;text-align:center}
+.cheer-go a{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;width:min(100%,440px);min-height:60px;padding:8px 24px;border-radius:999px;background:var(--peach);color:var(--sky);font:700 min(17px,3.9vw)/1.35 var(--f-body);text-decoration:none;box-shadow:0 6px 26px rgba(246,194,176,.28);transition:transform .2s,box-shadow .2s}
+.cheer-go a:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(246,194,176,.42)}
+.cheer-go a::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.cheer-go .em{font-size:1.5em;line-height:1}
+@media (max-width:640px){.cheer-go a{gap:8px;padding:8px 14px;font-size:min(16px,3.7vw);white-space:nowrap}}
 .ch-tl{max-width:680px;display:grid;gap:22px}
 .ch-tl .song{gap:10px}.ch-tl .song h3{font-size:20px}.ch-tl .song h3 small{font:400 13px var(--f-body);color:var(--mute);margin-left:10px}
 .ch-tl .song :is(.yt,iframe.yt){margin:0}.ch-tl .song>a:last-child{font-size:13px}
@@ -760,7 +765,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
     </div>
     <div class="sup-yt" id="sup-yt-box" hidden><h3 data-i="sup_yt">メンバーのYouTube</h3><div class="yt-new" id="yt-new-box" hidden><div class="yt-new-h"><h4 data-i="yt_new">最新の動画</h4><span class="yt-ar"><button type="button" id="yt-prev" aria-label="前の動画">‹</button><button type="button" id="yt-next" aria-label="次の動画">›</button></span></div><div class="songs x-scroll" id="yt-new"></div></div><h4 class="yt-ch" data-i="yt_ch">チャンネル</h4><ul class="yt-list" id="sup-yt"></ul></div>
     <div class="sup-sns" id="sup-sns-box" hidden><h3 data-i="sup_sns">メンバーのInstagram・X</h3><ul class="sns-list" id="sup-sns"></ul></div>
-    <p class="sched-offer cheer-go" id="cheer-box" hidden><a href="#cheer" data-i="ch_go">公式応援（掛け声）の練習はこちら →</a></p>
+    <p class="cheer-go" id="cheer-box" hidden><a href="#cheer"><span class="em" aria-hidden="true">📣</span><span data-i="ch_go">公式応援（掛け声）の練習はこちら</span></a></p>
   </div>
 </section>
 
@@ -1104,7 +1109,7 @@ const KO = {
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
   nav_sky:"별자리",nav_hist:"참전 기록",nav_songs:"My Favorites",nav_likes:"좋아요·답장",nav_essay:"KARA와 나",nav_intro:"KARA 입문",nav_col:"컬렉션",
   motto_sub:"추억들은 별자리처럼",
-  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 작품",picks_h:"특히 추천하고 싶은 작품",picks_lead:"몇 번이고 다시 본 DVD와 프로그램. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",yt_new:"최신 영상",yt_ch:"채널",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",ch_h:"공식 응원법",ch_go:"공식 응원법 연습은 여기 →",ch_lead:"공식 응원법 연습용 영상이에요. 응원 소리가 잘 들리는 영상을 모았어요. 응원법을 검색해서 옆에 두고 연습해 보세요.",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
+  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 작품",picks_h:"특히 추천하고 싶은 작품",picks_lead:"몇 번이고 다시 본 DVD와 프로그램. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",yt_new:"최신 영상",yt_ch:"채널",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",ch_h:"공식 응원법",ch_go:"공식 응원법 연습은 여기",ch_lead:"공식 응원법 연습용 영상이에요. 응원 소리가 잘 들리는 영상을 모았어요. 응원법을 검색해서 옆에 두고 연습해 보세요.",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
   sky_h:"추억의 별자리",sky_prev:"← 이전 별",sky_next:"다음 별 →",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
   lg1:"KARA (그룹)",lg2:"멤버 솔로",lg3:"그 외 (IU·소녀시대 등)",lg4:"큰 별=현장 / 작은 별=라이브뷰잉·스트리밍",
   hist_h:"공연·이벤트 참전 기록",hist_lead:"현장도, 라이브뷰잉도, 스트리밍도. 숫자는 목록에서 자동으로 세고 있어요.",
@@ -1131,7 +1136,7 @@ const EN = {
   ph_more:"See more photos on Instagram",
   c1:"Since 2010.08.30",days:" days",c1s:"Since the day I saw KARA on TV and became a fan",c2:"Until the 20th anniversary",c3:"Concerts & events attended",times:"",
   sched_h:"KARA's Upcoming Schedule",sched_note:"*Not a complete list — selected highlights only",sched_recent:"Recent appearances & events",
-  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",yt_new:"Latest Videos",yt_ch:"Channels",sup_yt:"Members' YouTube",sup_sns:"Members' Instagram & X",ch_h:"Official Fan Chants",ch_go:"Practice the official fan chants →",ch_lead:"Videos for practicing the official fan chants, picked because the chants are easy to hear. Look up the chant guide, keep it beside you, and practice along.",
+  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",yt_new:"Latest Videos",yt_ch:"Channels",sup_yt:"Members' YouTube",sup_sns:"Members' Instagram & X",ch_h:"Official Fan Chants",ch_go:"Practice the official fan chants",ch_lead:"Videos for practicing the official fan chants, picked because the chants are easy to hear. Look up the chant guide, keep it beside you, and practice along.",
   songs_h:"My Favorites",
   tags_h:"Hashtags to Check on X",tags_lead:"Tap to open posts with that hashtag on X.",
   sky_h:"Constellation of Memories",sky_prev:"← Previous",sky_next:"Next →",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
