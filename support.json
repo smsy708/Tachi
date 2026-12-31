@@ -1,9 +1,9 @@
 {
-  "_使い方": "campaigns は応援企画（協賛募集など）。start と end（YYYY-MM-DD）を入れると、その期間はページの一番上にも出る。clubs はファンクラブ、chats はプライベートチャット。どれも1件ずつ足す。url は入会ページ。 price は料金（税込）。 clubs・chats の icon は名前の横に丸く出す画像（icons/ 内、正方形）。 youtube はメンバーのYouTubeチャンネル（name はチャンネル名、note はひとこと）。",
+  "_使い方": "campaigns は応援企画（協賛募集など）。start と end（YYYY-MM-DD）を入れると、その期間はページの一番上にも出る。clubs はファンクラブ、chats はプライベートチャット。どれも1件ずつ足す。url は入会ページ。 price は料金（税込）。 clubs・chats の icon は名前の横に丸く出す画像（icons/ 内、正方形）。 youtube はメンバーのYouTubeチャンネル（name はチャンネル名、note はひとこと）。 cheer は公式応援（掛け声）の練習用の動画（title は曲名、sub は別の表記、id は YouTube の動画ID。サイト内で再生できない動画は embed を false にすると YouTube が開く）。",
   "campaigns": [
     {
       "who": "KAMILIA",
-   "title": "KARA 20周年 お祝い広告企画（KAMILIA有志）",
+      "title": "KARA 20周年 お祝い広告企画（KAMILIA有志）",
       "short": "KARA 20周年 お祝い広告企画",
       "url": "https://kara20th.com/",
       "start": "2026-11-01",
@@ -167,6 +167,65 @@
       "who": "ヨンジ",
       "instagram": "young_g_hur",
       "x": "youngjijjang2ya"
+    }
+  ],
+  "cheer": [
+    {
+      "title": "Pandora",
+      "sub": "パンドラ",
+      "id": "qHa_wz9l-6E"
+    },
+    {
+      "title": "Pretty Girl",
+      "sub": "",
+      "id": "18GS8eDU7gU"
+    },
+    {
+      "title": "マイボーイ",
+      "sub": "Date (My Boy)",
+      "id": "kj2YS39DT7U"
+    },
+    {
+      "title": "Runaway",
+      "sub": "둘 중에 하나",
+      "id": "-2lQ5nuiTz0"
+    },
+    {
+      "title": "Miss U",
+      "sub": "그리운 날엔",
+      "id": "zweJ_kfByEM"
+    },
+    {
+      "title": "バーン",
+      "sub": "Burn",
+      "id": "_VNw-aXjNek",
+      "embed": false
+    },
+    {
+      "title": "アンブレラ",
+      "sub": "Umbrella",
+      "id": "FAMYLVsARNg"
+    },
+    {
+      "title": "ソー・グッド",
+      "sub": "So Good",
+      "id": "J-nsu2K8Z8s"
+    },
+    {
+      "title": "ミスター",
+      "sub": "Mister",
+      "id": "4mxW-NQeO88"
+    },
+    {
+      "title": "Rock U",
+      "sub": "",
+      "id": "RD7IwFuqmf0",
+      "embed": false
+    },
+    {
+      "title": "STEP",
+      "sub": "",
+      "id": "9CuLSZNp6xc"
     }
   ]
 }
