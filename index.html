@@ -158,16 +158,20 @@ ol.events .venue{display:block;color:var(--mute);font-size:12px}
 /* songs */
 .songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 /* My Favorites：PCでも横1列に並べ、一定時間ごとに1枚ずつ横に送る（スマホは .x-scroll の設定） */
-@media (min-width:641px){:is(#song-list,#yt-new,#ch-list){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 52px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}:is(#song-list,#yt-new,#ch-list)::-webkit-scrollbar{display:none}:is(#song-list,#yt-new,#ch-list)>*{scroll-snap-align:start;min-width:0}}
-/* 公式応援 */
-#cheer-box .yt-new-h{margin-bottom:6px}#cheer-box h3{margin:0}.ch-lead{margin:0 0 14px;color:var(--mute);font-size:14px}#ch-list .song h5 small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+@media (min-width:641px){:is(#song-list,#yt-new){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 52px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}:is(#song-list,#yt-new)::-webkit-scrollbar{display:none}:is(#song-list,#yt-new)>*{scroll-snap-align:start;min-width:0}}
+/* 公式応援（掛け声）のページ：動画を縦に並べる */
+.cheer-go{margin:28px 0 0!important}
+.ch-tl{max-width:680px;display:grid;gap:22px}
+.ch-tl .song{gap:10px}.ch-tl .song h3{font-size:20px}.ch-tl .song h3 small{font:400 13px var(--f-body);color:var(--mute);margin-left:10px}
+.ch-tl .song :is(.yt,iframe.yt){margin:0}.ch-tl .song>a:last-child{font-size:13px}
+@media (max-width:640px){.ch-tl{gap:14px}.ch-tl .song{padding:0 0 6px}.ch-tl .song h3{font-size:17px}}
 /* メンバーの新しい動画 */
 .yt-new{margin-bottom:26px}.yt-new-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .yt-new-h h4,.yt-ch{margin:0;font-size:15px;font-weight:700;color:var(--mute)}.yt-ch{margin-bottom:12px}
-:is(#yt-new,#ch-list) .song h5{margin:2px 0 0;font-size:15px;line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#yt-new .song h5{margin:2px 0 0;font-size:15px;line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 #yt-new .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}#yt-new .who img{width:26px;height:26px;border-radius:50%;object-fit:cover}#yt-new .who b{color:var(--nemo)}
 .yt-ar{display:flex;gap:8px}.yt-ar button{font:inherit;font-size:20px;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.yt-ar button:hover:not(:disabled){border-color:var(--peach);color:var(--peach)}.yt-ar button:disabled{opacity:.3;cursor:default}
-@media (max-width:640px){.yt-ar{display:none}.yt-new{margin-bottom:16px}.yt-new-h{margin-bottom:8px}.yt-new-h h4,.yt-ch{font-size:13.5px}.yt-ch{margin-bottom:8px}:is(#yt-new,#ch-list) .song h5{font-size:14px}}
+@media (max-width:640px){.yt-ar{display:none}.yt-new{margin-bottom:16px}.yt-new-h{margin-bottom:8px}.yt-new-h h4,.yt-ch{font-size:13.5px}.yt-ch{margin-bottom:8px}#yt-new .song h5{font-size:14px}}
 .song{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .song h3{font-family:var(--f-disp);margin:0;font-size:18px}
 .song p{margin:0;color:var(--mute);font-size:13px}
@@ -467,9 +471,10 @@ footer.site{border-top:1px solid var(--line);padding-block:32px 48px;color:var(-
 .sched-offer a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--star);text-decoration:none}
 .sched-offer a:hover{border-color:var(--peach)}
 @media (max-width:640px){.sched-offer{font-size:min(13px,2.8vw)}.sched-offer a{white-space:nowrap;padding:5px 10px;letter-spacing:-.01em}}
-body:not(.offer-page) #offer{display:none}
+body:not(.offer-page) #offer,body:not(.cheer-page) #cheer{display:none}
 body.offer-page>header.hero,body.offer-page>section:not(#offer){display:none}
-body.offer-page #offer{border-top:0;min-height:100vh}
+body.cheer-page>header.hero,body.cheer-page>section:not(#cheer){display:none}
+body.offer-page #offer,body.cheer-page #cheer{border-top:0;min-height:100vh}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 .of-back{margin:0 0 18px;font-size:14px}.of-back a{color:var(--star);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;display:inline-block}.of-back a:hover{border-color:var(--peach)}
 /* ===== 見た目の改善（2026-12） ===== */
@@ -653,7 +658,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 <link rel="stylesheet" href="design.css?v=18">
 
 <div id="op" aria-hidden="true"><canvas></canvas><div class="w">KARA</div></div>
-<script>try{if(location.hash==="#offer"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
+<script>try{if(/^#(offer|cheer)$/.test(location.hash)||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").remove();else{document.documentElement.classList.add("oping");setTimeout(function(){document.documentElement.classList.remove("oping")},9000)}}catch(e){}</script>
 <div class="prog" aria-hidden="true"></div>
 <div class="bg-stars" aria-hidden="true"><i></i><i></i></div>
 <div class="music" id="music">
@@ -755,7 +760,7 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
     </div>
     <div class="sup-yt" id="sup-yt-box" hidden><h3 data-i="sup_yt">メンバーのYouTube</h3><div class="yt-new" id="yt-new-box" hidden><div class="yt-new-h"><h4 data-i="yt_new">最新の動画</h4><span class="yt-ar"><button type="button" id="yt-prev" aria-label="前の動画">‹</button><button type="button" id="yt-next" aria-label="次の動画">›</button></span></div><div class="songs x-scroll" id="yt-new"></div></div><h4 class="yt-ch" data-i="yt_ch">チャンネル</h4><ul class="yt-list" id="sup-yt"></ul></div>
     <div class="sup-sns" id="sup-sns-box" hidden><h3 data-i="sup_sns">メンバーのInstagram・X</h3><ul class="sns-list" id="sup-sns"></ul></div>
-    <div class="sup-sns" id="cheer-box" hidden><div class="yt-new-h"><h3 data-i="ch_h">公式応援（掛け声）</h3><span class="yt-ar"><button type="button" id="ch-prev" aria-label="前の動画">‹</button><button type="button" id="ch-next" aria-label="次の動画">›</button></span></div><p class="ch-lead" data-i="ch_lead">公式応援の練習用の動画です。掛け声がよく聞こえる動画を集めています。応援法を調べて横に置いて練習してみてください。</p><div class="songs x-scroll" id="ch-list"></div></div>
+    <p class="sched-offer cheer-go" id="cheer-box" hidden><a href="#cheer" data-i="ch_go">公式応援（掛け声）の練習はこちら →</a></p>
   </div>
 </section>
 
@@ -857,9 +862,19 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
 
 
 
+<section id="cheer" hidden>
+  <div class="wrap">
+    <p class="of-back"><a class="pg-back" href="#support" data-i="of_back">← 戻る</a></p>
+    <p class="eyebrow">Fan Chants</p>
+    <h2 data-i="ch_h">公式応援（掛け声）</h2>
+    <p class="lead" data-i="ch_lead">公式応援の練習用の動画です。掛け声がよく聞こえる動画を集めています。応援法を調べて横に置いて練習してみてください。</p>
+    <div class="ch-tl" id="ch-list"></div>
+  </div>
+</section>
+
 <section id="offer" hidden>
   <div class="wrap">
-    <p class="of-back"><a id="of-back" href="#schedule" data-i="of_back">← 戻る</a></p>
+    <p class="of-back"><a class="pg-back" id="of-back" href="#schedule" data-i="of_back">← 戻る</a></p>
     <p class="eyebrow">For Organizers</p>
     <h2 id="of-h" data-i="of_h">KARAを呼びたい方へ</h2>
     <p class="lead"><span data-i="of_lead">イベント・番組・企業の担当の方へ。KARAとメンバーの日本での最近の活動をまとめました。このページは個人のファンサイトで、KARAや所属事務所とは関係ありません。</span><span data-i="of_lead_a">ご依頼は、</span><a href="#of-ct" class="of-jump" data-i="of_lead_go">下の公式窓口</a><span data-i="of_lead_b">へお願いします。</span></p>
@@ -1089,7 +1104,7 @@ const KO = {
   six_h:"6명을 만난 횟수",six_note:"KARA 공연은 당시 멤버 모두에게 세고, 솔로 이벤트도 더했어요.",cty_h:"나라·지역별",cty_note:"공연이 열린 장소로 셉니다.",
   nav_sky:"별자리",nav_hist:"참전 기록",nav_songs:"My Favorites",nav_likes:"좋아요·답장",nav_essay:"KARA와 나",nav_intro:"KARA 입문",nav_col:"컬렉션",
   motto_sub:"추억들은 별자리처럼",
-  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 작품",picks_h:"특히 추천하고 싶은 작품",picks_lead:"몇 번이고 다시 본 DVD와 프로그램. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",yt_new:"최신 영상",yt_ch:"채널",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",ch_h:"공식 응원법",ch_lead:"공식 응원법 연습용 영상이에요. 응원 소리가 잘 들리는 영상을 모았어요. 응원법을 검색해서 옆에 두고 연습해 보세요.",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
+  c1:"2010.08.30 부터",c1s:"TV에서 KARA를 보고 팬이 된 날부터",nav_tags:"해시태그",nav_picks:"추천 작품",picks_h:"특히 추천하고 싶은 작품",picks_lead:"몇 번이고 다시 본 DVD와 프로그램. 앞으로도 조금씩 늘려 갈 예정입니다.",picks_more:"그 밖의 추천",nav_sup:"응원",sup_h:"응원하기·연결되기",sup_lead:"지금 참여할 수 있는 응원 기획과 멤버들의 팬클럽·프라이빗 메시지.",sup_fc:"팬클럽",yt_new:"최신 영상",yt_ch:"채널",sup_yt:"멤버들의 YouTube",sup_sns:"멤버들의 Instagram・X",ch_h:"공식 응원법",ch_go:"공식 응원법 연습은 여기 →",ch_lead:"공식 응원법 연습용 영상이에요. 응원 소리가 잘 들리는 영상을 모았어요. 응원법을 검색해서 옆에 두고 연습해 보세요.",sup_chat:"프라이빗 메시지",nav_hl:"하이라이트",nav_ph:"사진",ph_more:"Instagram에서 사진 더 보기",hl_h:"하이라이트",hl_lead:"지난 포스트의 하이라이트입니다. 누르면 X에서 열려요.",ph_h:"사진",ph_lead:"Instagram에 올린 사진들.",tags_h:"X에서 봐 주었으면 하는 해시태그",tags_lead:"누르면 X에서 해시태그 게시물이 열려요.",c2:"데뷔 20주년까지",c3:"참전한 공연·이벤트",days:"일",times:"회",
   sky_h:"추억의 별자리",sky_prev:"← 이전 별",sky_next:"다음 별 →",sky_lead:"2010년 8월 30일, TV에서 KARA를 보고 팬이 된 날부터 시작되는 별자리. 참전한 날을 하나씩 별로 그렸어요. KARA 공연은 선으로 이어져 별자리가 됩니다. 별을 누르면 그날의 공연이 나와요.",
   lg1:"KARA (그룹)",lg2:"멤버 솔로",lg3:"그 외 (IU·소녀시대 등)",lg4:"큰 별=현장 / 작은 별=라이브뷰잉·스트리밍",
   hist_h:"공연·이벤트 참전 기록",hist_lead:"현장도, 라이브뷰잉도, 스트리밍도. 숫자는 목록에서 자동으로 세고 있어요.",
@@ -1116,7 +1131,7 @@ const EN = {
   ph_more:"See more photos on Instagram",
   c1:"Since 2010.08.30",days:" days",c1s:"Since the day I saw KARA on TV and became a fan",c2:"Until the 20th anniversary",c3:"Concerts & events attended",times:"",
   sched_h:"KARA's Upcoming Schedule",sched_note:"*Not a complete list — selected highlights only",sched_recent:"Recent appearances & events",
-  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",yt_new:"Latest Videos",yt_ch:"Channels",sup_yt:"Members' YouTube",sup_sns:"Members' Instagram & X",ch_h:"Official Fan Chants",ch_lead:"Videos for practicing the official fan chants, picked because the chants are easy to hear. Look up the chant guide, keep it beside you, and practice along.",
+  sup_h:"Support & Connect",sup_lead:"Fan projects you can join now, plus the members' fan clubs and private chats.",sup_chat:"Private Chats",sup_fc:"Fan Clubs",yt_new:"Latest Videos",yt_ch:"Channels",sup_yt:"Members' YouTube",sup_sns:"Members' Instagram & X",ch_h:"Official Fan Chants",ch_go:"Practice the official fan chants →",ch_lead:"Videos for practicing the official fan chants, picked because the chants are easy to hear. Look up the chant guide, keep it beside you, and practice along.",
   songs_h:"My Favorites",
   tags_h:"Hashtags to Check on X",tags_lead:"Tap to open posts with that hashtag on X.",
   sky_h:"Constellation of Memories",sky_prev:"← Previous",sky_next:"Next →",sky_lead:"A constellation that begins on August 30, 2010, the day I saw KARA on TV and became a fan. Each concert I attended is a star, and KARA's concerts are linked into a constellation. Tap a star to see that day's show.",
@@ -1431,7 +1446,9 @@ document.addEventListener("click",ev=>{
   f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&playsinline=1&rel=0${b.dataset.s?`&start=${b.dataset.s}`:""}`;
   f.title=b.getAttribute("aria-label"); f.className="yt";
   f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true;
-  b.replaceWith(f);
+  f._b=b;b.replaceWith(f);
+  /* 掛け声のページは同時に1本だけ再生する */
+  const tl=f.closest("#ch-list");if(tl)tl.querySelectorAll("iframe").forEach(o=>{if(o!==f)o.replaceWith(o._b)});
 });
 /* ===== いいね・返信 ===== */
 const LIKES=`ニコル 20261231 41,ギュリ 20260825,ニコル 20260817,ギュリ 20260809,スンヨン 20260622,ギュリ 20260527,スンヨン 20260402,ニコル 20260220,スンヨン 20260206,スンヨン 20260110,スンヨン 20260102,ジヨン 20251231,ヨンジ 20251221,ギュリ 20251217,ギュリ 20251217,ギュリ 20251213,ギュリ 20251207,ニコル 20251126,スンヨン 20251114,スンヨン 20251109,ジヨン 20251101,ギュリ 20250912,ギュリ 20250902,ニコル 20250730,スンヨン 20250727,ギュリ 20250522,ギュリ 20250217,ギュリ 20250212,ジヨン 20250118,ギュリ 20241228,ジヨン 20241226,ジヨン 20240908,ヨンジ 20240822,ギュリ 20240822,ギュリ 20240429,ギュリ 20240308,ジヨン 20240118,ヨンジ 20231111,ヨンジ 20231107,ニコル 20230505,ギュリ 20230429`
@@ -1547,8 +1564,8 @@ function annivItems(list){
 }
 const annivNear=i=>i.kind!=="記念日"||Math.round((new Date(i.date+"T00:00:00")-today)/DAY)<=ANNIV_DAYS;
 let SCHED=null;
-/* お知らせのポップアップ：演出が終わったら自動で開く（1日1回。最後に出した日を ntDay に残す）。そのあとは帯を押すと開く（#offer で来た人には自動で出さない） */
-const ntp=document.getElementById("ntp");let ntAuto=location.hash!=="#offer";
+/* お知らせのポップアップ：演出が終わったら自動で開く（1日1回。最後に出した日を ntDay に残す）。そのあとは帯を押すと開く（#offer・#cheer で来た人には自動で出さない） */
+const ntp=document.getElementById("ntp");let ntAuto=!/^#(offer|cheer)$/.test(location.hash);
 try{if(localStorage.getItem("ntDay")===TODAY)ntAuto=false}catch(e){}
 function ntOpen(){if(ntp.open)return;const H=document.documentElement;H.style.setProperty("--sbw",innerWidth-H.clientWidth+"px");ntp.classList.remove("out");ntp.showModal?ntp.showModal():ntp.setAttribute("open","");H.classList.add("ntp-on");try{localStorage.setItem("ntDay",TODAY)}catch(e){}document.getElementById("ntp-t").focus({preventScroll:true});document.getElementById("ntp-list").scrollTop=0;ntMore()}
 /* 下に隠れているお知らせがあるときは、件数と名前を下端に出す。押すと下へ動く */
@@ -1638,8 +1655,7 @@ function renderSupport(d){
   const yt=d.youtube||[];document.getElementById("sup-yt-box").hidden=!yt.length;
   document.getElementById("sup-yt").innerHTML=yt.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}<span><b>${esc(tr(x.who))}</b><span class="n">${esc(x.name)} ↗</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></a></li>`).join("");
   const ch=d.cheer||[];document.getElementById("cheer-box").hidden=!ch.length;
-  document.getElementById("ch-list").innerHTML=ch.map(x=>{const id=encodeURIComponent(x.id),url=`https://www.youtube.com/watch?v=${id}`,t=tr(x.title),sub=x.sub?tr(x.sub):"",em=x.embed!==false,at=`class="yt" aria-label="${esc(t)} ▶"`,im=`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span>`;return `<article class="song">${em?`<button type="button" ${at} data-v="${id}">${im}</button>`:`<a ${at} href="${url}" target="_blank" rel="noopener">${im}</a>`}<h5>${esc(t)}${sub&&sub!==t?`<small>${esc(sub)}</small>`:""}</h5><a href="${url}" target="_blank" rel="noopener">${J?"YouTubeで見る ↗":u("yt")}</a></article>`}).join("");
-  document.getElementById("ch-prev").setAttribute("aria-label",J?"前の動画":u("ytPrev"));document.getElementById("ch-next").setAttribute("aria-label",J?"次の動画":u("ytNext"));
+  document.getElementById("ch-list").innerHTML=ch.map(x=>{const id=encodeURIComponent(x.id),url=`https://www.youtube.com/watch?v=${id}`,t=tr(x.title),sub=x.sub?tr(x.sub):"",em=x.embed!==false,at=`class="yt" aria-label="${esc(t)} ▶"`,im=`<img src="https://i.ytimg.com/vi/${id}/hq720.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}else this.remove()"><span class="play" aria-hidden="true"></span>`;return `<article class="song"><h3>${esc(t)}${sub&&sub!==t?`<small>${esc(sub)}</small>`:""}</h3>${em?`<button type="button" ${at} data-v="${id}">${im}</button>`:`<a ${at} href="${url}" target="_blank" rel="noopener">${im}</a>`}<a href="${url}" target="_blank" rel="noopener">${J?"YouTubeで見る ↗":u("yt")}</a></article>`}).join("");
 }
 /* ===== メンバーの新しい動画（youtube.json。GitHub の自動処理が数時間ごとに書き換える） ===== */
 let YTN=null;
@@ -1651,9 +1667,9 @@ function renderYtNew(){
   document.getElementById("yt-prev").setAttribute("aria-label",J?"前の動画":u("ytPrev"));document.getElementById("yt-next").setAttribute("aria-label",J?"次の動画":u("ytNext"));
 }
 RR.push(renderYtNew);
-["yt","ch"].forEach(k0=>{const box=document.getElementById(k0==="yt"?"yt-new":"ch-list"),p=document.getElementById(k0+"-prev"),n=document.getElementById(k0+"-next");
+(()=>{const box=document.getElementById("yt-new"),p=document.getElementById("yt-prev"),n=document.getElementById("yt-next");
   const up=()=>{p.disabled=box.scrollLeft<4;n.disabled=box.scrollLeft+box.clientWidth>=box.scrollWidth-4},go=k=>{const c=box.firstElementChild;if(c)box.scrollBy({left:k*(c.getBoundingClientRect().width+parseFloat(getComputedStyle(box).columnGap||0)),behavior:"smooth"})};
-  p.onclick=()=>go(-1);n.onclick=()=>go(1);box.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);new MutationObserver(up).observe(box,{childList:true});up()});
+  p.onclick=()=>go(-1);n.onclick=()=>go(1);box.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);new MutationObserver(up).observe(box,{childList:true});up()})();
 const supP=fetch("support.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(renderSupport).catch(()=>{document.getElementById("support").hidden=true});
 fetch("youtube.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(async d=>{await supP;YTN=d.items||[];renderYtNew()}).catch(()=>{});
 supP.finally(()=>
@@ -1754,7 +1770,7 @@ fetch("photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).
   const setOn=a=>{if(a===curA)return;curA=a;const hf=a&&a.getAttribute("href");links.forEach(x=>{const m=!!a&&x.getAttribute("href")===hf;x.classList.toggle("on",m);x.toggleAttribute("aria-current",m)});mb.classList.toggle("on",!!a&&[...document.querySelectorAll(".more-menu a")].some(x=>x.getAttribute("href")===hf));
     if(a){const v=[...ul.querySelectorAll("a")].find(x=>x.getAttribute("href")===hf&&x.offsetParent);if(v)a=v}
     if(a&&ul.contains(a)&&ul.scrollWidth>ul.clientWidth){const l=a.offsetLeft-ul.clientWidth/2+a.offsetWidth/2;ul.scrollTo({left:l,behavior:"smooth"})}};
-  const pick=()=>{if(document.body.classList.contains("offer-page"))return setOn(null);const y=innerHeight*0.3;let hit=null;for(const s of secs){if(s.hidden)continue;const r=s.getBoundingClientRect();if(r.top<=y)hit=s}
+  const pick=()=>{if(/offer-page|cheer-page/.test(document.body.className))return setOn(null);const y=innerHeight*0.3;let hit=null;for(const s of secs){if(s.hidden)continue;const r=s.getBoundingClientRect();if(r.top<=y)hit=s}
     setOn(hit?links.find(a=>a.getAttribute("href")==="#"+hit.id):null)};
   const end=()=>ul.classList.toggle("at-end",ul.scrollLeft+ul.clientWidth>=ul.scrollWidth-4);
   addEventListener("scroll",pick,{passive:true});addEventListener("resize",()=>{pick();end()});ul.addEventListener("scroll",end,{passive:true});pick();end();
@@ -1817,29 +1833,31 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
 });
 </script>
 <script>
-/* 呼びたい方へ：別ページのように切り替えて表示（#offer のときだけ） */
+/* 呼びたい方へ・公式応援（掛け声）：別ページのように切り替えて表示（#offer・#cheer のときだけ） */
 (function(){
-  const sec=document.getElementById("offer");
-  sec.hidden=false;
-  let on=false, fromSite=false, savedY=0;
+  const PG={offer:"KARAを呼びたい方へ",cheer:"公式応援（掛け声）"}, sec=k=>document.getElementById(k);
+  for(const k in PG)sec(k).hidden=false;
+  let on="", fromSite=false, savedY=0;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const jump=(y)=>scrollTo({top:y,left:0,behavior:"instant"});
+  const cur=()=>{const h=location.hash.slice(1);return Object.hasOwn(PG,h)?h:""};
   function apply(){
-    const now=location.hash==="#offer";
-    document.body.classList.toggle("offer-page",now);
-    if(now){ if(!on&&window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+"#offer",title:"KARAを呼びたい方へ"});
-     sec.querySelectorAll(".rv").forEach(x=>x.classList.add("in")); jump(0); requestAnimationFrame(()=>jump(0)) }
+    const now=cur();
+    for(const k in PG)document.body.classList.toggle(k+"-page",k===now);
+    if(on==="cheer"&&now!=="cheer")document.querySelectorAll("#ch-list iframe").forEach(f=>f.replaceWith(f._b));
+    if(now){ if(on!==now&&window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+"#"+now,title:PG[now]});
+     sec(now).querySelectorAll(".rv").forEach(x=>x.classList.add("in")); jump(0); requestAnimationFrame(()=>jump(0)) }
     else if(on){ const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)); const go=()=>t?t.scrollIntoView({behavior:"instant"}):jump(savedY); go(); requestAnimationFrame(go) }
     on=now;
   }
   /* ページをめくるように、ふわっと入れ替える（スクロールして見えないように） */
   function route(){
-    if((location.hash==="#offer")===on)return apply();
+    if(cur()===on)return apply();
     if(document.startViewTransition&&!reduce) document.startViewTransition(apply); else apply();
   }
-  document.addEventListener("click",e=>{const a=e.target.closest('a[href="#offer"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
-    e.preventDefault();fromSite=true;savedY=scrollY;if(location.hash!=="#offer")history.pushState(null,"","#offer");route()});
-  document.getElementById("of-back").addEventListener("click",e=>{e.preventDefault();if(fromSite)history.back();else{savedY=0;history.pushState(null,"","#schedule");route()}});
+  document.addEventListener("click",e=>{const a=e.target.closest('a[href="#offer"],a[href="#cheer"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute("href");
+    e.preventDefault();fromSite=true;savedY=scrollY;if(location.hash!==h)history.pushState(null,"",h);route()});
+  document.querySelectorAll(".pg-back").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();if(fromSite)history.back();else{savedY=0;history.pushState(null,"",b.getAttribute("href"));route()}}));
   window.addEventListener("hashchange",route);
   document.addEventListener("click",e=>{const a=e.target.closest("a.of-jump");if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
   apply();
