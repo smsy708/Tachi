@@ -1627,7 +1627,7 @@ function renderSchedule(data){
   const ntRow=o=>`<li class="${o.k}" data-w="${esc(tr(o.who))}">${ntF(o.who)}<p class="nw"><span class="tag">${o.tag}</span><strong>${esc(tr(o.who))}</strong></p><p class="big">${o.big}</p><p class="ti">${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(tr(o.t))}<i aria-hidden="true">&nbsp;↗</i></a>`:esc(tr(o.t))}</p><p class="mt">${o.m.filter(Boolean).map(([l,v])=>`<span>${l?`<i>${l}</i>`:""}${v}</span>`).join("")}</p></li>`;
   const DL=J?"締め切り":u("ntDl"),EV=J?"開催":u("ntEv");
   const ntN=i=>(i.who?tr(i.who)+" ":"")+tr(i.short||i.title);
-  const rows=CAMPAIGNS.filter(c=>c.popup!==false).map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow({k:"rc",tag:J?"募集中":u("recruit"),who:c.who||"KAMILIA",big:c.end?ntLeft(c.end):"",url:c.url,t:c.title,m:[c.end&&[DL,ntD(c.end)]]})}));
+  const rows=CAMPAIGNS.filter(c=>c.popup!==false).map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow({k:"rc",tag:c.tag?esc(tr(c.tag)):J?"募集中":u("recruit"),who:c.who||"KAMILIA",big:c.end?ntLeft(c.end):c.big?`<b>${esc(c.big)}</b>`:"",url:c.url,t:c.title,m:[c.end&&[DL,ntD(c.end)]]})}));
   /* 上の帯は1行だけ。中身はポップアップ（#ntp）に、締め切りが近い順で並べる。締め切りのないものは最後 */
   if(open.length||rows.length||pins.length){
     rows.push(...open.map(i=>({end:i.apply.noEnd?"9999"+i.date:i.apply.end,n:ntN(i),h:ntRow({k:"op",tag:J?"受付中":u("open"),who:i.who||"KARA",big:i.apply.noEnd?`<b>${i.date.slice(5).split("-").map(Number).join("/")}</b>`:ntLeft(i.apply.end),url:i.url,t:i.title,m:[i.apply.noEnd?["",esc(tr(i.apply.label||""))]:[DL,ntD(i.apply.end)+(i.apply.label?" "+esc(tr(i.apply.label)):"")],[EV,ntD(i.date)]]})})),
