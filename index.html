@@ -1627,9 +1627,9 @@ function renderSchedule(data){
   const ntRow=o=>`<li class="${o.k}" data-w="${esc(tr(o.who))}">${ntF(o.who)}<p class="nw"><span class="tag">${o.tag}</span><strong>${esc(tr(o.who))}</strong></p><p class="big">${o.big}</p><p class="ti">${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(tr(o.t))}<i aria-hidden="true">&nbsp;↗</i></a>`:esc(tr(o.t))}</p><p class="mt">${o.m.filter(Boolean).map(([l,v])=>`<span>${l?`<i>${l}</i>`:""}${v}</span>`).join("")}</p></li>`;
   const DL=J?"締め切り":u("ntDl"),EV=J?"開催":u("ntEv");
   const ntN=i=>(i.who?tr(i.who)+" ":"")+tr(i.short||i.title);
-  const rows=CAMPAIGNS.map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow({k:"rc",tag:J?"募集中":u("recruit"),who:c.who||"KAMILIA",big:c.end?ntLeft(c.end):"",url:c.url,t:c.title,m:[c.end&&[DL,ntD(c.end)]]})}));
+  const rows=CAMPAIGNS.filter(c=>c.popup!==false).map(c=>({end:c.end||"9998",n:tr(c.short||c.title),h:ntRow({k:"rc",tag:J?"募集中":u("recruit"),who:c.who||"KAMILIA",big:c.end?ntLeft(c.end):"",url:c.url,t:c.title,m:[c.end&&[DL,ntD(c.end)]]})}));
   /* 上の帯は1行だけ。中身はポップアップ（#ntp）に、締め切りが近い順で並べる。締め切りのないものは最後 */
-  if(open.length||CAMPAIGNS.length||pins.length){
+  if(open.length||rows.length||pins.length){
     rows.push(...open.map(i=>({end:i.apply.noEnd?"9999"+i.date:i.apply.end,n:ntN(i),h:ntRow({k:"op",tag:J?"受付中":u("open"),who:i.who||"KARA",big:i.apply.noEnd?`<b>${i.date.slice(5).split("-").map(Number).join("/")}</b>`:ntLeft(i.apply.end),url:i.url,t:i.title,m:[i.apply.noEnd?["",esc(tr(i.apply.label||""))]:[DL,ntD(i.apply.end)+(i.apply.label?" "+esc(tr(i.apply.label)):"")],[EV,ntD(i.date)]]})})),
       ...pins.map(i=>({end:"9999"+i.date,n:ntN(i),h:ntRow({k:"fx",tag:J?"開催決定":u("fixed"),who:i.who||"KARA",big:`<b>${i.date.slice(5).split("-").map(Number).join("/")}</b>`,url:i.url,t:i.title,m:[[EV,ntD(i.date)],["",esc(tr(i.pin))]]})})));
     rows.sort((a,b)=>a.end<b.end?-1:a.end>b.end?1:0);
@@ -1653,7 +1653,7 @@ function renderSupport(d){
   SUP=d;const J=lang==="ja";
   CAMPAIGNS=(d.campaigns||[]).filter(campOpen);
   const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
-  document.getElementById("sup-camp").innerHTML=CAMPAIGNS.map(c=>`<div class="camp"><div class="top"><span class="tag">${J?"募集中":u("recruit")}</span><b>${link(c.url,tr(c.title))}</b>${c.end?`<span class="dl">${J?"募集の締め切り：":u("deadline")}${c.end.replaceAll("-",".")}</span>`:""}</div>${c.note?`<p>${esc(tr(c.note))}</p>`:""}</div>`).join("");
+  document.getElementById("sup-camp").innerHTML=CAMPAIGNS.map(c=>`<div class="camp"><div class="top"><span class="tag">${c.tag?esc(tr(c.tag)):J?"募集中":u("recruit")}</span><b>${link(c.url,tr(c.title))}</b>${c.end?`<span class="dl">${J?"募集の締め切り：":u("deadline")}${c.end.replaceAll("-",".")}</span>`:""}</div>${c.note?`<p>${esc(tr(c.note))}</p>`:""}</div>`).join("");
   const row=x=>`<li><span class="w">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}${esc(tr(x.who))}</span><span class="b">${link(x.url,tr(x.name))}<span class="price">${x.price?esc(tr(x.price))+(J?"（税込）":u("taxIn")):(J?"料金はアプリ内で確認":u("priceApp"))}</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></li>`;
   document.getElementById("sup-clubs").innerHTML=(d.clubs||[]).map(row).join("");
   document.getElementById("sup-chats").innerHTML=(d.chats||[]).map(row).join("");
