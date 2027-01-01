@@ -2,6 +2,7 @@
  "_使い方": "サイトの中身（予定・応援・おすすめ・参戦歴など）の韓国語(ko)と英語(en)の訳。左に日本語をそのまま、右に訳を書く。日本語の文を書き換えたときは、ここの左側も同じに直す（合わないと、その部分だけ日本語のまま出る）。",
  "ko": {
   "投票中": "투표 중",
+  "期限未定": "기한 미정",
   "KARA 20周年 聴きたい曲・好きな曲 TOP10投票": "KARA 20주년 듣고 싶은 곡·좋아하는 곡 TOP10 투표",
   "聴きたい曲・好きな曲 TOP10投票": "듣고 싶은 곡·좋아하는 곡 TOP10 투표",
   "KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで順位をつける投票です。片方だけでもOK、匿名で参加できます。投票するとランキングが見られます。": "KARA의 곡 중에서 ‘듣고 싶은 곡’과 ‘좋아하는 곡’을 10곡씩 골라 순위를 매기는 투표예요. 한쪽만 해도 OK, 익명으로 참여할 수 있어요. 투표하면 랭킹을 볼 수 있어요.",
@@ -252,6 +253,7 @@
  },
  "en": {
   "投票中": "Vote",
+  "期限未定": "End date TBD",
   "KARA 20周年 聴きたい曲・好きな曲 TOP10投票": "KARA 20th Anniversary: Vote for Your Top 10 Songs",
   "聴きたい曲・好きな曲 TOP10投票": "Vote for Your Top 10 KARA Songs",
   "KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで順位をつける投票です。片方だけでもOK、匿名で参加できます。投票するとランキングが見られます。": "Pick and rank 10 KARA songs you want to hear live and 10 you love most. You can vote in just one category, and it's anonymous. Vote to see the rankings.",
