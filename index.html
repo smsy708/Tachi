@@ -38,6 +38,7 @@
   --f-mono:"DM Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
+html:lang(zh-Hant){--f-disp:"Noto Serif TC","Songti TC","PMingLiU",serif;--f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -697,11 +698,12 @@ html.oping body>*:not(#op),html.oping body>*:not(#op) *{visibility:hidden!import
       </div>
     </div>
     <div class="lang-dd">
-      <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="言語 / 언어 / Language"><span class="flag flag-cur"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="7.2" fill="#bc002d"/></svg></span><span class="lang-cur">日本語</span><span class="caret">▾</span></button>
+      <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="言語 / 언어 / Language / 語言"><span class="flag flag-cur"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="7.2" fill="#bc002d"/></svg></span><span class="lang-cur">日本語</span><span class="caret">▾</span></button>
       <div class="lang lang-menu" role="group" aria-label="言語" hidden>
         <button id="lang-ja" aria-pressed="true"><span class="flag"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="7.2" fill="#bc002d"/></svg></span>日本語</button>
         <button id="lang-ko" aria-pressed="false"><span class="flag"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><g transform="rotate(-33.69 18 12)"><circle cx="18" cy="12" r="6" fill="#cd2e3a"/><path d="M12 12a6 6 0 0 0 12 0" fill="#0047a0"/><circle cx="15" cy="12" r="3" fill="#cd2e3a"/><circle cx="21" cy="12" r="3" fill="#0047a0"/></g><g fill="#111"><rect x="6.13" y="5.18" width="1.2" height="5.2" transform="rotate(213.69 8.43 7.78)"/><rect x="7.83" y="5.18" width="1.2" height="5.2" transform="rotate(213.69 8.43 7.78)"/><rect x="9.53" y="5.18" width="1.2" height="5.2" transform="rotate(213.69 8.43 7.78)"/><rect x="25.27" y="5.18" width="1.2" height="5.2" transform="rotate(326.31 27.57 7.78)"/><rect x="26.97" y="5.18" width="1.2" height="5.2" transform="rotate(326.31 27.57 7.78)"/><rect x="28.67" y="5.18" width="1.2" height="5.2" transform="rotate(326.31 27.57 7.78)"/><rect x="25.27" y="13.62" width="1.2" height="5.2" transform="rotate(33.69 27.57 16.22)"/><rect x="26.97" y="13.62" width="1.2" height="5.2" transform="rotate(33.69 27.57 16.22)"/><rect x="28.67" y="13.62" width="1.2" height="5.2" transform="rotate(33.69 27.57 16.22)"/><rect x="6.13" y="13.62" width="1.2" height="5.2" transform="rotate(146.31 8.43 16.22)"/><rect x="7.83" y="13.62" width="1.2" height="5.2" transform="rotate(146.31 8.43 16.22)"/><rect x="9.53" y="13.62" width="1.2" height="5.2" transform="rotate(146.31 8.43 16.22)"/></g></svg></span>한국어</button>
         <button id="lang-en" aria-pressed="false"><span class="flag"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true" preserveAspectRatio="none"><rect width="36" height="24" fill="#fff"/><rect y="0.000" width="36" height="1.846" fill="#b22234"/><rect y="3.692" width="36" height="1.846" fill="#b22234"/><rect y="7.385" width="36" height="1.846" fill="#b22234"/><rect y="11.077" width="36" height="1.846" fill="#b22234"/><rect y="14.769" width="36" height="1.846" fill="#b22234"/><rect y="18.462" width="36" height="1.846" fill="#b22234"/><rect y="22.154" width="36" height="1.846" fill="#b22234"/><rect width="14.4" height="12.923" fill="#3c3b6e"/><circle cx="1.6" cy="1.4" r=".55" fill="#fff"/><circle cx="4.2" cy="1.4" r=".55" fill="#fff"/><circle cx="6.8" cy="1.4" r=".55" fill="#fff"/><circle cx="9.4" cy="1.4" r=".55" fill="#fff"/><circle cx="12.0" cy="1.4" r=".55" fill="#fff"/><circle cx="2.9" cy="3.6" r=".55" fill="#fff"/><circle cx="5.5" cy="3.6" r=".55" fill="#fff"/><circle cx="8.1" cy="3.6" r=".55" fill="#fff"/><circle cx="10.7" cy="3.6" r=".55" fill="#fff"/><circle cx="1.6" cy="5.8" r=".55" fill="#fff"/><circle cx="4.2" cy="5.8" r=".55" fill="#fff"/><circle cx="6.8" cy="5.8" r=".55" fill="#fff"/><circle cx="9.4" cy="5.8" r=".55" fill="#fff"/><circle cx="12.0" cy="5.8" r=".55" fill="#fff"/><circle cx="2.9" cy="8.0" r=".55" fill="#fff"/><circle cx="5.5" cy="8.0" r=".55" fill="#fff"/><circle cx="8.1" cy="8.0" r=".55" fill="#fff"/><circle cx="10.7" cy="8.0" r=".55" fill="#fff"/><circle cx="1.6" cy="10.2" r=".55" fill="#fff"/><circle cx="4.2" cy="10.2" r=".55" fill="#fff"/><circle cx="6.8" cy="10.2" r=".55" fill="#fff"/><circle cx="9.4" cy="10.2" r=".55" fill="#fff"/><circle cx="12.0" cy="10.2" r=".55" fill="#fff"/></svg></span>English</button>
+        <button id="lang-zh" aria-pressed="false" lang="zh-Hant"><span class="flag"><svg viewBox="0 0 36 24" width="20" height="14" aria-hidden="true"><rect width="36" height="24" fill="#f6c2b0"/><text x="18" y="18.5" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1026" font-family="PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">繁</text></svg></span>繁體中文</button>
       </div>
     </div>
   </div>
@@ -1154,11 +1156,182 @@ const EN = {
   col_h:"Collection",col_lead:"Only photos I took myself.",
   foot:"This is not an official KARA site. It is a personal fan page."
 };
+/* 繁体字中国語（香港・台湾） */
+const ZH = {
+  nav_ph:"照片",
+  nav_sched:"行程",
+  nav_sup:"應援",
+  nav_songs:"My Favorites",
+  nav_tags:"主題標籤",
+  nav_sky:"星座",
+  nav_hist:"參戰紀錄",
+  nav_picks:"推薦作品",
+  nav_likes:"讚・回覆",
+  nav_hl:"精選貼文",
+  nav_more:"其他",
+  nav_offer:"致想邀請KARA的您",
+  motto_sub:"回憶，如星座一般",
+  ph_more:"在Instagram看更多照片",
+  c1:"自2010.08.30起",
+  days:"天",
+  c1s:"從在電視上看到KARA、成為粉絲的那天起",
+  c2:"距離出道20週年",
+  c3:"參戰過的演唱會・活動",
+  times:"次",
+  sched_h:"KARA的主要行程・出演節目",
+  sched_note:"※並非全部，僅摘錄部分介紹",
+  sched_offer:"活動・節目負責人請看：想邀請KARA的話請點這裡 →",
+  sched_recent:"最近的出演・活動",
+  sup_h:"應援・交流",
+  sup_lead:"整理了現在可以參加的應援企劃，以及成員們的粉絲俱樂部與私訊服務。",
+  sup_chat:"私訊服務",
+  sup_fc:"粉絲俱樂部",
+  sup_yt:"成員的YouTube",
+  yt_new:"最新影片",
+  yt_ch:"頻道",
+  sup_sns:"成員的Instagram・X",
+  ch_go:"官方應援（口號）練習請點這裡",
+  songs_h:"My Favorites",
+  tags_h:"希望大家在X上看看的主題標籤",
+  tags_lead:"點一下就會在X開啟該標籤的貼文。",
+  sky_h:"回憶的星座",
+  sky_lead:"從2010年8月30日在電視上看到KARA、成為粉絲的那天開始的星座。我把參戰的每一天都化作一顆星。KARA的演出以線相連，成為星座。點選星星，就會顯示當天的演出。",
+  lg1:"KARA（團體）",
+  lg2:"成員個人",
+  lg3:"其他（IU・少女時代等）",
+  lg4:"大星星＝現場／小星星＝LV直播・線上直播",
+  sky_prev:"← 上一顆星",
+  sky_next:"下一顆星 →",
+  hist_h:"演唱會・活動參戰紀錄",
+  hist_lead:"現場、LV直播、線上直播都算在內。數字由清單自動計算。",
+  six_h:"見到6位成員的次數",
+  cty_h:"依國家・地區",
+  cty_note:"以演出舉辦地計算。LV直播與線上直播即使是在日本觀看，也算在演出舉辦地。",
+  picks_h:"特別推薦的作品",
+  likes_h:"來自KARA的讚與回覆",
+  hl_h:"精選貼文",
+  hl_lead:"過去貼文的精選。點一下就會在X開啟。",
+  of_back:"← 返回",
+  ch_h:"官方應援（口號）",
+  ch_lead:"這些是用來練習官方應援的影片，收集了能清楚聽到應援口號的影片。建議查好應援法，放在旁邊對照著練習。",
+  of_h:"致想邀請KARA的您",
+  of_lead:"致活動・節目・企業負責人。這裡整理了KARA與成員們最近在日本的活動。本頁為個人粉絲網站，與KARA及其經紀公司無關。",
+  of_lead_a:"邀約請洽",
+  of_lead_go:"下方的官方窗口",
+  of_lead_b:"。",
+  of_cta:"查看邀約窗口 ↓",
+  of_n1:"實績",
+  of_n2:"電視出演",
+  of_n3:"各成員",
+  of_n4:"今後行程",
+  of_n5:"主辦公司",
+  of_key2:"全體成員都會說日語",
+  of_key3:"不只音樂節目，也很擅長綜藝節目",
+  of_key1:"2027年是出道20週年（少女時代也一樣）",
+  of_key4:"傳聞2027年將舉辦演唱會",
+  of_key5:"※說不定也會發行新歌",
+  of_rec_h:"最近在日本的實績",
+  of_rec1:"2026年10月　在橫濱BUNTAI舉辦2天共4場Fan Concert（主辦：HUB JAPAN）",
+  of_rec3:"2025～2026年　「Kstyle PARTY」（有明競技場）、日韓友好60週年活動（大阪國際會議中心）、與私立惠比壽中學同台（Pia Arena MM）",
+  of_rec2:"2024年・2025年　連續2年舉辦日本巡演「KARASIA」（2025年為Pia Arena MM・GLION ARENA KOBE）",
+  of_rec5:"2024年7月　在日本發行新歌「I Do I Do」",
+  of_rec4:"每位成員每年都會在日本舉辦粉絲見面會。也有2人一起出演（知英・英知的聖誕秀，大阪希爾頓酒店，2025年12月）。",
+  of_tv_h:"最近在日本的電視出演",
+  of_mem_h:"成員們最近在日本的活動",
+  of_ct_gyn:"奎利",
+  of_ct_syn:"勝妍",
+  of_ct_nin:"Nicole",
+  of_ct_jin:"知英",
+  of_ct_yjn:"英知",
+  of_mct:"邀約窗口 ↓",
+  of_g1:"電視・戲劇・電影等",
+  of_gy_3:"選秀節目『R U Next?』教練（日本於ABEMA播出，2023年）",
+  of_g2:"演出・活動",
+  of_gy_1:"音樂劇『愛的迫降』徐丹一角（大阪・COOL JAPAN PARK OSAKA WW Hall，2025年12月）",
+  of_gy_2:"每年舉辦日本粉絲見面會（飯野Hall 2023年6月、所澤櫻花城 2024年5月、品川 2025年2月、東京Park Tower Hall 2025年12月）",
+  of_sy_1:"出演TBS『ラヴィット！』（2024年10月）",
+  of_sy_2:"在日本電視台『Best Artist 2025』與NiziU合作演出（2025年11月）",
+  of_sy_3:"主演電影『壁越しの彼女』在日本上映（2024年8月）",
+  of_sy_5:"日本粉絲見面會「絆」系列（東京・大阪・橫濱，2023～2024年）、情人節粉絲見面會（東京，2026年2月）",
+  of_g3:"音樂・寫真集",
+  of_sy_4:"日本首張EP『I・恋』（2025年，也參與作詞・作曲）與發售紀念Showcase（東京，2025年9月）",
+  of_sy_6:"寫真集『Inside You, Inside Me』（寶島社，2026年12月）與大阪・東京的發售紀念活動",
+  of_ni_1:"3度出演TBS『ラヴィット！』（2023年5月・7月・12月）",
+  of_ni_6:"在TBS『それSnow Manにやらせて下さい』新春特別節目與Snow Man進行舞蹈對決（2024年1月）",
+  of_ni_2:"在日本電視台『Best Artist 2025』與NiziU合作演出（2025年11月）",
+  of_ni_4:"日本公演「Special Day」（東京・大阪，2023年5月）",
+  of_ni_5:"日本Fan Concert「FanCon」（東京・名古屋・大阪 2023年，東京・大阪 2024年11月）",
+  of_ni_3:"日本單曲「Selfish」「Gravity」（2023年）與發行活動（名古屋，2023年11月）",
+  of_ji_1:"日本電視台『パンチドランク・ウーマン -脱獄まであと××日-』飾演Park Hayun（2026年1～3月）、TVer原創『収容者たちの前日譚』",
+  of_ji_2:"WOWOW『連続ドラマW MR -医薬情報担当者-』飾演Kang Youngjin（2026年10月～）",
+  of_ji_3:"電影『過怠』與唐田英里佳雙主演（東京國際影展 2026年10月，日本全國上映 2027年2月）",
+  of_ji_4:"電影『ファーストライド』（日本上映 2026年9月）、『ラブリセット 30日後、離婚します』（日本上映 2024年3月）",
+  of_ji_11:"出演富士電視台『真剣遊戯！THEバトルSHOW』（2026年11月）",
+  of_ji_8:"出演TBS『ハマダ歌謡祭★オオカミ少年』（2025年3月・10月萬聖節特別節目，2026年2月情人節特別節目）",
+  of_ji_9:"在TBS『モニタリング』的「透明卡拉OK 2026 in 新潟」熱唱「Mister」（2026年1月）",
+  of_ji_5:"富士電視台『歌ウマ女王日韓決戦 JAPAN ROUND』評審（2025年）、TBS『ラヴィット！』（2025年5月）、日本電視台『1億3000万人のSHOWチャンネル』（2025年12月）",
+  of_ji_10:"以逃走者身分出演富士電視台『逃走中』跨年夜特別節目（2024年12月）",
+  of_ji_7:"日本粉絲見面會「BICYCLE」系列（2024年起每年舉辦，東京・大阪）、大阪希爾頓酒店晚餐秀（2024年・2025年）",
+  of_ji_6:"寫真集『Still Me』（2026年6月）與發售紀念活動",
+  of_yj_1:"WOWOW『トロット・ガールズ・ジャパン』評審（2023～2024年）",
+  of_yj_2:"在日本電視台『Best Artist 2025』與NiziU合作演出（2025年11月）",
+  of_yj_4:"日本粉絲見面會（日經Hall 2023年6月、飯野Hall 2025年3月、有樂町 2026年3月）",
+  of_yj_6:"與知英的聖誕秀「Merry JIYOUNGJI」（大阪希爾頓酒店，2025年12月）",
+  of_yj_5:"KBS World開台20週年紀念活動（東京・第一生命Hall，2026年4月）",
+  of_yj_3:"個人單曲『Toi Toi Toi』日本盤（2023年12月）與東京的簽名會・迷你粉絲見面會",
+  of_up_h:"今後行程（日本）",
+  of_up_all:"查看完整行程 →",
+  of_tag_h:"想像邀請KARA時的盛況",
+  of_tag_d:"這是粉絲分享KARA魅力與經典場面的主題標籤。可以參考看看，邀請KARA時會有多熱烈。",
+  of_tag_go:"在X查看 ↗",
+  of_ct_h:"邀約窗口",
+  of_ct_kara:"KARA（團體・日本）",
+  of_ct_kara_l:"RBW JAPAN 聯絡表單",
+  of_ct_gy:"奎利",
+  of_ct_gy_l:"BigBoss Entertainment（官方Instagram）",
+  of_ct_sy:"勝妍",
+  of_ct_sy_l:"AER Entertainment（官方Instagram）",
+  of_ct_ni:"Nicole",
+  of_ct_ni_l:"iNKODE Entertainment（官方Instagram）",
+  of_ct_ni_m:"Nicole Japan Official（X・日本經紀人）",
+  of_ct_ji:"知英",
+  of_ct_ji_l:"Sweet Power 聯絡窗口（日本）",
+  of_ct_ji_k:"SMG（SW Management Group・韓國）",
+  of_ct_ji_m:"知英マネージャー【official】（X・日本）",
+  of_ct_yj:"英知",
+  of_ct_yj_l:"DSP Media（官方Instagram）",
+  of_org_h:"主辦・企劃過KARA日本公演的公司",
+  of_org_lead:"在此介紹過去的實績，供洽談演出時參考。",
+  of_org4:"RBW JAPAN股份有限公司（主辦・企劃）",
+  of_org4b:"Hands On Entertainment股份有限公司（製作）",
+  of_org4_l:"RBW JAPAN（官方網站）",
+  of_org4_s:"「KARA THE 5th JAPAN TOUR 2024 “KARASIA”」（LaLa arena TOKYO-BAY・Asue Arena大阪）、「KARA 15TH ANNIVERSARY FAN MEETING 2023～MOVE AGAIN～」（大阪・北九州・橫濱）",
+  of_org1:"HUB JAPAN股份有限公司（主辦）",
+  of_org1b:"NURIM股份有限公司（企劃）",
+  of_org1_l:"HUB JAPAN（官方Instagram）",
+  of_org1_s:"「KARA THE 6th JAPAN TOUR 2025 KARASIA：MAGICAL WORLD」（Pia Arena MM・GLION ARENA KOBE）、「2026 KARA JAPAN FAN-CON : Hello, KAMILIA!」（橫濱BUNTAI）",
+  of_org2:"SKY Perfect JSAT股份有限公司（主辦）",
+  of_org2b:"NAXMILE股份有限公司（製作・營運）",
+  of_org2_l:"Kandy Jam 官方頁面",
+  of_org2_s:"KARA與私立惠比壽中學的同台演出「Kandy Jam vol.1」（Pia Arena MM，2026年2月）",
+  of_org3:"在日本大韓民國民團等（主辦）",
+  of_org3b:"NEXTEP股份有限公司等（企劃・製作）",
+  of_org3_l:"民團（官方網站）",
+  of_org3_s:"日韓邦交正常化60週年「THE HARMONY 60th」KARA Special Live（大阪國際會議中心，2025年11月）",
+  of_org5:"Goodface股份有限公司（主辦）",
+  of_org5_l:"公演公告（UNIVERSAL MUSIC JAPAN）",
+  of_org5_s:"「KARA THE 4th JAPAN TOUR 2015 “KARASIA”」（大阪・名古屋・金澤・廣島・岡山・福岡・橫濱的全國巡演）",
+  of_note:"※ 內容根據官方公告與報導整理。聯絡方式可能有所變更，邀約前請先至各官方網站確認。",
+  intro_h:"初次認識KARA",
+  col_h:"收藏",
+  foot_top:"回到頁首 ↑",
+  foot:"本頁並非KARA官方網站，而是粉絲個人的頁面。"
+};
 const JA = {};
 document.querySelectorAll("[data-i]").forEach(el=>JA[el.dataset.i]=el.textContent);
 let lang = "ja";
 /* 中身の訳（i18n.json）と、JSで出す短い言葉の訳 */
-let CT={ko:{},en:{}};
+let CT={ko:{},en:{},zh:{}};
 const tr=x=>(lang==="ja"||x==null||x==="")?x:((CT[lang]||{})[x]??x);
 const UI={
  ko:{plan:"참전 예정",wd:"일월화수목금토",wdS:"",ofKara:n=>`그중 KARA ${n}회`,recruit:"모집 중",deadline:"모집 마감: ",open:"접수 중",fixed:"개최 확정",apply:"신청",left:n=>`${n}일 남음`,ended:"(종료)",
@@ -1178,25 +1351,34 @@ const UI={
   st:["Shows attended","KARA (group)","In person","Live viewing, stream, screening","Venues visited","Countries / regions visited"],cty:["Location","In person","LV / stream","Total"],
   all:"All",other:"Other",remote:"LV, stream, screening, online",n:k=>`${k}`,none:"No shows match these filters.",
   lkOpen:n=>`View all screenshots (${n})`,lkClose:"Close",lkFrom:"Like / reply from ",prev:"‹ Prev",nextB:"Next ›",slide:"Swipe",openX:"Open on X ↗",video:"Video",
-  ann:(t,n)=>`${t} (${n}${(n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th")} anniversary)`}
+  ann:(t,n)=>`${t} (${n}${(n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th")} anniversary)`},
+ zh:{plan:"預定參戰",wd:"日一二三四五六",ofKara:n=>`其中KARA ${n}次`,recruit:"募集中",deadline:"募集截止：",open:"受理中",fixed:"確定舉辦",apply:"申請",left:n=>`剩${n}天`,ended:"（已結束）",
+  ntT:"通知",ntDl:"截止",ntEv:"舉辦",ntToday:"今天截止",ntN:n=>`通知 ${n}則`,ntNear:"截止：",ntOpen:"開啟",close:"關閉",
+  noApply:"目前沒有受理中的申請",next:"。下一個行程：",noUp:"目前還沒有確定的行程。",noPast:"最近2個月沒有出演。",pastMore:"更早的出演・活動（最近2個月）",asOf:d=>`KARA與成員們的發售・活動・電視出演・紀念日。截至${d}。`,loadErr:"無法載入行程。",
+  taxIn:"（含稅）",priceApp:"費用請在App內確認",yt:"在YouTube觀看 ↗",ytPrev:"上一部影片",ytNext:"下一部影片",amazon:"在Amazon查看 ↗",more:"推薦作品會陸續增加",copy:"複製",copied:"已複製",
+  gap:"等待再次相見的6年",origT:"在電視上看到KARA、成為粉絲的那天",origV:"星座從這裡開始",
+  st:["參戰次數","KARA（團體）","現場","LV直播・線上直播・電影院放映","去過的場館","到現場去過的國家・地區"],cty:["舉辦地","現場","LV・線上直播","合計"],
+  all:"全部",other:"其他",remote:"LV・線上直播・電影院放映・線上",n:k=>`${k}場`,none:"沒有符合條件的演出。",
+  lkOpen:n=>`查看截圖一覽（${n}張）`,lkClose:"收起一覽",lkFrom:"收到的讚・回覆：",prev:"‹ 上一張",nextB:"下一張 ›",slide:"滑動",openX:"在X開啟 ↗",video:"影片",
+  ann:(t,n)=>`${t}${n}週年`}
 };
 const u=k=>(UI[lang]||{})[k];
 const RR=[]; /* 言語を切り替えたときに描き直す処理 */
 function setLang(l,auto){
   lang=l;
-  document.documentElement.lang = l;
-  const D=l==="ko"?KO:l==="en"?EN:JA;
+  document.documentElement.lang = l==="zh"?"zh-Hant":l;if(l==="zh"&&!document.getElementById("f-zh"))document.head.insertAdjacentHTML("beforeend",'<link id="f-zh" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">');
+  const D=l==="ko"?KO:l==="en"?EN:l==="zh"?ZH:JA;
   document.querySelectorAll("[data-i]").forEach(el=>{
     const k=el.dataset.i; const t=D[k]??JA[k]; if(t!==undefined) el.textContent=t;
     el.classList.toggle("ko-only", l==="ko");
   });
-  ["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).setAttribute("aria-pressed",l===x));
-  {const c=document.querySelector(".lang-cur");if(c)c.textContent=document.getElementById("lang-"+l).textContent;const fc=document.querySelector(".flag-cur"),fl=document.querySelector("#lang-"+l+" .flag");if(fc&&fl)fc.innerHTML=fl.innerHTML}
+  ["ja","ko","en","zh"].forEach(x=>document.getElementById("lang-"+x).setAttribute("aria-pressed",l===x));
+  {const c=document.querySelector(".lang-cur");if(c)c.textContent=document.getElementById("lang-"+l).lastChild.textContent;const fc=document.querySelector(".flag-cur"),fl=document.querySelector("#lang-"+l+" .flag");if(fc&&fl)fc.innerHTML=fl.innerHTML}
   if(!auto)try{localStorage.setItem("lang",l)}catch(e){}
   renderLikesLead();
   RR.forEach(f=>{try{f()}catch(e){}});
 }
-["ja","ko","en"].forEach(x=>document.getElementById("lang-"+x).onclick=()=>setLang(x));
+["ja","ko","en","zh"].forEach(x=>document.getElementById("lang-"+x).onclick=()=>setLang(x));
 
 /* ===== カウンター ===== */
 const DAY=86400000;
@@ -1485,6 +1667,7 @@ function renderLikesLead(){
   const EN_NAME={"ギュリ":"Gyuri","スンヨン":"Seungyeon","ニコル":"Nicole","ジヨン":"Jiyoung","ヨンジ":"Youngji","ハラ":"Hara"};
   document.getElementById("likes-lead").textContent = lang==="ko"
     ? `2023년부터 ${LIKES.length}번. 가장 많이 받은 멤버는 ${by[0][0]} (${by[0][1]}번).`
+    : lang==="zh" ? `從2023年起共${LIKES.length}次。最多的是${tr(by[0][0])}（${by[0][1]}次）。`
     : lang==="en" ? `${LIKES.length} since 2023. Most from ${EN_NAME[by[0][0]]||by[0][0]} (${by[0][1]}).`
     : `2023年から${LIKES.length}回。いちばん多いのは${by[0][0]}（${by[0][1]}回）。`;
 }
@@ -1534,9 +1717,9 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const TODAY=iso(today);
 const WD="日月火水木金土";
 /* 日付未定（月だけ決まっている）の予定：「2027.01 日付未定」と出す */
-function schedRowTbd(it,past){const tbd=lang==="ja"?"日付未定":lang==="ko"?"날짜 미정":"Date TBA";const h=schedRow(Object.assign({},it,{date_tbd:false,_tbd:true}),past);return h.replace(/<span class="d">[\s\S]*?<\/small><\/span>/,`<span class="d">${it.date.slice(0,4)}.${it.date.slice(5,7)}<small>${tbd}</small></span>`)}
-function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":u("wd")[k];return `<i class="ym">${d.slice(0,4)}.${d.slice(5,7)}.</i>${d.slice(8)}<small>${w}</small>`}
-const MON=d=>{const y=+d.slice(0,4),m=+d.slice(5,7);return lang==="ja"?`${y}年${m}月`:lang==="ko"?`${y}년 ${m}월`:new Date(y,m-1,1).toLocaleDateString("en",{month:"long",year:"numeric"})};
+function schedRowTbd(it,past){const tbd=lang==="ja"?"日付未定":lang==="ko"?"날짜 미정":lang==="zh"?"日期未定":"Date TBA";const h=schedRow(Object.assign({},it,{date_tbd:false,_tbd:true}),past);return h.replace(/<span class="d">[\s\S]*?<\/small><\/span>/,`<span class="d">${it.date.slice(0,4)}.${it.date.slice(5,7)}<small>${tbd}</small></span>`)}
+function fmt(d){const x=new Date(d+"T00:00:00"),k=x.getDay();const w=lang==="ja"?WD[k]+"曜":lang==="ko"?u("wd")[k]+"요일":lang==="zh"?"週"+u("wd")[k]:u("wd")[k];return `<i class="ym">${d.slice(0,4)}.${d.slice(5,7)}.</i>${d.slice(8)}<small>${w}</small>`}
+const MON=d=>{const y=+d.slice(0,4),m=+d.slice(5,7);return lang==="ja"||lang==="zh"?`${y}年${m}月`:lang==="ko"?`${y}년 ${m}월`:new Date(y,m-1,1).toLocaleDateString("en",{month:"long",year:"numeric"})};
 /* 月が変わるところに見出しを入れて並べる */
 function schedMonths(list,past){let m="";return list.map(i=>{const k=i.date.slice(0,7),h=k!==m?`<li class="mon">${MON(i.date)}</li>`:"";m=k;return h+schedRow(i,past)}).join("")}
 function kindCls(k){return k==="テレビ"?"tv":(k==="イベント"||k==="公演")?"big":""}
@@ -1544,7 +1727,7 @@ function soonBadge(it,past){
   if(past||it.date_tbd||it._tbd||typeof TODAY==="undefined")return "";
   const dd=Math.round((new Date(it.date+"T00:00:00")-new Date(TODAY+"T00:00:00"))/864e5);
   if(dd<0||dd>7)return "";
-  const L=lang==="ja"?(dd===0?"今日":dd===1?"明日":`あと${dd}日`):lang==="ko"?(dd===0?"오늘":dd===1?"내일":`D-${dd}`):(dd===0?"Today":dd===1?"Tomorrow":`In ${dd} days`);
+  const L=lang==="ja"?(dd===0?"今日":dd===1?"明日":`あと${dd}日`):lang==="zh"?(dd===0?"今天":dd===1?"明天":`剩${dd}天`):lang==="ko"?(dd===0?"오늘":dd===1?"내일":`D-${dd}`):(dd===0?"Today":dd===1?"Tomorrow":`In ${dd} days`);
   return `<span class="soon${dd===0?" now":""}">${L}</span>`;
 }
 function schedRow(it,past){
@@ -1552,7 +1735,7 @@ function schedRow(it,past){
   const T=it._ann?(lang==="ja"?it.title:it._ann.n?u("ann")(tr(it._ann.t),it._ann.n):tr(it._ann.t)):tr(it.title);
   const t=(it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(T)}</a>`:`<span class="t">${esc(T)}</span>`)+(it.status?`<span class="st">${esc(tr(it.status))}</span>`:"");
   if(it.status) past=past+" cancel";
-  const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.noEnd?"":it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
+  const ap=it.apply?`<span class="ap">${esc(it.apply.label?tr(it.apply.label):(lang==="ja"?"申し込み":u("apply")))}${lang==="ja"||lang==="zh"?"：":": "}${it.apply.start.replaceAll("-",".")}〜${it.apply.noEnd?"":it.apply.end.replaceAll("-",".")}${it.apply.end<TODAY?(lang==="ja"?"（終了）":u("ended")):""}</span>`:"";
   return `<li class="${String(past).replace("true","past").replace("false","")}${kindCls(it.kind)==="big"?" ev":""}"><span class="d">${fmt(it.date)}</span><span class="b"><span class="hd"><span class="w">${esc(tr(it.who||""))}</span><span class="k ${kindCls(it.kind)}">${esc(tr(it.kind))}</span>${soonBadge(it,past)}${it.country?`<span class="cc ${it.country==="KR"?"kr":"jp"}">${esc(tr(it.country==="KR"?"韓国":"日本"))}</span>`:""}</span>${t}<span class="p">${esc([tr(it.time),tr(it.place)].filter(Boolean).join(" · "))}</span>${ap}</span></li>`;
 }
 /* 記念日：毎年くり返す日。当日まで30日以内になったら予定に出す */
@@ -1583,7 +1766,7 @@ function ntMore(){
   const hid=ul.scrollHeight-end<16?[]:[...ul.children].filter(l=>l.offsetTop-ul.offsetTop+l.offsetHeight>end-40);
   b.hidden=!hid.length;if(!hid.length)return;
   const n=hid.length,w=[...new Set(hid.map(l=>l.dataset.w))].join(lang==="en"?", ":"・");
-  b.innerHTML=`<span><i aria-hidden="true">↓</i>${lang==="ja"?`下にあと${n}件`:lang==="ko"?`아래에 ${n}건 더`:`${n} more below`}<b>${esc(w)}</b></span>`;
+  b.innerHTML=`<span><i aria-hidden="true">↓</i>${lang==="ja"?`下にあと${n}件`:lang==="zh"?`下面還有${n}則`:lang==="ko"?`아래에 ${n}건 더`:`${n} more below`}<b>${esc(w)}</b></span>`;
 }
 document.getElementById("ntp-list").addEventListener("scroll",ntMore,{passive:true});addEventListener("resize",()=>{if(ntp.open)ntMore()});
 document.getElementById("ntp-more").addEventListener("click",()=>{const ul=document.getElementById("ntp-list");ul.scrollBy({top:ul.clientHeight*.75,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
@@ -1604,7 +1787,7 @@ function renderSchedule(data){
   /* 受付が何回かに分かれる予定（applies）：終わっていない最初の受付を apply にする。全部終わったら最後の受付。end がない受付は開催日まで（締め切りは出さない）。pin は始まる前に出す一言 */
   for(const i of data.items||[])if(i.applies&&i.applies.length){const L=i.applies.map(p=>p.end?p:{...p,end:i.date,noEnd:true});i.apply=L.find(p=>TODAY<=p.end)||L[L.length-1];if(i.apply.pin)i.pin=i.apply.pin}
   /* 噂情報：公式発表の前の話。日付が決まっていないので一覧とは別に出す */
-  document.getElementById("sched-rumor").innerHTML=(data.rumors||[]).map(r=>`<p class="rumor"><span class="tag">${J?"噂":lang==="ko"?"소문":"RUMOR"}</span><span><span class="t">${esc(tr(r.text))}</span>${r.note?`<small>${esc(tr(r.note))}</small>`:""}</span></p>`).join("");
+  document.getElementById("sched-rumor").innerHTML=(data.rumors||[]).map(r=>`<p class="rumor"><span class="tag">${J?"噂":lang==="ko"?"소문":lang==="zh"?"傳聞":"RUMOR"}</span><span><span class="t">${esc(tr(r.text))}</span>${r.note?`<small>${esc(tr(r.note))}</small>`:""}</span></p>`).join("");
   const items=(data.items||[]).filter(annivNear).concat(annivItems(data.anniversaries)).sort((a,b)=>a.date<b.date?-1:1);
   const up=items.filter(i=>i.date>=TODAY);
   const recentFrom=iso(new Date(today.getTime()-60*DAY));
@@ -1620,7 +1803,7 @@ function renderSchedule(data){
   const pins=up.filter(i=>i.pin&&!i.status&&!open.includes(i)&&!(i.apply&&i.apply.end<TODAY));
   const nb=document.getElementById("notice-body");
   /* お知らせ1件＝カード1枚。種類ごとに色を変え（受付中 op／募集中 rc／開催決定 fx）、顔・名前・残り日数を大きく出す */
-  const ntD=d=>{const w=J?"日月火水木金土":u("wd"),k=w[new Date(d+"T00:00:00").getDay()],m=d.slice(5).split("-").map(Number).join("/");return J?`${m}（${k}）`:lang==="ko"?`${m}(${k})`:`${m} (${k})`};
+  const ntD=d=>{const w=J?"日月火水木金土":u("wd"),k=w[new Date(d+"T00:00:00").getDay()],m=d.slice(5).split("-").map(Number).join("/");return J||lang==="zh"?`${m}（${k}）`:lang==="ko"?`${m}(${k})`:`${m} (${k})`};
   const ntF=who=>{const L=String(who).split("・").map(n=>[n,((SUP&&SUP.sns||[]).find(x=>x.who===n)||{}).x]);
     return `<span class="fc${L.length>1?" two":""}">${L.slice(0,2).map(([n,x])=>x||n==="KARA"||n==="KAMILIA"?`<img src="icons/${!x?n.toLowerCase():"x/"+encodeURIComponent(x.replace(/^_+/,""))}.jpg${n==="KAMILIA"?"?v=2":""}" alt="" width="48" height="48">`:`<em aria-hidden="true">${esc(tr(n))}</em>`).join("")}</span>`};
   const ntLeft=end=>end===TODAY?`<b class="td">${J?"今日まで":u("ntToday")}</b>`:(J?`あと${Math.ceil((new Date(end+"T23:59:59")-new Date())/DAY)}日`:u("left")(Math.ceil((new Date(end+"T23:59:59")-new Date())/DAY))).replace(/\d+/,"<b>$&</b>");
@@ -1641,7 +1824,7 @@ function renderSchedule(data){
     ntReady();
   }else{
     const next=up.find(i=>!i.status);
-    nb.innerHTML=`<div class="item"><span class="tag quiet">INFO</span><span>${J?"いま受付中の申し込みはありません":u("noApply")}${next?`${J?"。次の予定：":". "+u("next")}<b>${next.date.slice(5).replace("-","/")}</b> ${esc(tr(next.who||""))} ${esc(tr(next.title))}`:""}</span></div>`;
+    nb.innerHTML=`<div class="item"><span class="tag quiet">INFO</span><span>${J?"いま受付中の申し込みはありません":u("noApply")}${next?`${J?"。次の予定：":(lang==="zh"?"":". ")+u("next")}<b>${next.date.slice(5).replace("-","/")}</b> ${esc(tr(next.who||""))} ${esc(tr(next.title))}`:""}</span></div>`;
   }
 }
 /* ===== 応援（support.json）：企画は受付期間中ならお知らせ欄にも出す ===== */
@@ -1665,7 +1848,7 @@ function renderSupport(d){
   document.getElementById("sup-yt").innerHTML=yt.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img class="ic" src="${esc(x.icon)}" alt="" loading="lazy">`:""}<span><b>${esc(tr(x.who))}</b><span class="n">${esc(x.name)} ↗</span>${x.note?`<small>${esc(tr(x.note))}</small>`:""}</span></a></li>`).join("");
   const ch=d.cheer||[];document.getElementById("cheer-box").hidden=!ch.length;
   /* 応援法の検索：言葉は表示の言語に合わせる */
-  const fq=J?"KARA 公式応援":lang==="ko"?"KARA 응원법":"KARA fan chant guide",fa=document.getElementById("ch-find");fa.textContent=fq+" 🔍";fa.href="https://www.google.com/search?q="+encodeURIComponent(fq);
+  const fq=J?"KARA 公式応援":lang==="zh"?"KARA 應援法":lang==="ko"?"KARA 응원법":"KARA fan chant guide",fa=document.getElementById("ch-find");fa.textContent=fq+" 🔍";fa.href="https://www.google.com/search?q="+encodeURIComponent(fq);
   document.getElementById("ch-list").innerHTML=ch.map(x=>{const id=encodeURIComponent(x.id),url=`https://www.youtube.com/watch?v=${id}`,t=tr(x.title),sub=x.sub?tr(x.sub):"",em=x.embed!==false,at=`class="yt" aria-label="${esc(t)} ▶"`,im=`<img src="https://i.ytimg.com/vi/${id}/hq720.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}else this.remove()"><span class="play" aria-hidden="true"></span>`;return `<article class="song"><h3>${esc(t)}${sub&&sub!==t?`<small>${esc(sub)}</small>`:""}</h3>${em?`<button type="button" ${at} data-v="${id}">${im}</button>`:`<a ${at} href="${url}" target="_blank" rel="noopener">${im}</a>`}<a href="${url}" target="_blank" rel="noopener">${J?"YouTubeで見る ↗":u("yt")}</a></article>`}).join("");
 }
 /* ===== メンバーの新しい動画（youtube.json。GitHub の自動処理が数時間ごとに書き換える） ===== */
@@ -1691,7 +1874,7 @@ fetch("schedule.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()
 
 /* ===== おすすめ（picks.json） ===== */
 fetch("picks.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-  const go=(h,s)=>h?`<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${s?(lang==="ja"?`${esc(s)}で見る ↗`:lang==="ko"?`${esc(s)}에서 보기 ↗`:`Watch on ${esc(s)} ↗`):(lang==="ja"?"Amazonで見る ↗":u("amazon"))}</a>`:"";
+  const go=(h,s)=>h?`<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${s?(lang==="ja"?`${esc(s)}で見る ↗`:lang==="zh"?`在${esc(s)}觀看 ↗`:lang==="ko"?`${esc(s)}에서 보기 ↗`:`Watch on ${esc(s)} ↗`):(lang==="ja"?"Amazonで見る ↗":u("amazon"))}</a>`:"";
   const dvd=d.dvd||[];
   const rPicks=()=>document.getElementById("top3").innerHTML=dvd.map(x=>`<li>${x.img?`<div class="jk"><img src="${esc(x.img)}" alt="${esc(tr(x.title))}" loading="lazy"></div>`:""}${x.tag?`<span class="tg">${esc(x.tag)}</span>`:""}<b>${esc(tr(x.title))}</b>${x.comment?`<p>${esc(tr(x.comment))}</p>`:""}${go(x.url,x.site)}</li>`).join("")
     +`<li class="wait more"><span class="am">and more…</span><span>${lang==="ja"?"おすすめは順次追加していきます":u("more")}</span></li>`;
@@ -1703,12 +1886,13 @@ fetch("highlights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject
   const posts=(d.posts||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.url>a.url?1:-1));
   if(!posts.length) return;
   const box=document.getElementById("hl-list");
-  const card=p=>`<article><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="${lang==="ko"?"ko":lang==="en"?"en":"ja"}" data-conversation="none" data-align="center"><div class="who"><b>Tachi</b><span>${esc(p.date.replaceAll("-","."))}</span>${p.media?`<i class="md">${esc(lang==="ja"?p.media:u("video"))}</i>`:""}</div><p>${esc(p.text)}</p><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${lang==="ja"?"Xで開く ↗":u("openX")}</a></blockquote>${p.note?`<div class="note">${esc(p.note)}</div>`:""}</article>`;
+  const card=p=>`<article><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="${lang==="zh"?"zh-tw":lang==="ko"?"ko":lang==="en"?"en":"ja"}" data-conversation="none" data-align="center"><div class="who"><b>Tachi</b><span>${esc(p.date.replaceAll("-","."))}</span>${p.media?`<i class="md">${esc(lang==="ja"?p.media:u("video"))}</i>`:""}</div><p>${esc(p.text)}</p><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${lang==="ja"?"Xで開く ↗":u("openX")}</a></blockquote>${p.note?`<div class="note">${esc(p.note)}</div>`:""}</article>`;
   /* 最初は4件だけ。残りはボタンで出す（スマホで欄が長くなりすぎるため） */
   const FIRST=4;
   box.innerHTML=posts.slice(0,FIRST).map(card).join("");
   if(posts.length>FIRST){const n=posts.length-FIRST,mb=document.createElement("p");mb.className="hl-more";
-    mb.innerHTML=`<button type="button">${lang==="ko"?`하이라이트 더 보기 (${n}개)`:lang==="en"?`See more highlights (${n})`:`ハイライトをもっと見る（残り${n}件）`}</button>`;
+    const lb=()=>lang==="zh"?`查看更多精選貼文（還有${n}則）`:lang==="ko"?`하이라이트 더 보기 (${n}개)`:lang==="en"?`See more highlights (${n})`:`ハイライトをもっと見る（残り${n}件）`;
+    mb.innerHTML=`<button type="button">${lb()}</button>`;RR.push(()=>{const b=mb.querySelector("button");if(b)b.textContent=lb()});
     box.after(mb);mb.querySelector("button").onclick=()=>{box.insertAdjacentHTML("beforeend",posts.slice(FIRST).map(card).join(""));mb.remove();if(window.twttr&&twttr.widgets)twttr.widgets.load(box)}}
   /* 欄に近づいたらXの埋め込みを読み込む（読み込めないときは上のカードのまま） */
   const load=()=>{if(window.twttr&&twttr.widgets){twttr.widgets.load(box);return}
@@ -1803,11 +1987,11 @@ fetch("photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).
   const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";
   sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.body.appendChild(sc)})();
 /* 中身の訳を読み込んで、日本語以外なら描き直す */
-fetch("i18n.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{CT={ko:d.ko||{},en:d.en||{}};if(lang!=="ja")RR.forEach(f=>{try{f()}catch(e){}})}).catch(()=>{});
+fetch("i18n.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{CT={ko:d.ko||{},en:d.en||{},zh:d.zh||{}};if(lang!=="ja")RR.forEach(f=>{try{f()}catch(e){}})}).catch(()=>{});
 /* 初期言語 */
 /* 選んだ言語がなければ、ブラウザの言語に合わせる（日本語・韓国語以外は英語） */
-const navLang=()=>{for(const x of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])){const l=String(x).toLowerCase().slice(0,2);if(l==="ja"||l==="ko"||l==="en")return l}return "en"};
-try{ const sl=localStorage.getItem("lang")||navLang(); if(sl==="ko"||sl==="en") setLang(sl,!localStorage.getItem("lang")); else renderLikesLead(); }catch(e){ renderLikesLead(); }
+const navLang=()=>{for(const x of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])){const l=String(x).toLowerCase().slice(0,2);if(l==="ja"||l==="ko"||l==="en"||l==="zh")return l}return "en"};
+try{ const sl=localStorage.getItem("lang")||navLang(); if(sl==="ko"||sl==="en"||sl==="zh") setLang(sl,!localStorage.getItem("lang")); else renderLikesLead(); }catch(e){ renderLikesLead(); }
 
 /* 応援：スマホではファンクラブとチャットをタブで切り替え */
 document.querySelectorAll(".sup-tabs button").forEach(b=>b.addEventListener("click",()=>{
@@ -1962,7 +2146,7 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
   document.addEventListener("click",e=>{if(!e.target.closest(".lang-dd"))close()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
   const on=document.querySelector('.lang-menu [aria-pressed="true"]'), c=document.querySelector(".lang-cur");
-  if(on&&c)c.textContent=on.textContent;
+  if(on&&c)c.textContent=on.lastChild.textContent;
 })();
 </script>
 
@@ -1970,7 +2154,7 @@ document.querySelectorAll(".x-scroll").forEach(box=>{
 /* 演出3：BGM・20周年・オープニング・タップの星・進み具合・写真の拡大・星空 */
 (function(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const L=()=>document.documentElement.lang||"ja";
+  const L=()=>(document.documentElement.lang||"ja").slice(0,2);
 
   /* BGM：♪を押すとKARA「Happy Hour」（audio/happy-hour.m4a）を再生、もう一度押すと止める。くり返し流す */
   const mu=document.getElementById("music"), mb=document.getElementById("music-btn");
@@ -1994,18 +2178,18 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     const q=(location.search.match(/[?&]day=(\d\d-\d\d)/)||[])[1];
     const n=new Date(), md=q||`${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`, Y=n.getFullYear();
     const th=k=>k+(k%100>=11&&k%100<=13?"th":["th","st","nd","rd"][k%10]||"th");
-    const bd=(ja,ko,en,m,d)=>({word:en.toUpperCase(),sub:`Happy Birthday ✦ ${m}.${d}`,bday:true,
-      ja:`🎂 Happy Birthday ${ja}！（${m}/${d}）`,ko:`🎂 Happy Birthday ${ko}!（${m}/${d}）`,en:`🎂 Happy Birthday, ${en}! (${m}/${d})`});
+    const bd=(ja,ko,en,m,d,zh=en)=>({word:en.toUpperCase(),sub:`Happy Birthday ✦ ${m}.${d}`,bday:true,
+      ja:`🎂 Happy Birthday ${ja}！（${m}/${d}）`,ko:`🎂 Happy Birthday ${ko}!（${m}/${d}）`,zh:`🎂 ${zh}生日快樂！（${m}/${d}）`,en:`🎂 Happy Birthday, ${en}! (${m}/${d})`});
     const T={
-      "01-03":[bd("ハラ","하라","Hara",1,3)],
-      "01-18":[bd("ジヨン","지영","Jiyoung",1,18)],
-      "03-29":[{word:"KARA",sub:`Debut ${th(Y-2007)} Anniversary ✦ 2007.3.29`,ja:`✦ 今日はKARAのデビュー日（2007.3.29）— ${Y-2007}周年おめでとう！`,ko:`✦ 오늘은 KARA 데뷔일(2007.3.29) — ${Y-2007}주년 축하해요!`,en:`✦ Today is KARA's debut day (2007.3.29) — happy ${th(Y-2007)} anniversary!`}],
-      "05-21":[bd("ギュリ","규리","Gyuri",5,21)],
-      "06-11":[{word:"KAMILIA",sub:"KAMILIA DAY ✦ 6.11",ja:"✦ 今日はKAMILIA DAY（6/11）",ko:"✦ 오늘은 KAMILIA DAY(6/11)",en:"✦ Today is KAMILIA DAY (6/11)"}],
-      "07-24":[bd("スンヨン","승연","Seungyeon",7,24),{sub:"Hara & Jiyoung Debut ✦ 2008.7.24",ja:"✦ ハラ・ジヨンのデビュー日（2008.7.24）",ko:"✦ 하라·지영 데뷔일(2008.7.24)",en:"✦ Hara & Jiyoung's debut day (2008.7.24)"}],
-      "08-11":[{word:"KARA",sub:`Japan Debut ${th(Y-2010)} Anniversary ✦ 2010.8.11`,ja:`✦ 今日はKARAの日本デビュー日（2010.8.11「ミスター」）— ${Y-2010}周年`,ko:`✦ 오늘은 KARA 일본 데뷔일(2010.8.11 「미스터」) — ${Y-2010}주년`,en:`✦ Today is KARA's Japan debut day (2010.8.11, "Mister") — ${th(Y-2010)} anniversary`}],
-      "08-18":[{word:"YOUNGJI",sub:"Youngji Debut ✦ 2014.8.18",ja:"✦ 今日はヨンジのデビュー日（2014.8.18）",ko:"✦ 오늘은 영지 데뷔일(2014.8.18)",en:"✦ Today is Youngji's debut day (2014.8.18)"}],
-      "08-30":[bd("ヨンジ","영지","Youngji",8,30),{sub:`My KAMILIA Day ✦ 2010.8.30`,ja:`✦ わたしがKARAのファンになった日（2010.8.30）から${Y-2010}年`,ko:`✦ 내가 KARA 팬이 된 날(2010.8.30)부터 ${Y-2010}년`,en:`✦ ${Y-2010} years since I became a KARA fan (2010.8.30)`}],
+      "01-03":[bd("ハラ","하라","Hara",1,3,"荷拉")],
+      "01-18":[bd("ジヨン","지영","Jiyoung",1,18,"知英")],
+      "03-29":[{word:"KARA",sub:`Debut ${th(Y-2007)} Anniversary ✦ 2007.3.29`,ja:`✦ 今日はKARAのデビュー日（2007.3.29）— ${Y-2007}周年おめでとう！`,zh:`✦ 今天是KARA的出道日（2007.3.29）— ${Y-2007}週年快樂！`,ko:`✦ 오늘은 KARA 데뷔일(2007.3.29) — ${Y-2007}주년 축하해요!`,en:`✦ Today is KARA's debut day (2007.3.29) — happy ${th(Y-2007)} anniversary!`}],
+      "05-21":[bd("ギュリ","규리","Gyuri",5,21,"奎利")],
+      "06-11":[{word:"KAMILIA",sub:"KAMILIA DAY ✦ 6.11",ja:"✦ 今日はKAMILIA DAY（6/11）",zh:"✦ 今天是KAMILIA DAY（6/11）",ko:"✦ 오늘은 KAMILIA DAY(6/11)",en:"✦ Today is KAMILIA DAY (6/11)"}],
+      "07-24":[bd("スンヨン","승연","Seungyeon",7,24,"勝妍"),{sub:"Hara & Jiyoung Debut ✦ 2008.7.24",ja:"✦ ハラ・ジヨンのデビュー日（2008.7.24）",zh:"✦ 荷拉・知英的出道日（2008.7.24）",ko:"✦ 하라·지영 데뷔일(2008.7.24)",en:"✦ Hara & Jiyoung's debut day (2008.7.24)"}],
+      "08-11":[{word:"KARA",sub:`Japan Debut ${th(Y-2010)} Anniversary ✦ 2010.8.11`,ja:`✦ 今日はKARAの日本デビュー日（2010.8.11「ミスター」）— ${Y-2010}周年`,zh:`✦ 今天是KARA的日本出道日（2010.8.11「Mister」）— ${Y-2010}週年`,ko:`✦ 오늘은 KARA 일본 데뷔일(2010.8.11 「미스터」) — ${Y-2010}주년`,en:`✦ Today is KARA's Japan debut day (2010.8.11, "Mister") — ${th(Y-2010)} anniversary`}],
+      "08-18":[{word:"YOUNGJI",sub:"Youngji Debut ✦ 2014.8.18",ja:"✦ 今日はヨンジのデビュー日（2014.8.18）",zh:"✦ 今天是英知的出道日（2014.8.18）",ko:"✦ 오늘은 영지 데뷔일(2014.8.18)",en:"✦ Today is Youngji's debut day (2014.8.18)"}],
+      "08-30":[bd("ヨンジ","영지","Youngji",8,30,"英知"),{sub:`My KAMILIA Day ✦ 2010.8.30`,ja:`✦ わたしがKARAのファンになった日（2010.8.30）から${Y-2010}年`,zh:`✦ 從我成為KARA粉絲的那天（2010.8.30）起${Y-2010}年`,ko:`✦ 내가 KARA 팬이 된 날(2010.8.30)부터 ${Y-2010}년`,en:`✦ ${Y-2010} years since I became a KARA fan (2010.8.30)`}],
       "10-07":[bd("ニコル","니콜","Nicole",10,7)]
     };
     return T[md]||null;
@@ -2020,9 +2204,9 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
     const d=Math.round((D-t0)/864e5), l=L();
     if(t0>=END){an.hidden=true;return}
     an.hidden=false;
-    if(d>0) an.innerHTML=l==="ko"?`✦ KARA 데뷔 20주년(2027.3.29)까지 <b>D-${d}</b>`:l==="en"?`✦ <b>${d}</b> days until KARA's 20th anniversary (2027.3.29)`:`✦ KARAデビュー20周年（2027.3.29）まで あと<b>${d}</b>日`;
-    else if(d===0) an.innerHTML=l==="ko"?"✦ KARA 데뷔 20주년 축하해요! ✦":l==="en"?"✦ Happy 20th anniversary, KARA! ✦":"✦ KARAデビュー20周年おめでとう！ ✦";
-    else an.innerHTML=l==="ko"?"✦ KARA 데뷔 20주년 ✦":l==="en"?"✦ KARA's 20th anniversary year ✦":"✦ KARAデビュー20周年イヤー ✦";
+    if(d>0) an.innerHTML=l==="zh"?`✦ 距離KARA出道20週年（2027.3.29）還有<b>${d}</b>天`:l==="ko"?`✦ KARA 데뷔 20주년(2027.3.29)까지 <b>D-${d}</b>`:l==="en"?`✦ <b>${d}</b> days until KARA's 20th anniversary (2027.3.29)`:`✦ KARAデビュー20周年（2027.3.29）まで あと<b>${d}</b>日`;
+    else if(d===0) an.innerHTML=l==="zh"?"✦ KARA出道20週年快樂！ ✦":l==="ko"?"✦ KARA 데뷔 20주년 축하해요! ✦":l==="en"?"✦ Happy 20th anniversary, KARA! ✦":"✦ KARAデビュー20周年おめでとう！ ✦";
+    else an.innerHTML=l==="zh"?"✦ KARA出道20週年 ✦":l==="ko"?"✦ KARA 데뷔 20주년 ✦":l==="en"?"✦ KARA's 20th anniversary year ✦":"✦ KARAデビュー20周年イヤー ✦";
   };
   rAn();new MutationObserver(rAn).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
@@ -2179,5 +2363,5 @@ addEventListener("load",()=>setTimeout(()=>{if(au.preload==="none"&&au.paused&&!
   }
 })();
 </script>
-<script src="offer.js?v=1"></script>
+<script src="offer.js?v=2"></script>
 <script src="design.js?v=8"></script>
